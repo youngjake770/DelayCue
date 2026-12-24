@@ -55,3 +55,5 @@ from .knowledge import router as knowledge
 app.include_router(knowledge)
 from ..memory.performance import router as metrics
 app.include_router(metrics)
+from .operations import router as operations
+app.include_router(operations)

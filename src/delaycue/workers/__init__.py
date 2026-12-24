@@ -7,3 +7,7 @@ def tick():
     from ..cases import timer
     from .queue import dispatch
     dispatch({"timer":timer})
+    import os
+    if os.getenv("DELAYCUE_RAG")=="1" and os.getenv("DELAYCUE_VECTOR")!="off":
+        from ..retrieval.index import index
+        dispatch({"index":index})

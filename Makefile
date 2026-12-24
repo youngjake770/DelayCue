@@ -22,4 +22,9 @@ test-memory:
 	bash tools/isolated C04
 test-knowledge:
 	bash tools/isolated C05
-.PHONY: setup demo contracts test-isolation test-memory test-knowledge
+setup-ai:
+	uv pip sync --require-hashes requirements-ai.lock
+test-retrieval:
+	.venv/bin/python tools/encoder.py
+	bash tools/isolated C07
+.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval

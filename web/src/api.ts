@@ -114,3 +114,5 @@ export const reports = {
   verify: ({case_id,version,rev}:Outcome, result:Outcome["result"], evidence:string, user:Session) =>
     request<{ok:true}>("outcomes",{case_id,version,rev,result,evidence},user),
 }
+
+export const readiness = () => request<import("./contracts").Readiness>("operations")

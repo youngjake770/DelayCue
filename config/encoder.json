@@ -1,0 +1,27 @@
+{
+  "model": "Xenova/all-MiniLM-L6-v2",
+  "source": "sentence-transformers/all-MiniLM-L6-v2",
+  "revision": "751bff37182d3f1213fa05d7196b954e230abad9",
+  "license": "Apache-2.0",
+  "model_card": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/blob/751bff37182d3f1213fa05d7196b954e230abad9/README.md",
+  "runtime": {"onnxruntime": "1.32.0", "tokenizers": "0.23.3", "numpy": "2.5.5"},
+  "cpu": "CPUExecutionProvider, 1 thread, tested on x86-64",
+  "min_memory_mib": 512,
+  "min_free_storage_mib": 50,
+  "dimensions": 384,
+  "max_wordpieces_including_special_tokens": 256,
+  "preprocessing": "minilm-v1",
+  "description": "Collapse whitespace on documents and queries. Apply the pinned uncased BERT tokenizer with CLS and SEP, reject overflow, then mask-mean-pool all nonpadding token states and normalize to unit L2 length.",
+  "files": {
+    "model_int8.onnx": {
+      "source": "onnx/model_int8.onnx",
+      "bytes": 22972370,
+      "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1"
+    },
+    "tokenizer.json": {
+      "source": "tokenizer.json",
+      "bytes": 711661,
+      "sha256": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0"
+    }
+  }
+}

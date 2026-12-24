@@ -1,6 +1,6 @@
 import { useEffect, useState, type FormEvent } from "react"
 import { ChartColumn, ChevronRight, Download, ListChecks, RefreshCw, ShieldCheck, SquareCheckBig } from "lucide-react"
-import { reports, type Case, type Outcome, type Session } from "./api"
+import { request, readiness, reports, type Case, type Outcome, type Session } from "./api"
 import { date, et, order, ratio } from "./format"
 import { ReviewQueue } from "./Knowledge"
 import "./reports.css"
@@ -127,9 +127,35 @@ function AuditLog() {
   </>
 }
 
+function Operations({user}: {user:Session}) {
+  const {data, controls, reload} = useReport(readiness)
+  const [failed,setFailed] = useState(false)
+  const [pending,setPending] = useState(false)
+  async function simulate(enabled:boolean) {
+    setFailed(false)
+    setPending(true)
+    try {
+      await request("operations/vector",{enabled},user)
+      await reload()
+    } catch { setFailed(true) }
+    finally { setPending(false) }
+  }
+  return <section className="report-section panel">
+    <div className="row"><h2>Source coverage</h2>{controls}</div>
+    {data && <>
+      <p>Warehouse sync {data.lag_minutes} min ago · {data.worker ? "Worker online" : "Worker heartbeat overdue"}</p>
+      <p>{data.search}</p>
+      {data.configured && <button disabled={pending} onClick={()=>simulate(!data.enabled)}>{data.enabled ? "Simulate vector outage" : "Restore vector search"}</button>}
+      {failed && <p role="alert">Unable to change search mode. Refresh and try again.</p>}
+      <p>{data.approved} approved procedures · {data.pending ? "Semantic indexing pending for " + data.pending : "No pending versions"}</p>
+      <p>Oldest queued work {data.queue_age_seconds} seconds · {data.retries} retries · {data.dead} dead letters</p>
+    </>}
+  </section>
+}
+
 const tabs = [
   ["Review queue", ListChecks], ["Performance", ChartColumn],
-  ["Verify outcomes", SquareCheckBig], ["Audit", ShieldCheck],
+  ["Verify outcomes", SquareCheckBig], ["Audit", ShieldCheck], ["Operations", RefreshCw],
 ] as const
 export function Evidence({user,incidents}: {user:Session,incidents:Case[]}) {
   const [page,setPage] = useState<string>("Review queue")
@@ -145,7 +171,7 @@ export function Evidence({user,incidents}: {user:Session,incidents:Case[]}) {
         <Icon size={17} aria-hidden/>{label}
       </button>)}</nav>}
     {restricted || page === "Audit" ? <AuditLog/> :
-      page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
+      page === "Operations" ? <Operations user={user}/> : page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
       page === "Performance" ? <Performance/> :
       <ReviewQueue user={user} incidents={incidents}/>}
   </main>
