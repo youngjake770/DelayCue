@@ -48,6 +48,8 @@ Run `make test-static` after the two setup targets in the README. Bandit 1.8.3 f
 
 ## Pickup and keyboard maintenance
 
+For a June 16 calendar revision at 20:00 UTC, the source record used to say 8 PM ET. The [pickup evidence](milestones/C03.md) now converts the timestamp to Eastern time and shows 4 PM ET in both the warning and its linked fact. The correction leaves the stored timestamp and the −20 minute slack calculation unchanged.
+
 A corrected completion date could leave an obsolete job in the warehouse estimate. The [pickup projection](../src/delaycue/domain/__init__.py) now uses the latest known revision before it checks the 56-day window. The [boundary example](milestones/C03.md) shows the change from 31 to 30 comparables and then to the approved fallback at 29. The other company retains its own 31 records.
 
 Escape now closes a reported delivery case and returns focus to its inbox entry. Enter reopens the same case and focuses its heading. The [keyboard walkthrough](milestones/C11.md) covers both steps. The local browser tests used a freshly built frontend. The [Compose record](compose.md) describes the previous image. Rebuild that image to see these changes in Compose.
@@ -58,10 +60,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **107 passed checks in 37 suites**, with zero failures or skips, on `246c000e92535db7cf7981c82ec6fe31f7df475a4456bba2c117e0154732b35e`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The regression retained the 95 original tests and 11 security and evaluation checks. It adds one comparison-window test and extends the employee journey to verify keyboard focus.
+The [C12 receipt](evidence/core/C12.json) covers **108 passed checks in 37 suites**, with zero failures or skips, on `091692e7e55ec7cf9467e635857333f1f64e90062e4d2db60595981a30211db7`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 107 tests and adds the UTC calendar regression. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 63.3 seconds and 29.4 process CPU seconds on x86_64. The process peak of 1,043 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 217 ms for text, 277 ms for hybrid search and 650 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 69.1 seconds and 32.1 process CPU seconds on x86_64. The process peak of 1,012 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 246 ms for text, 286 ms for hybrid search and 685 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the previous pickup and keyboard run, 13 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Compared with the community template run, 17 of 288 result ranks changed. Seven changed for text and five for each hybrid method. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

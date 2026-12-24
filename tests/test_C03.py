@@ -57,6 +57,29 @@ def test_corrected_completions_leave_the_comparison_window():
         with admin.begin() as a:
             sql(a, "delete from fact where tenant='a' and id=any(:ids)", ids=ids)
 
+@pytest.mark.suite("time-integrity")
+def test_carrier_evidence_uses_eastern_time_for_utc_pickup():
+    # The calendar republishes the same Newark cutoff as a UTC instant.
+    with admin.begin() as a:
+        revision = sql(a, """
+            insert into fact(tenant,entity,source,revision,event,received,watermark,payload,prior)
+            select tenant,entity,source,2,event,:received,watermark,
+                   jsonb_set(payload,'{pickup}','"2026-06-16T20:00:00Z"'),id
+            from fact where tenant='a' and source='Carrier calendar' and revision=1
+            returning id
+        """, received=BASE).scalar_one()
+    try:
+        lead = browser("a-lead")
+        risk = lead.get("/api/risk").json()
+        assert (risk["remaining"], risk["slack"], risk["status"]) == (25, -20, "at_risk")
+        calendar = next(f for f in risk["facts"] if f["source"] == "Carrier calendar")
+        assert calendar["id"] == str(revision)
+        assert calendar["value"] == "4:00 PM ET · weekday pickup"
+        assert lead.get(f"/api/facts/{revision}").json() == calendar
+    finally:
+        with admin.begin() as a:
+            sql(a, "delete from fact where tenant='a' and id=:id", id=revision)
+
 @pytest.mark.suite("pickup-math")
 def test_cutoffs():
     for tenant,left,slack,status in [('a',25,-20,'at_risk'),('b',145,100,'normal')]:

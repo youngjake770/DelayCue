@@ -95,9 +95,15 @@ def project(c,at=None)->Risk:
     decision=evaluate(policy=policy,at=at,pickup=pickup,sync=sync,state=order.get("state"),picking=warehouse.get("picking"),
         handoff=datetime.fromisoformat(shipment['handoff']) if shipment.get('handoff') else None,
         missed=shipment.get('missed',False),durations=durations)
+    labels = {
+        "Order": order.get("state"),
+        "Carrier calendar": pickup.astimezone(ET).strftime("%-I:%M %p ET · weekday pickup"),
+        "Warehouse": warehouse.get("picking"),
+        "Shipment": "Handoff recorded" if shipment.get("handoff") else "Handoff unconfirmed",
+    }
     facts=[]
     for row in sorted(rows,key=lambda r:r['event']):
-        label={"Order":order.get('state'),"Carrier calendar":pickup.strftime('%-I:%M %p ET')+" · weekday pickup","Warehouse":warehouse.get("picking"),"Shipment":"Handoff recorded" if shipment.get('handoff') else 'Handoff unconfirmed'}[row['source']]
+        label = labels[row["source"]]
         if row["source"]=="Warehouse" and sync<row["event"]:label="Coverage incomplete"
         facts.append(Fact(**row,value=label or "Unknown"))
     return Risk(**decision.model_dump(),number="4821",id=id,at=at,pickup=pickup,sync=sync,owner="Maya Chen",rule="R01 · v3",facts=facts)

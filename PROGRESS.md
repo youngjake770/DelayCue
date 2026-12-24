@@ -311,3 +311,23 @@ The C12 fingerprint includes the templates. Schema `migrations/010b.sql`, the ap
 `python3 tools/delaycue_steps.py verify C12` passed on `246c000e92535db7cf7981c82ec6fe31f7df475a4456bba2c117e0154732b35e`, run `129505621b324b22919e6777a10aa805`. The [receipt](docs/evidence/core/C12.json) records 107 Python checks in 37 suites. All 12 web tests passed. Bandit reported zero policy findings and the audit confirmed three previously reviewed exceptions. All 288 synthetic decisions matched the prior run. The two forms passed SchemaStore validation. See the [handoff](docs/handoff.md) for the reporting paths.
 
 This closes C12 with the same schema, models, index generation and release limits. Independent CI and operator review remain pending. All future releases remain inactive.
+
+## Core 1.0 pickup evidence · C12 reopened
+
+### 1 · Reproduce the time discrepancy
+
+On `b522188199858a2373cab18ffaf80d4c48c70fb576922c879f8a05f9d228a7eb`, the new API regression in `tests/test_C03.py` was the only failure in `make gate-C03`. For a calendar revision specifying 20:00 UTC on June 16, Newark's evidence showed 8 PM ET. The warning still used the correct 4 PM ET cutoff, 25 minutes remaining and −20 minutes of slack. The other 11 checks and 12 web tests passed. The proposed `ci/inventory.json` retains all prior assignments.
+
+Schema `migrations/010b.sql`, encoder and generator manifests, and index generation 1 are unchanged. Next, convert the calendar label in `src/delaycue/domain/__init__.py` and repeat `make gate-C03`.
+
+### 2 · Align the decision and its source
+
+On `091692e7e55ec7cf9467e635857333f1f64e90062e4d2db60595981a30211db7`, the projection converts the carrier timestamp to America/New_York before formatting it. Both the risk response and its linked fact now show 4 PM ET. The original timestamp and pickup calculation are unchanged. `make gate-C03` passed all 12 Python and 12 web checks. `make test-static` confirmed zero policy findings and the three reviewed exceptions across 28 files.
+
+Schema, models and index generation are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and compare the decision records, paired evaluation and Bandit reports.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 108 checks across 37 suites with zero failures or skips on `091692e7e55ec7cf9467e635857333f1f64e90062e4d2db60595981a30211db7`, run `6c21f2688bf04e269a424e1b863aa1cd`. The 12 web tests passed. Both Bandit scans reproduced the focused results. All 288 replay decisions matched the previous run. Seventeen retrieval ranks changed without affecting top-three recall. The [manifest](docs/evidence/reports/manifest.json) verified all 31 outputs. See [acceptance](docs/acceptance.md) and the [handoff](docs/handoff.md).
+
+Schema `migrations/010b.sql`, both local models, index generation 1 and the frozen evaluation are unchanged. Independent CI and operator review remain pending. Stop at Core 1.0. Future releases remain inactive.

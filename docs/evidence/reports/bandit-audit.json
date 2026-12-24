@@ -1,13 +1,13 @@
 {
   "tool": "bandit",
   "version": "1.8.3",
-  "generated_at": "2026-12-24T20:53:36Z",
-  "revision": "246c000e92535db7cf7981c82ec6fe31f7df475a4456bba2c117e0154732b35e",
-  "run_id": "129505621b324b22919e6777a10aa805",
-  "source_list_sha256": "bc7df13e133025c440214226f1e39ee502f27b85e79a4eda41f41488261ee0bc",
-  "coverage_sha256": "d6cd10320cabef12c1fac11d95078528c56882837b6c2ccdc04590835aac0fae",
+  "generated_at": "2026-12-24T21:21:34Z",
+  "revision": "091692e7e55ec7cf9467e635857333f1f64e90062e4d2db60595981a30211db7",
+  "run_id": "6c21f2688bf04e269a424e1b863aa1cd",
+  "source_list_sha256": "252ceef621f443bdd2d67b957ef2cdb95753d1f8f6766a52dc395eef0dd88f04",
+  "coverage_sha256": "5607f3a6408aafe436eec38c3ab9b559b71b2f869563340496dc59ccc837e87f",
   "files": 28,
-  "loc": 2123,
+  "loc": 2129,
   "policy": {
     "args": [
       "-q",
@@ -17,7 +17,7 @@
       "json"
     ],
     "exit_code": 0,
-    "sha256": "26caa8b2f0f05ecb85120cacd81524dd3d7cd723c0fc008e81ec7c1be28192d8",
+    "sha256": "268fc45fc55cba6a9398e8d3d33584d44f3d459f461b3e3792f137143da89f1a",
     "findings": 0,
     "errors": 0,
     "skipped_tests": 3
