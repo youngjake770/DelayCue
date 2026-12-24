@@ -1,0 +1,22 @@
+{
+  "milestone": "C07",
+  "revision": "d00f9ba1c9513ba64f04fd7203a6ce9a938b35838341a663ea913ceff1490935",
+  "run_id": "d9766bbe114549f5b7321091e1bf0d96",
+  "suites": {
+    "indexing-recovery": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real-pgvector": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scoped-retrieval": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

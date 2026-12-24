@@ -1,0 +1,8 @@
+{
+  "message": "The shipment is split into two parcels, but only one pickup scan appears in the summary.",
+  "step": "Open the packing manifest and compare each parcel\u2019s tracking reference with its own carrier record.",
+  "citation": "Check each parcel's tracking reference \u00b7 v1 \u00b7 Step 1 \u00b7 Approved by Engineering",
+  "stop": "If the scan is absent, stale or unclear, stop and hand off to the warehouse lead.",
+  "expected": "Check for an acceptance scan on the second reference.",
+  "mode": "Hybrid search \u00b7 Local AI"
+}

@@ -1,0 +1,144 @@
+# Local controls and test results
+
+The [timeline](timeline.md) records each milestone in UTC. The [archived reports](evidence/reports/) preserve the original results. A new local run writes to the ignored `build/reports/` directory. Each entry permits dependent local engineering work only. A failing or missing mandatory check prevents the local pass. See the final regression for current evidence. External assurance remains separate.
+
+### C01 · Passed locally
+
+`python tools/delaycue_steps.py verify C01` on `9abc2f1eadc86f271168a19df9262ea5f8cf8d36f2d8d2670176820a6b21c3c4` · [receipt](evidence/core/C01.json) · [test records](evidence/reports/C01.json)
+
+clean-boot (1) · environment-boundary (1) · real-input-denied (10)
+
+### C02 · Passed locally
+
+`python tools/delaycue_steps.py verify C02` on `7017941554364d93345292198c21fa673133d6afa44d5494b312b6ed3448b546` · [receipt](evidence/core/C02.json) · [test records](evidence/reports/C02.json)
+
+pooled-connections (4) · role-boundary (1) · tenant-boundary (1)
+
+## Control mapping through C03
+
+- C01 restart, worker pulse, assets and anonymous health use test_restart. The parent marker and socket boundary use test_environment. A closed fixture adapter has no remote client path. The ten named ingress denials exercise the same guard used during bootstrap and dequeue. The first Compose boot additionally exercised local peer identity mapping, asset bytes, repeated bootstrap and liveness. Docker in this managed workspace needed its session CA supplied only during the dependency build.
+- C02 test_order_scope, test_sessions and test_reuse use actual runtime connections. The jobs tests kill progress after lease acquisition, revoke authority, force rollback, back off and dead-letter. Roles are simulated with independent server sessions. The sign-in shortcut is unsuitable for any real identities. The retention schedule is in retention.md.
+- C03 rule.py covers the thresholds, calendar, unknown inputs and confirmation logic. test_C03.py covers deduplication, received-time correction, protected source links, divergent cutoffs and stale recovery. Browser rendering and accessibility are checked separately at C11.
+
+### C03 · Passed locally
+
+`python tools/delaycue_steps.py verify C03` on `5063cb238481ca012b107eb9068e6e1084fa4717c5230b3d159b143495611f15` · [receipt](evidence/core/C03.json) · [test records](evidence/reports/C03.json)
+
+pickup-math (4) · stale-feed (4) · time-integrity (2)
+
+### C04 · Passed locally
+
+`python tools/delaycue_steps.py verify C04` on `8cb63537d21771da1d586271457ad98ac44cc58271d52ed1722c452a69b841ec` · [receipt](evidence/core/C04.json) · [test records](evidence/reports/C04.json)
+
+case-lifecycle (2) · chat-reset (3) · handoff (2)
+
+### C05 · Passed locally
+
+`python tools/delaycue_steps.py verify C05` on `fa1381238aad566c9469949da1f0ba4bc828ea201fdd5634e2e61541080dc699` · [receipt](evidence/core/C05.json) · [later standalone recheck](evidence/reports/C05.json)
+
+independent-review (2) · lexical-reuse (2) · withdrawal (2)
+
+C04 covers each of the four case boundaries through tests/cases.py, tests/chat.py and test_shift_change. C05 covers the contribution and review sequence through the HTTP clients in test_C05 and conflicting reviewers in review.py. A denial previously waited on a foreign-key lock during review. The negative review test exercises rollback before audit. C06 compares display and verified outcomes in test_fixture_and_correction. Across 12 attempts, 10 known and two unknown, the observed result moved from 9/10 to 8/10 after a versioned correction. tests/memories.py verifies role suppression and independent memory effects.
+
+### C06 · Passed locally
+
+`python tools/delaycue_steps.py verify C06` on `3987c135eb7c3155be962ebf6b7f694f0b842861c2cb536d35f39d0c7b859f0b` · [receipt](evidence/core/C06.json) · [test records](evidence/reports/C06.json)
+
+memory-isolation (2) · privacy-suppression (1) · usage-accounting (1)
+
+### C07 · Passed locally
+
+`python tools/delaycue_steps.py verify C07` on `d00f9ba1c9513ba64f04fd7203a6ce9a938b35838341a663ea913ceff1490935` · [receipt](evidence/core/C07.json) · [later standalone recheck](evidence/reports/C07.json)
+
+indexing-recovery (2) · real-pgvector (4) · scoped-retrieval (3)
+
+C07 exercised a clean pgvector installation and an upgrade from the 0.8.6 extension catalog with the pinned 0.8.7 binary. The scoped search smoke test uses six eligible articles, a more similar ineligible document, two distinct users, authorization changes and real CPU inference. The zero-overlap query missed text search. Exact cosine and hybrid both retrieved the approved article. See [per-query observations](evidence/reports/retrieval-smoke.json).
+
+C08 uses constrained SmolLM2 inference. A fully supported development question initially generated an abstention, surfaced as a deterministic fallback. A more explicit instruction about evidence and output mode fixed that example before benchmark freeze. test_real_supported_response requires a real validated generation. test_invalid_fields_cannot_change_a_display replays a completion with eight corruptions, separately from generator evidence. test_authorization_rechecked_after_inference_before_release exercises both grant loss and article withdrawal. The [example](evidence/reports/validated-answer.json) contains only sanitized approved material.
+
+### C08 · Passed locally
+
+`python tools/delaycue_steps.py verify C08` on `6740569648d662c6719fd4cc4132cf3520b0edcec66d3f9d0f32ae408323f04b` · [receipt](evidence/core/C08.json) · [test records](evidence/reports/C08.json)
+
+citation-validity (2) · local-generation (4) · safe-fallback (5)
+
+C09 uses the predeclared endpoint, held-out family cluster bootstrap, safety floor and versioned plan. See [the freeze](../evals/frozen.json), [run history](../evals/rubric.md), [paired report](results.md), [sanitized observations](evidence/reports/decisions.json) and [component check](evidence/reports/generation-component.json). The corpus, decision time and scoring rubric are shared across methods. Each measured method runs through the application services. The first run encountered an over-broad privacy check, then stopped. test_address_language_is_not_a_private_location retains that counterexample. The later report records the same exposed dataset. Human labels remain absent, and the engine cannot estimate time saved.
+
+### C09 · Passed locally
+
+`python tools/delaycue_steps.py verify C09` on `478bfc9447a4a253762a05372904c24ae983fb0c7a40f119c5ab6fc3028963c9` · [receipt](evidence/core/C09.json) · [test records](evidence/reports/C09.json)
+
+decision-record (1) · escalation-quality (2) · paired-evaluation (4)
+
+C10 evidence separates loss of permission from physical cleanup. [Purge observations](evidence/reports/purge.json) record each trigger, edition, clock, deadline, separate wall timings, overdue alert and remaining copies. The controlled six-minute delay is an intentional deadline miss. Workflow checks include an open non-owner connection, active advice, reauthorization after inference, retained colleague access, revoked leases, no-vector mode, expired text, inactive index generations and private turns. The restore rehearsal uses a second PostgreSQL instance. The first post-restore positive test used a phrase that the question vocabulary reduced to an empty query. It now uses permitted scan terminology to verify still-authorized vectors after rollback. The test for the retired edition remains unchanged.
+
+### C10 · Passed locally
+
+`python tools/delaycue_steps.py verify C10` on `e0433b8c4d1eca5e9f45ee229ab19953f45df9930ca3c1e5a064b90d6db53ea0` · [receipt](evidence/core/C10.json) · [test records](evidence/reports/C10.json)
+
+access-withdrawal (6) · restore-replay (2) · timed-purge (2)
+
+### C11 · Passed locally
+
+`python tools/delaycue_steps.py verify C11` on `0d90eb793c9eb3d58034bcdde9a22279b3d59f80a2d5ffb8eee0d43a5d53e7bd` · [receipt](evidence/core/C11.json) · [test records](evidence/reports/C11.json)
+
+accessible-layout (2) · browser-journey (1) · handoff-evidence (1)
+
+C11 checks a lexical journey with separate browser profiles, contact-data preview, duplicate report, pending contribution, other-company denial and open-session withdrawal. The accessible layout suite used Chromium keyboard, reduced motion, simulated touch, visual scale, an invalid form, a controlled health outage and six widths. [Gallery](gallery.md) and [operator protocol](operator-exercise.md) show the output and remaining gaps. The two automated axe reports cover the initial inbox only. A canceled speculative icon request during navigation is allowed only for that exact local asset after explicit load and decode checks. No application fetch failure is exempt.
+
+## Reading the final regression
+
+The helper archives checkpoint receipts under docs/evidence/core. Reopening C12 refreshes only its receipt. Standalone checks generate new run IDs. The C05 and C07 individual test records were refreshed by later checks, so their IDs differ from the milestone receipts. Use the final [per-test regression](evidence/reports/C12.json) and [digest manifest](evidence/reports/manifest.json) together for a single source snapshot. All other per-milestone counts describe their original checkpoints. Running local checks again replaces the corresponding files in build.
+
+| Proof | What is checked | Consequence |
+|---|---|---|
+| [Compose build rehearsal](compose.md) | Exact local assets, both runtime identities, unauthorized API paths, restart, migrations and worker pulse | Local synthetic launch only |
+| [Test plan](../ci/inventory.json) | Every mandatory suite and test by name, failure on skipped or absent checks | A changed inventory requires independent review |
+| [Promotion denials](evidence/reports/promotion-denial.json) | Signed synthetic claim, all candidate components, untrusted key, stale, duplicate, missing, malformed and substituted results | Evidence consistency alone cannot authorize release |
+| [Lifecycle](evidence/reports/replacement.json) | New pooling, actual ONNX vectors, incomplete index denial, atomic generation switch, rollback and erasure | Only the original generation is enabled |
+| [Recovery](evidence/reports/restore.json) | Authenticated dump and isolated login denial until authoritative replay | Missing ledger blocks reads and workers |
+| [Access guard](../tests/test_C12.py) | Partial, stale, disconnected and apparently complete review snapshots, no credential return or network connection | All real operations remain disabled |
+
+The original, pre-maintenance native smoke ran `make demo-rag` on a new private cluster, checked `/api/health`, authenticated as the synthetic engineer, requested `/api/operations` and `/api/risk`, signed out and stopped the processes. It returned a live worker, Hybrid search, Local AI ready, no queue backlog and −20 minutes of slack. Native and Compose use separate databases. The image contains the bundled C09 card. The final evidence package contains timings from the integrated replay.
+
+## Security maintenance
+
+The three standalone coordinator self-tests also passed in a disposable runner. They are outside the application totals. The [baseline](evidence/bandit-before.json) covers the original 20 findings. The [new scanner tests](../tools/static_check.py) require exact coverage and verify the three exceptions separately. The original 95 pytest nodes retain their suite assignments. The 11 additions exercise socket isolation, deterministic fixture history, typed SQL, freeze integrity, command restrictions, listener checks and static evidence. The [1.2 replay](../evals/frozen-1.2.json) retains the 1.1 thresholds, labels, models and inputs apart from the documented implementation changes.
+
+## Separate assurance status
+
+| Check | Status | Command or reference | Consequence |
+|---|---|---|---|
+| Python static analysis | **Passed locally** | `make test-static` and [the paired scan record](static.md) | All 17 medium findings removed. The normal policy returned zero and the audit with exceptions disabled returned exactly three reviewed low warnings. Independent review pending. |
+| Protected workflow, artifact provenance and independent sign-off | **Unverified** | [Workflow](../.github/workflows/verify.yml), [protected controls](ci.md) | Promotion blocked. No trustworthy signer or protected policy was available. |
+| Secret scan, dependency and image advisories, two image SBOMs | **Unverified** | [Exact scanner commands](../ci/run.sh) | Requires separately provisioned scanner pins, verified feeds and independent execution. |
+| Human review and usability | **Unverified** | [Ten-minute operator exercise](operator-exercise.md) | No participant, qualitative feedback, screen reader study or verified time benefit. |
+| Business effects and adoption | **Unverified** | [Evaluation limitations](results.md) | No causal or operational claim. |
+| Merchant, public or production use | **Blocked** | [Authorization boundary](security.md) | Separate authority is absent, and the build has no connected entry point. |
+
+### C12 · Passed locally
+
+`python tools/delaycue_steps.py verify C12` on `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+
+access-withdrawal (6) · accessible-layout (2) · browser-journey (1) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (2) · timed-purge (2) · usage-accounting (1) · withdrawal (2)
+
+## Final candidate
+
+**106 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+
+| Milestone | Tests on final candidate | Demonstrated behavior |
+|---|---:|---|
+| C01 | 14 | Synthetic boot, repeatable fixture history, private sockets and blocked ingress |
+| C02 | 6 | Isolated tenants, roles and pooled request state |
+| C03 | 10 | Time-aware risk, cutoff boundaries and feed recovery |
+| C04 | 7 | Authorized handoff survives a chat reset |
+| C05 | 6 | Pending fixes stay private and revocation ends reuse |
+| C06 | 4 | Distinct attempts, corrected outcomes and suppression |
+| C07 | 10 | Bound query parameters, real MiniLM, pgvector and generation rollback |
+| C08 | 11 | Validated local wording, refusals and mid-answer checks |
+| C09 | 8 | Preserved original freeze, paired security replay and escalation safety |
+| C10 | 12 | Timed removal, delayed purge alert, closed command selection and isolated restore |
+| C11 | 4 | Lexical browser journey, responsive UI and operator protocol |
+| C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
+
+All rows use the same final revision and run ID `8995e9f3ce3a489e814c658266595317`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

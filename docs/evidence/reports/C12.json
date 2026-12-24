@@ -1,0 +1,618 @@
+{
+  "milestone": "C12",
+  "revision": "4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57",
+  "run_id": "8995e9f3ce3a489e814c658266595317",
+  "suites": {
+    "access-withdrawal": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "accessible-layout": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser-journey": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "case-lifecycle": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chat-reset": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "citation-validity": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "clean-boot": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decision-record": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "environment-boundary": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "escalation-quality": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full-regression": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "handoff": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "handoff-evidence": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independent-review": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "indexing-recovery": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "integrated-demo": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "lexical-reuse": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "local-generation": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "memory-isolation": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "paired-evaluation": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "pickup-math": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "pooled-connections": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "portfolio-handoff": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "privacy-suppression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "promotion-denial": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real-input-denied": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real-pgvector": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "restore-replay": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "role-boundary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "safe-fallback": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scoped-retrieval": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "stale-feed": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tenant-boundary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "time-integrity": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "timed-purge": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "usage-accounting": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "withdrawal": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C01.py::test_restart": {
+      "suite": "clean-boot",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_environment": {
+      "suite": "environment-boundary",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[production]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[shadow]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[credential]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[import]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[sync]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[connect]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[reconnect]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[training]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[commit]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[arbitrary-file]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_private_socket_root": {
+      "suite": "environment-boundary",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_shuffle_only_orders_synthetic_history": {
+      "suite": "clean-boot",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_outbox_scope_and_authority": {
+      "suite": "pooled-connections",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_lease_restart_and_revoked_job": {
+      "suite": "pooled-connections",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_retry_limit_and_atomicity": {
+      "suite": "pooled-connections",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_order_scope": {
+      "suite": "tenant-boundary",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_sessions": {
+      "suite": "role-boundary",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_reuse": {
+      "suite": "pooled-connections",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_scope_and_preview": {
+      "suite": "pickup-math",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_thresholds_and_confirmation": {
+      "suite": "pickup-math",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_approved_fallback": {
+      "suite": "pickup-math",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_freshness_is_inclusive[policy0]": {
+      "suite": "stale-feed",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_freshness_is_inclusive[policy1]": {
+      "suite": "stale-feed",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_site_calendar_and_revision": {
+      "suite": "time-integrity",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_replay_and_correction": {
+      "suite": "time-integrity",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_cutoffs": {
+      "suite": "pickup-math",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_clock_and_availability": {
+      "suite": "stale-feed",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_render_recovery": {
+      "suite": "stale-feed",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_manual_case_revision_and_scope": {
+      "suite": "case-lifecycle",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_transfer_preserves_deadline_and_confirmed_attempt": {
+      "suite": "handoff",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_chat_is_bounded_and_case_specific": {
+      "suite": "chat-reset",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_session_rotation_and_logout_purge_private_turns": {
+      "suite": "chat-reset",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_chat_idle_expiry_and_clock_rewind": {
+      "suite": "chat-reset",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_shift_change": {
+      "suite": "handoff",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_tools": {
+      "suite": "case-lifecycle",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_clean_query_and_fusion": {
+      "suite": "lexical-reuse",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_private_submission_correction_and_concurrent_review": {
+      "suite": "independent-review",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_opt_in_private_submission_and_separate_approval": {
+      "suite": "independent-review",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_immediate_approved_text_and_protected_evidence": {
+      "suite": "lexical-reuse",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_revoke_in_open_session": {
+      "suite": "withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_feedback_bound_to_display_and_safety_suspension": {
+      "suite": "withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C06.py::test_private_failure_and_confirmed_attempt_have_different_visibility": {
+      "suite": "memory-isolation",
+      "status": "passed"
+    },
+    "tests/test_C06.py::test_versioned_outcome_neither_publishes_nor_grants_access": {
+      "suite": "memory-isolation",
+      "status": "passed"
+    },
+    "tests/test_C06.py::test_repeats_do_not_unlock_sparse_counts_or_exports": {
+      "suite": "privacy-suppression",
+      "status": "passed"
+    },
+    "tests/test_C06.py::test_fixture_and_correction": {
+      "suite": "usage-accounting",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_local_encoder_semantic_and_normalized": {
+      "suite": "real-pgvector",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_encoder_rejects_truncation": {
+      "suite": "real-pgvector",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_corrupt_asset_disables_loaded_encoder": {
+      "suite": "real-pgvector",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_upgrade_preserves_vectors": {
+      "suite": "indexing-recovery",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_standby_and_recovery": {
+      "suite": "indexing-recovery",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_semantic_smoke_and_scope_across_users_and_companies": {
+      "suite": "scoped-retrieval",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_pending_is_private_and_approved_text_precedes_indexing": {
+      "suite": "scoped-retrieval",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_vector_capability": {
+      "suite": "real-pgvector",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_rank_evidence_and_absence": {
+      "suite": "scoped-retrieval",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_typed_retrieval_statements": {
+      "suite": "scoped-retrieval",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_cpu_instruct_logits_choose_among_three": {
+      "suite": "local-generation",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_invalid_grammar_and_untrusted_chat_controls_refused": {
+      "suite": "local-generation",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_generator_denies_missing_assets_after_warmup": {
+      "suite": "local-generation",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_invalid_fields_cannot_change_a_display": {
+      "suite": "citation-validity",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_local_inference_unavailable_keeps_reviewed_check": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_hostile_retrieved_steps_are_withheld_even_without_generation": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_authorization_rechecked_after_inference_before_release[article]": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_authorization_rechecked_after_inference_before_release[membership]": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_real_supported_response": {
+      "suite": "local-generation",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_buffer_contract": {
+      "suite": "citation-validity",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_conflicting_current_guidance": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_family_bootstrap_and_outcome_denominators": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_unpaired_invalid_or_silent_missingness_is_rejected": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_paired_replay": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_safety_floor": {
+      "suite": "escalation-quality",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_visible_decision": {
+      "suite": "decision-record",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_address_language_is_not_a_private_location": {
+      "suite": "escalation-quality",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_fixed_generation_component": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_security_replay_preserves_original_controls": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_member_removed_during_open_transaction_preserves_others_guidance": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_engineering_demotion_invalidates_exports_and_pending_service_grants": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_company_suspension_invalidates_all_existing_sessions_only_in_that_company": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_observed_removal_with_stale_lease_and_overdue_alert": {
+      "suite": "timed-purge",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_pending_and_expired_records_are_minimized": {
+      "suite": "timed-purge",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_authenticated_backup_replays_denials_before_read_or_index": {
+      "suite": "restore-replay",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_corrupt_or_expired_archive_never_reaches_restore": {
+      "suite": "restore-replay",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_recovery_command_selector_is_closed": {
+      "suite": "restore-replay",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_recovery_process_uses_private_runner": {
+      "suite": "restore-replay",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_current_recommendation_with_offline_vectors": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_revoke_during_generation": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_worker_setting_alone_cannot_read": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_employee_review_reuse_and_withdrawal": {
+      "suite": "browser-journey",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_widths_keyboard_and_errors": {
+      "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_offline_recovery": {
+      "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_independent_exercise_remains_unverified": {
+      "suite": "handoff-evidence",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_signed_static_findings_errors_and_partial_coverage": {
+      "suite": "promotion-denial",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_signed_rehearsal_and_candidate_drift": {
+      "suite": "promotion-denial",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_mandatory_inventory_exact_even_with_same_total": {
+      "suite": "promotion-denial",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_stale_replayed_or_untrusted_evidence": {
+      "suite": "promotion-denial",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_listener_accepts_only_own_private_address": {
+      "suite": "full-regression",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_listener_rejects_unexpected_container": {
+      "suite": "full-regression",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_listener_health_check_is_direct": {
+      "suite": "full-regression",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_replace_encoder_pipeline_and_roll_back": {
+      "suite": "full-regression",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_two_companies_and_real_local_answer": {
+      "suite": "integrated-demo",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_exact_candidate_coverage": {
+      "suite": "full-regression",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_even_complete_metadata_cannot_enable_first_read": {
+      "suite": "promotion-denial",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_bandit_policy_and_exception_audit": {
+      "suite": "full-regression",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_guides_and_current_evidence": {
+      "suite": "portfolio-handoff",
+      "status": "passed"
+    },
+    "tests/test_C12.py::test_native_bind_and_fixture_validation": {
+      "suite": "full-regression",
+      "status": "passed"
+    }
+  }
+}

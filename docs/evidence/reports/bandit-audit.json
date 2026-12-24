@@ -1,0 +1,61 @@
+{
+  "tool": "bandit",
+  "version": "1.8.3",
+  "generated_at": "2026-12-24T17:55:01Z",
+  "revision": "4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57",
+  "run_id": "8995e9f3ce3a489e814c658266595317",
+  "source_list_sha256": "8303913b428770200f12b8eee664fa4d5d9e2ecadbccb0bfadd43d40ce91245f",
+  "coverage_sha256": "ced9ea1c961bff1f3bfc7aac29080a26af4a0f39146b554b47f461331a8247ed",
+  "files": 28,
+  "loc": 2116,
+  "policy": {
+    "args": [
+      "-q",
+      "-r",
+      "src",
+      "-f",
+      "json"
+    ],
+    "exit_code": 0,
+    "sha256": "347119e1317d2706c0371b455b75457f6e0b2ba75e34eb0a8d46f38ab33423d6",
+    "findings": 0,
+    "errors": 0,
+    "skipped_tests": 3
+  },
+  "audit": {
+    "args": [
+      "-q",
+      "-r",
+      "src",
+      "-f",
+      "json",
+      "--ignore-nosec"
+    ],
+    "exit_code": 1,
+    "errors": 0,
+    "skipped_tests": 0,
+    "findings": [
+      {
+        "test_id": "B311",
+        "filename": "src/delaycue/domain/__init__.py",
+        "line_number": 55,
+        "issue_severity": "LOW",
+        "issue_confidence": "HIGH"
+      },
+      {
+        "test_id": "B404",
+        "filename": "src/delaycue/recovery.py",
+        "line_number": 9,
+        "issue_severity": "LOW",
+        "issue_confidence": "HIGH"
+      },
+      {
+        "test_id": "B603",
+        "filename": "src/delaycue/recovery.py",
+        "line_number": 61,
+        "issue_severity": "LOW",
+        "issue_confidence": "HIGH"
+      }
+    ]
+  }
+}

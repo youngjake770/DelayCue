@@ -1,0 +1,9 @@
+{
+  "encoder": "751bff37182d3f1213fa05d7196b954e230abad9",
+  "initial": "mean-l2-v1",
+  "standby": "cls-l2-v1",
+  "standby_rank_at_3": 2,
+  "generation_after_rollback": 1,
+  "purpose": "Migration rehearsal only. Same weights and different pooling.",
+  "withdrawn_rows": 0
+}

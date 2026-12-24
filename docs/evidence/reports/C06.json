@@ -1,0 +1,40 @@
+{
+  "milestone": "C06",
+  "revision": "3987c135eb7c3155be962ebf6b7f694f0b842861c2cb536d35f39d0c7b859f0b",
+  "run_id": "80abd9232c8b4628b5eb1856dbf9f094",
+  "suites": {
+    "memory-isolation": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "privacy-suppression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "usage-accounting": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C06.py::test_private_failure_and_confirmed_attempt_have_different_visibility": {
+      "suite": "memory-isolation",
+      "status": "passed"
+    },
+    "tests/test_C06.py::test_versioned_outcome_neither_publishes_nor_grants_access": {
+      "suite": "memory-isolation",
+      "status": "passed"
+    },
+    "tests/test_C06.py::test_repeats_do_not_unlock_sparse_counts_or_exports": {
+      "suite": "privacy-suppression",
+      "status": "passed"
+    },
+    "tests/test_C06.py::test_fixture_and_correction": {
+      "suite": "usage-accounting",
+      "status": "passed"
+    }
+  }
+}

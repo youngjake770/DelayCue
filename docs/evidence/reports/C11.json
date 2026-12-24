@@ -1,0 +1,40 @@
+{
+  "milestone": "C11",
+  "revision": "0d90eb793c9eb3d58034bcdde9a22279b3d59f80a2d5ffb8eee0d43a5d53e7bd",
+  "run_id": "3f3a0102f8824d13a83cbfbe6103c740",
+  "suites": {
+    "accessible-layout": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser-journey": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "handoff-evidence": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C11.py::test_employee_review_reuse_and_withdrawal": {
+      "suite": "browser-journey",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_widths_keyboard_and_errors": {
+      "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_offline_recovery": {
+      "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_independent_exercise_remains_unverified": {
+      "suite": "handoff-evidence",
+      "status": "passed"
+    }
+  }
+}

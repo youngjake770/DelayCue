@@ -1,0 +1,64 @@
+{
+  "milestone": "C10",
+  "revision": "e0433b8c4d1eca5e9f45ee229ab19953f45df9930ca3c1e5a064b90d6db53ea0",
+  "run_id": "24d6317ebba348db8f313c1ce6a45d43",
+  "suites": {
+    "access-withdrawal": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "restore-replay": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "timed-purge": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C10.py::test_member_removed_during_open_transaction_preserves_others_guidance": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_engineering_demotion_invalidates_exports_and_pending_service_grants": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_company_suspension_invalidates_all_existing_sessions_only_in_that_company": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_observed_removal_with_stale_lease_and_overdue_alert": {
+      "suite": "timed-purge",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_pending_and_expired_records_are_minimized": {
+      "suite": "timed-purge",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_authenticated_backup_replays_denials_before_read_or_index": {
+      "suite": "restore-replay",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_corrupt_or_expired_archive_never_reaches_restore": {
+      "suite": "restore-replay",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_current_recommendation_with_offline_vectors": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_revoke_during_generation": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_worker_setting_alone_cannot_read": {
+      "suite": "access-withdrawal",
+      "status": "passed"
+    }
+  }
+}

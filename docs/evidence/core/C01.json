@@ -1,0 +1,22 @@
+{
+  "milestone": "C01",
+  "revision": "9abc2f1eadc86f271168a19df9262ea5f8cf8d36f2d8d2670176820a6b21c3c4",
+  "run_id": "fcbccdf48e77499e9708642cb45628ce",
+  "suites": {
+    "clean-boot": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "environment-boundary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real-input-denied": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

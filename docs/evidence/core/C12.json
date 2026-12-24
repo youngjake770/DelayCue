@@ -1,0 +1,192 @@
+{
+  "milestone": "C12",
+  "revision": "4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57",
+  "run_id": "8995e9f3ce3a489e814c658266595317",
+  "suites": {
+    "access-withdrawal": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "accessible-layout": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "browser-journey": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "case-lifecycle": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chat-reset": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "citation-validity": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "clean-boot": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "decision-record": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "environment-boundary": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "escalation-quality": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "full-regression": {
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0
+    },
+    "handoff": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "handoff-evidence": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "independent-review": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "indexing-recovery": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "integrated-demo": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "lexical-reuse": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "local-generation": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "memory-isolation": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "paired-evaluation": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "pickup-math": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "pooled-connections": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "portfolio-handoff": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "privacy-suppression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "promotion-denial": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real-input-denied": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real-pgvector": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "restore-replay": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "role-boundary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "safe-fallback": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scoped-retrieval": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "stale-feed": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tenant-boundary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "time-integrity": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "timed-purge": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "usage-accounting": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "withdrawal": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

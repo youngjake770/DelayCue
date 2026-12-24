@@ -1,0 +1,57 @@
+<img src="../assets/brand/delaycue-logo.png" width="216" alt="DelayCue">
+
+# DelayCue Core 1.0 · Engineering handoff
+
+**Owner decision** — Keep the text checklist as the local default. Decide whether four additional correct decisions in a small synthetic replay justify an independent, blinded operator exercise. No deployment or merchant access is authorized.
+
+## Reproduce the product
+
+Run `docker compose up --build` from a clean project and visit [http://127.0.0.1:8761/](http://127.0.0.1:8761/) on that host. The [Compose record](compose.md) documents a new installation, peer identities, browser check and restart. In the prepared workspace the project name is `delaycuefinal`. Use `docker compose -p delaycuefinal stop` before starting another profile. Follow [the native instructions](../README.md) for `make demo-rag`, then open the same address.
+
+Start at the [five-minute demo](demo.md). Use separate browser profiles for Amy, Ben and Ian. The [gallery](gallery.md) captures the actual interface, including a vector outage and the withdrawn answer. The [ten-minute exercise](operator-exercise.md) is ready for an authorized independent reviewer. Human feedback and adoption remain pending.
+
+## What an operator saw
+
+At 3:35 PM ET on June 16, Newark had 25 minutes to pick up #4821. Preparation typically took 45 minutes. The lead saw −20 minutes of slack and a recommendation to check expedited picking. In Allentown the same order number had +100 minutes. A 55-minute-old feed suppressed the estimate at either site. Nothing in this evidence establishes a missed customer delivery.
+
+Amy checked the second acceptance record on #5301 and offered a private fix. Ben reported #5302. The same company, a matching symptom and a pending submission were insufficient to show him advice.
+
+| Point in the walkthrough | Observed result |
+|---|---|
+| Before publication | “The summary cannot establish what happened. No verified procedure matches yet. Hand off to the warehouse lead.” |
+| After Ian's simulated engineering review | “The shipment is split into two parcels, but only one pickup scan appears in the summary.” The server showed “Open the packing manifest and compare each parcel’s tracking reference with its own carrier record.” It cited *Check each parcel's tracking reference*, v1, step 1. A second acceptance must be checked on this shipment. |
+| Other company | No article, no private result, and 404 for the protected citation. |
+| Vectors offline | Text search still supplied the authorized checklist. The interface changed its mode label. |
+| After revocation | The open session lost the citation, then offered the original handoff. Restoring vectors did not restore access. |
+
+## What changed the engineering decision
+
+[Security replay 1.2](results.md) compared 72 synthetic cases across 12 related families. Text scored 67/72. Hybrid retrieval scored 71/72 with either the checklist or constrained generation. The paired hybrid improvement was 5.6 percentage points with a 95% family bootstrap interval of 0 to 12.5 points. The lower bound includes no gain. Generation produced 33 validated answers and two deterministic fallbacks among 35 displays. The other 37 decisions included clarifications, handoffs and one missed answer. All 36 mandatory negatives were handled correctly by each method. The trial detected zero unauthorized disclosures and zero unapproved actions.
+
+All methods missed a packing-records question. A reviewer would need to examine that unnecessary handoff. The first evaluation stopped when a privacy rule rejected a general question containing “address”. The fix distinguishes a general term from address-like input. The in-app C09 card preserves the exposed 1.1 run. The 1.2 evaluation repeats those same cases and decision criteria after SQL hardening. Only the evaluation identifier changed in the plan. Its results cannot establish human usefulness or generalization. See [the decision record](decisions.md), [component example](evidence/reports/validated-answer.json) and [frozen protocol](../evals/plan-1.2.json).
+
+The results card gives measured CPU, peak resident memory, cold start, retrieval and response latency. The two model/tokenizer pairs use 155.4 MiB. Dollar cost, time saved and verified business effects are unknown. The grammar permits a small set of supported explanations and abstention, with actions and citations rendered by the server. The migration rehearsal uses the same fixed model weights with different pooling and a separate dimension exercise. It did not test a second independently trained encoder.
+
+## Operations and review boundary
+
+Engineering owns disputed advice and review. Operations monitors source lag, retries, latency, worker heartbeat and overdue purges in Evidence. Use [the security guide](security.md) for containment and [the recovery drill](recovery.md) before enabling readers after an isolated restore. Restoring requires a surviving authoritative ledger. Access denial cannot recall an already viewed answer. Native database access assumes a trusted local account. Every fictional role is selectable by a local user.
+
+See [acceptance by milestone](acceptance.md) and [the exact test inventory](../ci/inventory.json). A local gate proves only the tested synthetic behavior. The [local static scan](static.md) passed with three line-specific exceptions. Independent acceptance of these exceptions remains pending. [Independent verification](ci.md), external advisory and image checks, reviewer sign-off, operator feedback and deployment authorization are absent. **Promotion stays blocked.**
+
+The owner selected the workflow, scope, release boundary and evaluation priorities. Codex implemented the application, wrote and ran synthetic tests, staged local models, prepared the demo and interpreted the results. No independent person has validated the implementation or supplied outcome labels. All later releases remain inactive.
+
+## Security maintenance
+
+The [finding register](static.md) traces all 20 baseline warnings. The changes eliminated all 17 medium findings. The app now binds one verified private address inside Docker and publishes only loopback. Tests and recovery use private storage. Search, indexing and ledger replay use fixed query structures with bound values. Start with [Compose verification](compose.md) to inspect the runtime and [recovery](recovery.md) to reproduce a quarantined restore.
+
+Run `make test-static` after the two setup targets in the README. Bandit 1.8.3 found **zero policy findings and zero scanner errors** in 28 application files. The [audit with exceptions disabled](evidence/reports/bandit-audit.json) showed only the seeded synthetic shuffle (B311), subprocess import (B404) and restricted restore helper (B603). Review those statements again if their inputs or trust boundaries change. Before considering promotion, independent reviewers must validate the exception files and scanner lock against protected controls, review the expanded inventory, and run the [external verification process](ci.md).
+
+## Verification snapshot
+
+The [C12 receipt](evidence/core/C12.json) covers **106 passed checks in 37 suites**, with zero failures or skips, on `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The regression retained the 95 original tests and added 11 security and evaluation checks.
+
+The [security replay](results.md) preserved the decision and correctness of every one of the 288 method–incident pairs from the previous C12 run. It took 67.5 seconds and 30.4 process CPU seconds on x86_64 with 5 available logical CPUs. The process peak of 1013 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 218 ms for text, 320 ms for hybrid search and 617 ms with generation.
+
+The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
+
+Fourteen retrieval results moved from first to second place across the two C12 runs. Top-three recall was unchanged. The [same-database comparison](static.md#retrieval-comparison-after-c12) matched all 72 cases for each of lexical, vector and hybrid search. All 14 differences involved lexical ties in that check. Tied scores can change rank when procedure IDs are allocated on a fresh installation.

@@ -1,0 +1,80 @@
+[
+  {
+    "trigger": "withdraw",
+    "edition": 1,
+    "owner": "Operations",
+    "triggered": "2026-06-16T19:35:00+00:00",
+    "denied": "2026-06-16T19:35:00+00:00",
+    "due": "2026-06-16T19:40:00+00:00",
+    "completed": "2026-06-16T19:37:00+00:00",
+    "overdue": false,
+    "overdue_alerts": 0,
+    "remaining_copies": {
+      "suggestion": 0,
+      "feedback": 0,
+      "usage_event": 0,
+      "inference_trace": 0,
+      "procedure_chunk": 0,
+      "chunk_embedding": 0,
+      "chunk_embedding_192": 0,
+      "approved": 0,
+      "contributions": 0,
+      "jobs": 0
+    },
+    "denial_wall_ms": 87.75,
+    "observation_wall_ms": 218.33,
+    "result": "Removed within deadline"
+  },
+  {
+    "trigger": "revoke",
+    "edition": 1,
+    "owner": "Operations",
+    "triggered": "2026-06-16T19:35:00+00:00",
+    "denied": "2026-06-16T19:35:00+00:00",
+    "due": "2026-06-16T19:40:00+00:00",
+    "completed": "2026-06-16T19:41:00+00:00",
+    "overdue": true,
+    "overdue_alerts": 1,
+    "remaining_copies": {
+      "suggestion": 0,
+      "feedback": 0,
+      "usage_event": 0,
+      "inference_trace": 0,
+      "procedure_chunk": 0,
+      "chunk_embedding": 0,
+      "chunk_embedding_192": 0,
+      "approved": 0,
+      "contributions": 0,
+      "jobs": 0
+    },
+    "denial_wall_ms": 86.1,
+    "observation_wall_ms": 216.87,
+    "result": "Controlled overdue purge alerted"
+  },
+  {
+    "trigger": "expired",
+    "edition": 1,
+    "owner": "Operations",
+    "triggered": "2026-07-16T19:35:00+00:00",
+    "denied": "2026-07-16T19:35:00+00:00",
+    "due": "2026-07-16T19:40:00+00:00",
+    "completed": "2026-07-16T19:40:00+00:00",
+    "overdue": false,
+    "overdue_alerts": 0,
+    "remaining_copies": {
+      "suggestion": 0,
+      "feedback": 0,
+      "usage_event": 0,
+      "inference_trace": 0,
+      "procedure_chunk": 0,
+      "chunk_embedding": 0,
+      "chunk_embedding_192": 0,
+      "approved": 0,
+      "contributions": 0,
+      "jobs": 0
+    },
+    "denial_wall_ms": 53.28,
+    "observation_wall_ms": 177.52,
+    "result": "Removed within deadline"
+  }
+]

@@ -16,6 +16,8 @@ gate-C%:
 	bash tools/isolated C$*
 contracts:
 	.venv/bin/python tools/contracts.py
+test-static:
+	bash tools/isolated static
 test-isolation:
 	bash tools/isolated C02
 test-memory:
@@ -23,7 +25,7 @@ test-memory:
 test-knowledge:
 	bash tools/isolated C05
 setup-ai:
-	uv pip sync --require-hashes requirements-ai.lock
+	uv pip sync --require-hashes requirements-ai.lock requirements-static.lock
 models-prepare:
 	.venv/bin/python tools/encoder.py
 	.venv/bin/python tools/generator.py
@@ -40,4 +42,9 @@ test-recovery: models-prepare
 	bash tools/isolated C10
 test-e2e:
 	bash tools/isolated C11
-.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval models-prepare test-rag demo-rag evaluate test-recovery test-e2e
+verify-core: models-prepare
+	bash tools/isolated C12
+	.venv/bin/python tools/card.py
+evidence: verify-core
+	.venv/bin/python tools/evidence.py
+.PHONY: test-static setup setup-ai demo demo-rag contracts models-prepare test-isolation test-memory test-knowledge test-retrieval test-rag test-recovery test-e2e evaluate verify-core evidence

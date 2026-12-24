@@ -1,0 +1,22 @@
+{
+  "milestone": "C06",
+  "revision": "3987c135eb7c3155be962ebf6b7f694f0b842861c2cb536d35f39d0c7b859f0b",
+  "run_id": "80abd9232c8b4628b5eb1856dbf9f094",
+  "suites": {
+    "memory-isolation": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "privacy-suppression": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "usage-accounting": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

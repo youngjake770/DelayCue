@@ -1,0 +1,29 @@
+name: Independent synthetic verification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, Linux, X64, delaycue-ephemeral-v1]
+    environment: delaycue-independent
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          clean: true
+      - name: Inspect exact build and run all protected checks
+        run: /opt/delaycue-policy/ci/run.sh
+      - name: Sign approved subject digests and independently remeasure
+        run: |
+          set -euo pipefail
+          openssl pkeyutl -sign -rawin -inkey /run/delaycue-signing/ed25519.pem -in build/ci/statement.json -out build/ci/signature
+          python3 -I -c 'import runpy,sys; sys.path.insert(0,"/opt/delaycue-policy/ci"); runpy.run_module("measure",run_name="__main__")' verify
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: candidate-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: build/ci/
+          if-no-files-found: error
+          retention-days: 1

@@ -1,0 +1,56 @@
+[
+  {
+    "viewport": [
+      390,
+      844
+    ],
+    "errors": [],
+    "overflow": false,
+    "touch": true
+  },
+  {
+    "viewport": [
+      768,
+      1024
+    ],
+    "errors": [],
+    "overflow": false,
+    "touch": true
+  },
+  {
+    "viewport": [
+      1366,
+      768
+    ],
+    "errors": [],
+    "overflow": false,
+    "touch": false
+  },
+  {
+    "viewport": [
+      1440,
+      900
+    ],
+    "errors": [],
+    "overflow": false,
+    "touch": false
+  },
+  {
+    "viewport": [
+      683,
+      384
+    ],
+    "errors": [],
+    "overflow": false,
+    "touch": true
+  },
+  {
+    "viewport": [
+      320,
+      640
+    ],
+    "errors": [],
+    "overflow": false,
+    "touch": true
+  }
+]

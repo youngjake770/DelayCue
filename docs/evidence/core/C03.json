@@ -1,0 +1,22 @@
+{
+  "milestone": "C03",
+  "revision": "5063cb238481ca012b107eb9068e6e1084fa4717c5230b3d159b143495611f15",
+  "run_id": "b1f35f271c444dcbac5cb7e3e0a14f6e",
+  "suites": {
+    "pickup-math": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "stale-feed": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "time-integrity": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

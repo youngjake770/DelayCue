@@ -1,0 +1,48 @@
+{
+  "milestone": "C05",
+  "revision": "54929444d14d4f5bbc4d847683392f057abab56ee5525b24de0d06e2bd106e5d",
+  "run_id": "38fdf5885c2545a99de3d4af1401b171",
+  "suites": {
+    "independent-review": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "lexical-reuse": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "withdrawal": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C05.py::test_clean_query_and_fusion": {
+      "suite": "lexical-reuse",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_private_submission_correction_and_concurrent_review": {
+      "suite": "independent-review",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_opt_in_private_submission_and_separate_approval": {
+      "suite": "independent-review",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_immediate_approved_text_and_protected_evidence": {
+      "suite": "lexical-reuse",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_revoke_in_open_session": {
+      "suite": "withdrawal",
+      "status": "passed"
+    },
+    "tests/test_C05.py::test_feedback_bound_to_display_and_safety_suspension": {
+      "suite": "withdrawal",
+      "status": "passed"
+    }
+  }
+}

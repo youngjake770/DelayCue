@@ -1,0 +1,72 @@
+{
+  "milestone": "C01",
+  "revision": "9abc2f1eadc86f271168a19df9262ea5f8cf8d36f2d8d2670176820a6b21c3c4",
+  "run_id": "fcbccdf48e77499e9708642cb45628ce",
+  "suites": {
+    "clean-boot": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "environment-boundary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real-input-denied": {
+      "passed": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C01.py::test_restart": {
+      "suite": "clean-boot",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_environment": {
+      "suite": "environment-boundary",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[production]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[shadow]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[credential]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[import]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[sync]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[connect]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[reconnect]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[training]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[commit]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    },
+    "tests/test_C01.py::test_no_ingress[arbitrary-file]": {
+      "suite": "real-input-denied",
+      "status": "passed"
+    }
+  }
+}

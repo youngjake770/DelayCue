@@ -1,0 +1,41 @@
+{
+  "scope": "Development only, fixed approved evidence and varied short questions",
+  "trials": [
+    {
+      "validated": true,
+      "fallback": false,
+      "ms": 293.69
+    },
+    {
+      "validated": true,
+      "fallback": false,
+      "ms": 325.27
+    },
+    {
+      "validated": true,
+      "fallback": false,
+      "ms": 316.55
+    },
+    {
+      "validated": true,
+      "fallback": false,
+      "ms": 316.76
+    },
+    {
+      "validated": false,
+      "fallback": true,
+      "ms": 215.09
+    },
+    {
+      "validated": true,
+      "fallback": false,
+      "ms": 258.69
+    }
+  ],
+  "generated": 5,
+  "total": 6,
+  "supported": 5,
+  "citations": 5,
+  "independent_usefulness": null,
+  "rubric": "Every generated display must match both facts and every authorized identifier. Fallback excluded from generated count."
+}

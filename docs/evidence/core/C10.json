@@ -1,0 +1,22 @@
+{
+  "milestone": "C10",
+  "revision": "e0433b8c4d1eca5e9f45ee229ab19953f45df9930ca3c1e5a064b90d6db53ea0",
+  "run_id": "24d6317ebba348db8f313c1ce6a45d43",
+  "suites": {
+    "access-withdrawal": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    "restore-replay": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "timed-purge": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}
