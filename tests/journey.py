@@ -152,7 +152,16 @@ def _employee(amy, profile):
     first = _report(amy, "5301")
     # Reopening through the same report form reuses the existing incident.
     assert first == _report(amy, "5301")
-    expect(amy.get_by_role("button", name=re.compile("Order #5301"))).to_have_count(1)
+    entry = amy.get_by_role("button", name=re.compile("Order #5301"))
+    expect(entry).to_have_count(1)
+    expect(amy.locator("#decision")).to_be_focused()
+    amy.keyboard.press("Escape")
+    expect(entry).to_have_attribute("aria-expanded", "false")
+    expect(entry).to_be_focused()
+    amy.keyboard.press("Enter")
+    expect(entry).to_have_attribute("aria-expanded", "true")
+    expect(amy.locator("#decision")).to_be_focused()
+    expect(amy.get_by_role("article")).to_contain_text("Order #5301")
     expect(_button(amy, "Evidence")).to_have_count(0)
     assert amy.request.get(ORIGIN+"/api/export").status == 403
     panel = _ask(amy, QUESTION)

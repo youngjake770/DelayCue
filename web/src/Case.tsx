@@ -240,7 +240,9 @@ export function Workflow({c,user,update}:Props) {
 }
 
 export function Delivery({c,user,update,close}: Props & {close:()=>void}) {
-  return <article className="panel case" aria-labelledby="decision">
+  return <article className="panel case" aria-labelledby="decision" onKeyDown={e => {
+    if (e.key === "Escape" && !e.defaultPrevented && !e.nativeEvent.isComposing) close()
+  }}>
     <div className="case-bar">
       <button className="plain back" onClick={close}><ArrowLeft size={18} aria-hidden/>Risk inbox</button>
       <span className="order"><Truck size={20} aria-hidden/>{order(c.number)}</span>
