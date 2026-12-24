@@ -56,4 +56,7 @@ def bootstrap(socket=SOCKET):
                 sql(c,"insert into revisions values (:n,:h)",n=path.name,h=digest)
                 sql(c,"delete from alembic_version")
                 sql(c,"insert into alembic_version values (:v)",v=path.stem)
+        if (ROOT/"migrations"/"003.sql").exists():
+            from .domain import seed
+            seed(c)
     admin.dispose()

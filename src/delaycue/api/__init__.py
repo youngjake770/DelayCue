@@ -47,3 +47,5 @@ app.mount("/assets",StaticFiles(directory=dist/"assets",check_dir=False))
 
 from ..identity import router as users
 app.include_router(users)
+from .risk import router as risk
+app.include_router(risk)

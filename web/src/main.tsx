@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client"
 import { ArrowRight, Building2, ChevronDown, FlaskConical, LogOut, RefreshCw, WifiOff } from "lucide-react"
 import { auth, checkHealth, type Session } from "./api"
 import "./theme.css"
-import { date, et } from "./format"
+import { Inbox } from "./Inbox"
 
 const roles = {lead:"Warehouse lead", employee:"Employee", engineer:"Engineer", auditor:"Auditor"}
 const staff = {
@@ -112,19 +112,7 @@ function App() {
   }, [])
   return <>
     <Masthead user={user} login={connect} logout={() => connect("logout")}/>
-    {user ? <main className="wrap">
-      <div className="status">
-        <span className={user.age > 10 ? "stale" : "fresh"}>
-          Warehouse sync {user.age ? user.age + " min ago" : "just now"}
-        </span>
-        <span>{date(user.now)} · {et(user.now)}</span>
-      </div>
-      <section className="panel welcome">
-        <p className="eyebrow">{user.company} · {user.site}</p>
-        <h1>{user.name}</h1>
-        <p role="status">{roles[user.role]} · No cases to display.</p>
-      </section>
-    </main> : <Welcome>
+    {user ? <Inbox key={user.identity} user={user} setUser={setUser}/> : <Welcome>
       {status === "signed-out" && <SignIn login={connect}/>}
       {status === "loading" && <p role="status">Opening the local workspace…</p>}
       {status === "offline" && <>

@@ -43,3 +43,18 @@ def test_no_ingress(kind,monkeypatch):
     with pytest.raises(PermissionError): require_synthetic("fixture")
 
 from hardening import test_private_socket_root
+
+
+@pytest.mark.suite("clean-boot")
+def test_shuffle_only_orders_synthetic_history():
+    from random import Random
+    from support import admin
+    expected = list(range(30, 61))
+    Random(41).shuffle(expected)
+    with admin.begin() as c:
+        for tenant in ("a", "b"):
+            durations = sql(c, """select (f.payload->>'minutes')::int from fact f
+                 join shipment s on f.tenant=s.tenant and f.entity=s.id
+                 where f.tenant=:tenant and f.source='Completed' order by s.number""",
+                 tenant=tenant).scalars().all()
+            assert durations == expected

@@ -28,7 +28,7 @@ RUN --mount=type=secret,id=proxy_ca \
 RUN --network=none --mount=type=bind,target=/context \
     --mount=type=bind,from=frontend,source=/app/web/dist,target=/bundle \
     mkdir -p /app/web/dist /app/assets \
- && cp -R /context/src /context/migrations /app/ \
+ && cp -R /context/src /context/migrations /context/fixtures /app/ \
  && cp -R /context/assets/brand /app/assets/ \
  && cp -R /bundle/. /app/web/dist/ \
  && chmod -R a=rX /app

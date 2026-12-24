@@ -50,3 +50,10 @@ export const auth = {
   login: (identity: string) => request<Session>("login", {identity}),
   logout: (session: Session) => request<{ok:true}>("logout", {}, session),
 }
+
+export type Risk = Wire.Risk
+export type ClockAction = "stale"|"restore"|"advance"|"reset"
+export const risk = {
+  get: () => request<Risk>("risk"),
+  clock: (action:ClockAction, user:Session) => request<Session>("clock", {action}, user),
+}
