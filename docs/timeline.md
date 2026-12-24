@@ -12,7 +12,7 @@ Select a milestone number for a worked example with source and test links. Selec
 |---|---|---|---|---|
 | [C01](milestones/C01.md) · [receipt](evidence/core/C01.json) | 16:23:41 | The local app, worker and database survived a restart with real-data inputs blocked. | 12 | 14 |
 | [C02](milestones/C02.md) · [receipt](evidence/core/C02.json) | 16:25:43 | Tenant and role checks isolated identical order numbers, even on reused connections. | 6 | 6 |
-| [C03](evidence/core/C03.json) | 16:29:19 | The inbox explained why order #4821 had 20 minutes too little preparation time. Stale data hid the estimate. | 10 | 10 |
+| [C03](milestones/C03.md) · [receipt](evidence/core/C03.json) | 16:29:19 | The inbox explained why order #4821 had 20 minutes too little preparation time. Stale data hid the estimate. | 10 | 10 |
 | [C04](evidence/core/C04.json) | 16:32:24 | A chat reset cleared private details while confirmed steps survived a shift handoff. | 7 | 7 |
 | [C05](evidence/core/C05.json) | 16:36:13 | A second person had to review a submitted fix before colleagues could find it. Withdrawal ended reuse. | 6 | 6 |
 | [C06](evidence/core/C06.json) | 16:38:20 | Reports separated displays from verified outcomes. A correction changed the result from 9 of 10 to 8 of 10 known outcomes. | 4 | 4 |
