@@ -57,3 +57,18 @@ export const risk = {
   get: () => request<Risk>("risk"),
   clock: (action:ClockAction, user:Session) => request<Session>("clock", {action}, user),
 }
+
+export interface Report {number:string, issue:string, expected:string, tried:string}
+export type Case = Wire.Delivery
+export type Action = "acknowledge" | "snooze" | "dismiss" | "resolve" | "reopen" | "attempt" |
+  "handoff" | "assign" | "dispute" | "escalate"
+export type ChatAction = "ask" | "checked" | "failed" | "reset" | "forget"
+export type Answer = Wire.Answer
+export const cases = {
+  list: () => request<Case[]>("cases"),
+  report: (report:Report, user:Session) => request<Case>("report", report, user),
+  action: (c:Case, action:Action, text:string, user:Session) =>
+    request<Case>("cases/"+c.id+"/action", {rev:c.rev,action,text}, user),
+  help: (c:Case, action:ChatAction, question:string, user:Session) =>
+    request<Answer>("cases/"+c.id+"/help", {question, action}, user),
+}

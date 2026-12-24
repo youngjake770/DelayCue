@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { ArrowLeft, ArrowRight, ChartNoAxesGantt, ChevronRight, CircleCheck, CircleHelp, CircleMinus, CircleX, ClipboardCheck, Database, GitCompareArrows, TriangleAlert, Truck, Warehouse, X } from "lucide-react"
 import type { Risk, Session } from "./api"
 import { date, et, forecastMinutes, headline, order, slackLabel } from "./format"
@@ -83,8 +83,8 @@ function Sources({r}: {r:Risk}) {
   </>
 }
 
-export function Pickup({r, user, close, restore}: {
-  r: Risk, user: Session, close:()=>void, restore?:()=>void
+export function Pickup({r, user, close, restore, children}: {
+  r: Risk, user: Session, close:()=>void, restore?:()=>void, children?:ReactNode
 }) {
   return <article className="panel case" aria-labelledby="decision" onKeyDown={e=> {
     if (e.key === "Escape") close()
@@ -111,6 +111,7 @@ export function Pickup({r, user, close, restore}: {
         </div>
       </section>
       <Sources r={r}/>
+      {children}
     </div>
   </article>
 }

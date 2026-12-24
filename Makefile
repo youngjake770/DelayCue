@@ -18,4 +18,6 @@ contracts:
 	.venv/bin/python tools/contracts.py
 test-isolation:
 	bash tools/isolated C02
-.PHONY: setup demo contracts test-isolation
+test-memory:
+	bash tools/isolated C04
+.PHONY: setup demo contracts test-isolation test-memory

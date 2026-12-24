@@ -49,3 +49,5 @@ from ..identity import router as users
 app.include_router(users)
 from .risk import router as risk
 app.include_router(risk)
+from .cases import router as cases
+app.include_router(cases)

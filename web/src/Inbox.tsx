@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowRight, CheckCircle2, Clock3, CloudOff, Inbox as Tray, Package, RefreshCw, RotateCcw, Timer, UserRound, Warehouse } from "lucide-react"
-import { risk, type Risk, type Session, type ClockAction } from "./api"
+import { ArrowRight, CheckCircle2, Clock3, CloudOff, Inbox as Tray, Package, Plus, RefreshCw, RotateCcw, Timer, UserRound, Warehouse } from "lucide-react"
+import { cases, type Case, risk, type Risk, type Session, type ClockAction } from "./api"
 import { et, date, order } from "./format"
 import { Badge, Pickup } from "./Pickup"
 import "./inbox.css"
+import { Workflow, Delivery, ReportForm, displayName } from "./Case"
 
 type Clock = (action?:ClockAction)=>void
 
@@ -49,6 +50,7 @@ function Entry({r, selected, choose}: {r:Risk, selected:boolean, choose:()=>void
 
 export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}) {
   const [r, setRisk] = useState<Risk>()
+  const [items,setItems] = useState<Case[]>([])
   const [selected,setSelected] = useState<string>("4821")
   const [last,setLast] = useState("4821")
   const [site, setSite] = useState("")
@@ -66,12 +68,14 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
         setUser(next)
       }
       if (user.role !== "auditor") {
-        const next = await risk.get()
+        const [next, list] = await Promise.all([risk.get(),cases.list()])
         if (!alive.current) return
         setRisk(next)
+        setItems(list)
       }
     } catch (err) {
       setRisk(undefined)
+      setItems([])
       setError(err instanceof Error ? err.message : "Could not load the inbox.")
     } finally { setBusy(false) }
   }
@@ -80,10 +84,16 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
     return () => { alive.current = false }
   }, [])
   const match = (name:string) => (!site || site === user.site) && (!owner || owner === name)
-  const lead = r?.owner || ""
+  const pickup = items.find(c=>c.number === r?.number)
+  const lead = pickup ? displayName(pickup.owner) : r?.owner || ""
+  const reports = items.filter(c=>c.number !== r?.number && match(displayName(c.owner)))
+  const chosen = reports.find(c=>c.number === selected)
   const prediction = r && match(lead)
-  const count = prediction ? 1 : 0
-  const shown = prediction && selected === r?.number
+  const count = reports.length + (prediction ? 1 : 0)
+  const showingPickup = prediction && selected === r?.number
+  const reporting = selected === "report"
+  const shown = showingPickup || !!chosen || reporting
+  const mayReport = user.role === "lead" || user.role === "employee"
   function toggle(next:string) {
     if (next) setLast(next)
     setSelected(next)
@@ -92,6 +102,10 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
       target?.focus({preventScroll:true})
       if (next || window.matchMedia("(max-width: 900px)").matches) window.scrollTo(0,0)
     })
+  }
+  function update(next: Case) {
+    setItems(current=>[next,...current.filter(item=>item.id !== next.id)])
+    if (!match(displayName(next.owner))) setOwner("")
   }
   return <>
     <Status user={user} clock={refresh} busy={busy}/>
@@ -112,21 +126,31 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
             <select aria-label="Filter by owner" value={owner} onChange={e=> setOwner(e.target.value)}>
               <option value="">All owners</option>
               <option value={user.name}>Assigned to me</option>
-              {[lead].filter(name=>name && name !== user.name).map(name=><option key={name}>{name}</option>)}
+              {[...new Set([lead,...items.map(c=>displayName(c.owner))])].filter(name=>name && name !== user.name).map(name=><option key={name}>{name}</option>)}
               <option>Unassigned</option>
             </select>
           </label>
         </div>
-        {r && prediction && <Entry r={{...r,owner:lead}} selected={!!shown} choose={()=>toggle(r.number)}/>}
+        {r && prediction && <Entry r={{...r,owner:lead}} selected={!!showingPickup} choose={()=>toggle(r.number)}/>}
+        {reports.map(c=><button key={c.id} id={"order-"+c.number} className="entry" aria-expanded={selected === c.number} onClick={()=>toggle(c.number)}>
+          <span className="row"><span className="order"><Package size={19} aria-hidden/>{order(c.number)}</span><span className="badge">{c.state}</span></span>
+          <span className="entry-name">Delivery issue<ArrowRight size={18} aria-hidden/></span>
+          <span className="entry-meta"><span><Timer size={16} aria-hidden/>Due {et(c.due)}</span><span><UserRound size={16} aria-hidden/>{displayName(c.owner)}</span></span>
+        </button>)}
         {r && !count && <div className="empty"><p>No matching cases.</p>
           <button className="plain" onClick={()=> {setOwner("");setSite("")}}>Clear filters</button></div>}
         {!r && busy && <p role="status">Loading cases…</p>}
+        {mayReport && <button id="order-report" className="report" onClick={()=>toggle("report")}><Plus size={18} aria-hidden/>Report a delivery issue</button>}
         {user.role === "lead" && <Controls user={user} clock={refresh} busy={busy}/>}
       </div>
       {error ? <div role="alert" className="panel empty">
         <p>{error}</p><button onClick={()=> refresh()}>Try again</button>
-      </div> : r && shown ? <Pickup r={{...r,owner:lead}} user={user} close={()=>toggle("")}
-        restore={user.role === "lead" && !busy ? ()=>refresh("restore") : undefined}/>
+      </div> : reporting ? <ReportForm user={user} close={()=>toggle("")} done={next=>{ update(next); toggle(next.number) }}/>
+      : chosen ? <Delivery key={chosen.id} c={chosen} user={user} update={update} close={()=>toggle("")}/>
+      : r && showingPickup ? <Pickup r={{...r,owner:lead}} user={user} close={()=>toggle("")}
+        restore={user.role === "lead" && !busy ? ()=>refresh("restore") : undefined}>
+          {pickup && <Workflow c={pickup} user={user} update={update}/>}
+        </Pickup>
       : <div className="panel empty desktop"><Tray size={28} aria-hidden/><p>{busy ? "Checking sources…" : "Select a case to view its evidence."}</p></div>}
     </main>}
   </>

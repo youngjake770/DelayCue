@@ -28,4 +28,6 @@ def clock(request:Request,body:Clock)->User:
             case 'restore':sql(c,"update company set sync_at=clock,epoch=epoch+1")
             case 'stale':sql(c,"update company set sync_at=clock-interval '55 min',epoch=epoch+1")
             case 'advance':sql(c,"update company set clock=clock+interval '5 min',epoch=epoch+1")
+        from ..cases import sweep
+        sweep(c)
         return bind(c,request.cookies['dc'])

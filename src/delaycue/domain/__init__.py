@@ -58,6 +58,13 @@ def seed(c):
             sql(c,"insert into shipment (tenant,number) values(:t,:n) on conflict do nothing",t=s.tenant,n=number)
             append(number,'Completed',BASE-timedelta(days=i+1),minutes=duration,stage='unpicked',service='ground',site=s.site)
 
+        for number in ['5301','5302','5303','5304','5305']:
+            sql(c,"""insert into shipment(tenant,number,carrier,parcels,scans,second_scan)
+            values(:t,:n,:carrier,:parcels,1,:accepted) on conflict(tenant,number) do nothing""",t=s.tenant,n=number,
+            carrier='Peak' if number=='5304' else 'Arrow',parcels=1 if number=='5303' else 2,accepted=number in ('5301','5302','5304'))
+    from ..cases import seed_cases
+    seed_cases(c)
+
 def project(c,at=None)->Risk:
     site,now,sync=sql(c,"select site,clock,sync_at from company").one()
     at=at or now
