@@ -1,0 +1,78 @@
+name: delaycue
+
+x-restricted: &restricted
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"]
+
+x-runtime: &runtime
+  <<: *restricted
+  image: delaycue-core:1.0
+  pull_policy: never
+  volumes: ["socket:/var/run/postgresql:ro"]
+  depends_on:
+    bootstrap: {condition: service_completed_successfully}
+
+services:
+  db:
+    <<: *restricted
+    build: {context: ., target: database}
+    network_mode: none
+    volumes:
+      - data:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "test \"$$(head -n1 /var/lib/postgresql/data/postmaster.pid)\" = 1 && pg_isready -q -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  bootstrap:
+    <<: *runtime
+    build: {context: ., target: application}
+    user: "999:999"
+    command: bootstrap
+    network_mode: none
+    depends_on:
+      db: {condition: service_healthy}
+
+  worker:
+    <<: *runtime
+    user: "1:1"
+    command: worker
+    network_mode: none
+    restart: on-failure:3
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          from delaycue.db import worker, sql;
+          c = worker.connect();
+          exit(0 if sql(c, "select at > now()-interval '60 seconds' from heartbeat").scalar_one() else 1)
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  app:
+    <<: *runtime
+    hostname: delaycue-app
+    ports: ["127.0.0.1:8761:8761"]
+    networks: [private]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from delaycue.__main__ import check_health; check_health()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  data:
+  socket:
+networks:
+  private:
+    driver_opts:
+      com.docker.network.bridge.enable_ip_masquerade: "false"
+      com.docker.network.bridge.enable_icc: "false"

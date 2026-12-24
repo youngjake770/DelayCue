@@ -1,0 +1,7 @@
+set -eu
+tools/postgres.sh start "$DELAYCUE_SOCKET"
+trap 'tools/postgres.sh stop "$DELAYCUE_SOCKET"' EXIT
+(cd web && node --test tests/*.test.mjs && node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build --outDir /tmp/web && diff -qr /tmp/web dist)
+python -m delaycue bootstrap
+python tools/contracts.py --check
+python tools/gate.py "$@"

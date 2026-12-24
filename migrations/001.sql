@@ -1,0 +1,13 @@
+revoke all on schema public from public;
+revoke all on database postgres from public;
+create role dc_runtime login nosuperuser nobypassrls noinherit;
+create role dc_worker login nosuperuser nobypassrls noinherit;
+grant connect on database postgres to dc_runtime,dc_worker;
+grant usage on schema public to dc_runtime,dc_worker;
+alter default privileges revoke execute on functions from public;
+create table installation(singleton bool primary key check(singleton),installed timestamptz not null default now());
+insert into installation(singleton) values(true);
+grant select on installation to dc_runtime,dc_worker;
+create table heartbeat(singleton bool primary key check(singleton),at timestamptz not null);
+grant select,update,insert on heartbeat to dc_worker;
+grant select on heartbeat to dc_runtime;

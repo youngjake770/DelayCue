@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p build/{gate-work,reports,gates}
+temp=$(mktemp -d "$PWD/build/gate-work/runXXXXXX")
+printf 'root:x:0:0:root:/root:/bin/sh\ngate:x:%s:%s:gate:/tmp:/bin/sh\n' "$(id -u)" "$(id -g)" > "$temp/passwd"
+# Give tests a read-only copy of the inputs. No .git, tracker, parent logs,
+# database clusters, shell history, credentials or build caches are mounted.
+stage=$temp/snapshot
+mkdir -p "$stage"/{.venv,web/node_modules,build/{pg-cache,models,reports,gates}}
+tar --exclude=node_modules --exclude=__pycache__ --exclude='*.pyc' --exclude='.env*' \
+    -cf - .dockerignore AGENTS.md DELAYCUE_MASTER_PROMPT.md Dockerfile Makefile \
+    README.md compose.yaml pyproject.toml requirements*.in requirements*.lock \
+    assets migrations src tests tools web | tar -xf - -C "$stage"
+ln -s pg-cache/17.12-vector-0.8.7/usr/lib/postgresql/17 "$stage/build/pg"
+extra=(-v "$PWD/.venv:$PWD/.venv:ro" -v "$PWD/web/node_modules:$PWD/web/node_modules:ro"
+       -v "$PWD/build/pg-cache:$PWD/build/pg-cache:ro")
+if [[ -d build/models ]]; then extra+=(-v "$PWD/build/models:$PWD/build/models:ro"); fi
+for d in /opt/codex/runtimes/codex-primary-runtime/dependencies/{python,node};do
+ if [[ -d $d ]]; then extra+=(-v "$d:$d:ro"); fi
+done
+# Use only the local distribution and prepared dependencies. Never pass the Docker socket.
+docker run --pull never --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges --shm-size 512m \
+ --user "$(id -u):$(id -g)" -v /usr:/usr:ro -v /etc/fonts:/etc/fonts:ro "${extra[@]}" \
+ --tmpfs "/run/delaycue-test:rw,nosuid,nodev,noexec,size=512m,mode=0700,uid=$(id -u),gid=$(id -g)" \
+ -v "$temp/passwd:/etc/passwd:ro" --tmpfs /tmp:rw,nosuid,nodev,exec,size=3g,mode=1777 \
+ -v "$stage:$PWD:ro" -v "$PWD/build/reports:$PWD/build/reports" -v "$PWD/build/gates:$PWD/build/gates" \
+ -w "$PWD" python@sha256:632b142d1919e68b62ff253ce73cec78dc0ea7ae7809f096f50e36311ac3d0b2 \
+ /usr/bin/env -i HOME=/tmp TMPDIR=/tmp LANG=C.UTF-8 TZ=UTC PYTHONDONTWRITEBYTECODE=1 PYTHONUTF8=1 PYTHONNOUSERSITE=1 \
+ PATH="$PWD/.venv/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin:/usr/local/bin:/usr/bin:/bin" \
+ PYTHONPATH=src:tools:. DELAYCUE_PROFILE=synthetic DELAYCUE_SOCKET=/run/delaycue-test/source DELAYCUE_SOURCE_ID="${DELAYCUE_SOURCE_ID:-}" DELAYCUE_RUN_ID="${DELAYCUE_RUN_ID:-}" \
+ bash tools/check "$@"
