@@ -57,6 +57,47 @@ svg { flex: none; }
   .brand img { width: 44px; height: 44px; }
   .mast .row { min-height: 64px; }
 }
+
+.icon { width: 44px; padding: 0; color: var(--secondary); border: none; }
+.switcher {
+  display: inline-flex; position: relative; gap: 8px; align-items: center;
+  min-height: 44px; padding: 4px; font-size: .9375rem; line-height: 1.4; font-weight: 600;
+  border-radius: 8px;
+}
+.switcher small { display: block; font-weight: 450; color: var(--secondary); }
+.switcher select { appearance: none; position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.switcher:focus-within { outline: 3px solid #1865c8; }
+.switcher:hover { background: var(--mist); }
+.switcher svg { color: var(--secondary); }
+.avatar {
+  border-radius: 50%; background: var(--mint); color: var(--action); width: 36px; height: 36px;
+  display: grid; place-items: center; font-size: .875rem; font-weight: 700;
+}
+.simulation { margin-left: auto; padding: 4px 10px; border-radius: 6px; background: var(--mist); }
+.signin { display: grid; width: 100%; gap: 16px; }
+.signin label { font-size: .875rem; font-weight: 600; display: grid; gap: 4px; min-width: 0; }
+.signin select { height: 44px; padding: 8px; border: 1px solid #aab8c6; border-radius: 8px; background: white; font-size: 1rem; font-weight: 400; min-width: 0; }
+.status { display: flex; justify-content: end; align-items: center; gap: 24px; padding-block: 16px; }
+.status span { display: flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: 500; }
+.fresh { color: var(--action); }
+.stale { color: var(--warning); }
+@media (max-width: 850px) {
+  .mast .row { gap: 8px; }
+  .brand img { width: 126px; height: 42px; }
+  .switcher { font-size: .875rem; }
+  .avatar { display: none; }
+}
+@media (max-width: 740px) {
+  .mast .row { flex-wrap: wrap; gap: 0; padding: 8px 0; }
+  .mast .row:has(.switcher) .simulation { margin-right: 4px; }
+  .switcher:has(.avatar) { margin-left: auto; }
+  .switcher:has(svg:first-child) { order: 3; }
+  .simulation { order: 4; }
+  .mast .row:has(.switcher)::after { content: ""; order: 2; width: 100%; height: 1px; background: var(--line); margin: 4px 0; }
+  .avatar { display: grid; }
+  .status { justify-content: space-between; gap: 4px; flex-wrap: wrap; }
+  .status span { font-size: .8125rem; }
+}
 @media (max-width: 600px) {
   .brand img { width: 44px; height: 44px; }
 }

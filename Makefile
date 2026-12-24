@@ -16,4 +16,6 @@ gate-C%:
 	bash tools/isolated C$*
 contracts:
 	.venv/bin/python tools/contracts.py
-.PHONY: setup demo contracts
+test-isolation:
+	bash tools/isolated C02
+.PHONY: setup demo contracts test-isolation

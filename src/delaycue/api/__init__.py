@@ -44,3 +44,6 @@ def logo():return FileResponse(ROOT/"assets/brand/delaycue-logo.png")
 @app.get("/brand/delaycue-icon.png")
 def icon():return FileResponse(ROOT/"assets/brand/delaycue-icon.png")
 app.mount("/assets",StaticFiles(directory=dist/"assets",check_dir=False))
+
+from ..identity import router as users
+app.include_router(users)
