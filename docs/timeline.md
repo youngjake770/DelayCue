@@ -15,7 +15,7 @@ Select a milestone number for a worked example with source and test links. Selec
 | [C03](milestones/C03.md) · [receipt](evidence/core/C03.json) | 16:29:19 | The inbox explained why order #4821 had 20 minutes too little preparation time. Stale data hid the estimate. | 10 | 10 |
 | [C04](milestones/C04.md) · [receipt](evidence/core/C04.json) | 16:32:24 | A chat reset cleared private details while confirmed steps survived a shift handoff. | 7 | 7 |
 | [C05](milestones/C05.md) · [receipt](evidence/core/C05.json) | 16:36:13 | A second person had to review a submitted fix before colleagues could find it. Withdrawal ended reuse. | 6 | 6 |
-| [C06](evidence/core/C06.json) | 16:38:20 | Reports separated displays from verified outcomes. A correction changed the result from 9 of 10 to 8 of 10 known outcomes. | 4 | 4 |
+| [C06](milestones/C06.md) · [receipt](evidence/core/C06.json) | 16:38:20 | Reports separated displays from verified outcomes. A correction changed the result from 9 of 10 to 8 of 10 known outcomes. | 4 | 4 |
 | [C07](evidence/core/C07.json) | 16:42:32 | MiniLM and pgvector found an approved procedure for a paraphrase while excluding a closer match from another company. | 9 | 10 |
 | [C08](evidence/core/C08.json) | 16:46:03 | The server validated local model output and checked access again before showing a cited answer. | 11 | 11 |
 | [C09](evidence/core/C09.json) | 16:51:49 | The [paired evaluation](results.md) kept text search as the default because the hybrid advantage could be zero. | 7 | 8 |
