@@ -78,11 +78,20 @@ def project(c,at=None)->Risk:
     pickup=datetime.fromisoformat(calendar['pickup'])
     warehouse=by.get('Warehouse',{})
     shipment=by.get('Shipment',{})
-    durations=sql(c,"""select cast(payload->>'minutes' as int) from
-       (select distinct on(entity) entity,payload from fact where source='Completed' and received<:at and event>=:lo
-       order by entity,revision desc) history
-       where payload->>'stage'=:p and payload->>'service'=:s and payload->>'site'=:site""",
-       at=at,lo=at-timedelta(days=56),site=site,p=warehouse.get("picking"),s=warehouse.get('service')).scalars().all()
+    # A correction can move a completion out of the window. Filter only after
+    # selecting the latest revision known before the decision.
+    durations = sql(c, """
+        select cast(payload->>'minutes' as int)
+        from (
+            select distinct on (entity) entity, event, payload
+            from fact
+            where source='Completed' and received < :at
+            order by entity, revision desc
+        ) history
+        where event >= :lo and payload->>'stage'=:p
+          and payload->>'service'=:s and payload->>'site'=:site
+    """, at=at, lo=at - timedelta(days=policy.history_days), site=site,
+         p=warehouse.get("picking"), s=warehouse.get("service")).scalars().all()
     decision=evaluate(policy=policy,at=at,pickup=pickup,sync=sync,state=order.get("state"),picking=warehouse.get("picking"),
         handoff=datetime.fromisoformat(shipment['handoff']) if shipment.get('handoff') else None,
         missed=shipment.get('missed',False),durations=durations)

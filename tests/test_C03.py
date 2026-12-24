@@ -23,6 +23,40 @@ def test_replay_and_correction():
         finally:
             with admin.begin() as a:sql(a,"delete from fact where revision=2 and source='Order'")
 
+@pytest.mark.suite("time-integrity")
+def test_corrected_completions_leave_the_comparison_window():
+    received = BASE + timedelta(minutes=1)
+    decision = BASE + timedelta(minutes=2)
+    boundary = decision - timedelta(days=56)
+    # One completion falls on the inclusive lower bound, the other just outside.
+    with admin.begin() as a:
+        ids = sql(a, """
+            insert into fact(tenant,entity,source,revision,event,received,watermark,payload,prior)
+            select f.tenant,f.entity,f.source,2,
+                   case when s.number='H000' then :boundary else :earlier end,
+                   :received,f.watermark,f.payload,f.id
+            from fact f join shipment s on (s.tenant,s.id)=(f.tenant,f.entity)
+            where f.tenant='a' and f.source='Completed' and f.revision=1
+              and s.number in ('H000','H001')
+            returning id
+        """, boundary=boundary, earlier=boundary - timedelta(microseconds=1),
+             received=received).scalars().all()
+    try:
+        assert len(ids) == 2
+        with scope() as (c, _):
+            original = project(c, BASE)
+            assert original.sample == project(c, received).sample == 31
+            current = project(c, decision)
+            assert current.sample == 30 and "Median" in current.assumption
+            later = project(c, decision + timedelta(microseconds=1))
+            assert later.sample == 29 and "fallback" in later.assumption
+            assert project(c, BASE) == original
+        with scope("b-lead") as (c, _):
+            assert project(c, decision).sample == 31
+    finally:
+        with admin.begin() as a:
+            sql(a, "delete from fact where tenant='a' and id=any(:ids)", ids=ids)
+
 @pytest.mark.suite("pickup-math")
 def test_cutoffs():
     for tenant,left,slack,status in [('a',25,-20,'at_risk'),('b',145,100,'normal')]:
