@@ -36,4 +36,6 @@ test-rag: models-prepare
 	bash tools/isolated C08
 evaluate: models-prepare
 	bash tools/isolated C09
-.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval models-prepare test-rag demo-rag evaluate
+test-recovery: models-prepare
+	bash tools/isolated C10
+.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval models-prepare test-rag demo-rag evaluate test-recovery

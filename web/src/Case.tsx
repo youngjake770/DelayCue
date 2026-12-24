@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowLeft, ArrowRight, CalendarClock, Check, ChevronRight, ClipboardList, History, LockKeyhole, MessageCircleQuestion, Package, Truck, UserRound, X } from "lucide-react"
-import { knowledge, type Rating, cases, type Case, type Session, type Action, type Answer, type ChatAction } from "./api"
+import { request, knowledge, type Rating, cases, type Case, type Session, type Action, type Answer, type ChatAction } from "./api"
 import { date, et, order } from "./format"
 import "./case.css"
 import { Share, Citation } from "./Knowledge"
@@ -123,6 +123,18 @@ export function Workflow({c,user,update}:Props) {
   }, [c.rev,user.age,user.now])
   useEffect(() => {
     if (!answer) return
+    let current=true
+    async function recheck() {
+      try {
+        const result=await request<{valid:boolean}>("recheck",{case_id:c.id,version:answer?.version},user)
+        if (result.valid) return
+      } catch { /* Hide a stale recommendation even during a network outage. */ }
+      if (current) {
+        setAnswer(undefined)
+        setStatus("Guidance unavailable. Ask again or hand off to the warehouse lead.")
+      }
+    }
+    const refresh=answer.version ? window.setInterval(recheck,3000) : undefined
     const expiry = window.setTimeout(()=>{
       setAnswer(undefined)
       setStatus("Ask again to recheck the current evidence and authorization.")
@@ -132,6 +144,8 @@ export function Workflow({c,user,update}:Props) {
     }
     document.addEventListener("visibilitychange",hide)
     return () => {
+      current=false
+      window.clearInterval(refresh)
       window.clearTimeout(expiry)
       document.removeEventListener("visibilitychange",hide)
     }

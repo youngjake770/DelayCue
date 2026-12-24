@@ -148,7 +148,8 @@ function Operations({user}: {user:Session}) {
       {data.configured && <button disabled={pending} onClick={()=>simulate(!data.enabled)}>{data.enabled ? "Simulate vector outage" : "Restore vector search"}</button>}
       {failed && <p role="alert">Unable to change search mode. Refresh and try again.</p>}
       <p>{data.approved} approved procedures · {data.pending ? "Semantic indexing pending for " + data.pending : "No pending versions"}</p>
-      <p>Help requests at p95 {data.p95_ms == null ? "unavailable" : Math.round(data.p95_ms)+" ms"} · {data.abstentions} withheld</p>
+      {data.overdue>0 && <p role="alert">{data.overdue} overdue removal alerts. Review the audit timeline.</p>}
+      <p>Help requests at p95 {data.p95_ms == null ? "unavailable" : Math.round(data.p95_ms)+" ms"} · {data.abstentions} withheld · {data.errors} service errors</p>
       <p>Oldest queued work {data.queue_age_seconds} seconds · {data.retries} retries · {data.dead} dead letters</p>
     </>}
   </section>

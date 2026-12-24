@@ -20,6 +20,14 @@ async def local(request:Request,call_next):
     try:
         response=await call_next(request)
     except Exception:
+        from ..identity import context
+        try:
+            with context(request.cookies.get("dc")) as (c,u):
+                sql(c,"insert into runtime_error(tenant) values(dc_tenant())")
+        except Exception:
+            # Keep failures observable without logging a token, request or traceback.
+            import logging
+            logging.getLogger("delaycue").warning("Scoped error counter unavailable")
         response=JSONResponse({"detail":"Local service unavailable. Retry or hand off."},503)
     response.headers.update({"Content-Security-Policy":"default-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"no-referrer","Permissions-Policy":"camera=(), microphone=(), geolocation=()"})
     return response
