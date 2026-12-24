@@ -21,7 +21,7 @@ Select a milestone number for a worked example with source and test links. Selec
 | [C09](milestones/C09.md) · [receipt](evidence/core/C09.json) | 16:51:49 | The [paired evaluation](results.md) kept text search as the default because the hybrid advantage could be zero. | 7 | 8 |
 | [C10](milestones/C10.md) · [receipt](evidence/core/C10.json) | 16:55:56 | Withdrawal blocked access before cleanup. The [restore drill](recovery.md) required replaying revocations before reopening access. | 10 | 12 |
 | [C11](milestones/C11.md) · [receipt](evidence/core/C11.json) | 17:00:19 | Separate browser profiles exercised the review workflow. [Layout checks](gallery.md) covered six widths, keyboard and touch. | 4 | 4 |
-| [C12](evidence/core/C12.json) | 17:55:03 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
+| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 17:55:03 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
 | **All milestones** | | **Python tests** | **95** | **106** |
 
 The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 106 tests, including 14 specific to C12.
