@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "091692e7e55ec7cf9467e635857333f1f64e90062e4d2db60595981a30211db7",
-  "run_id": "6c21f2688bf04e269a424e1b863aa1cd",
+  "revision": "63594599048de6770af943e54aca6595ddc692b6e821d29ff8e53950ebe17df5",
+  "run_id": "d92fd7659f1f4640aff971ac61064231",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -14,7 +14,7 @@
       "skipped": 0
     },
     "browser-journey": {
-      "passed": 1,
+      "passed": 2,
       "failed": 0,
       "skipped": 0
     },
@@ -556,6 +556,10 @@
     },
     "tests/test_C11.py::test_widths_keyboard_and_errors": {
       "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_manual_handoff_preserves_latest_check_and_deadline": {
+      "suite": "browser-journey",
       "status": "passed"
     },
     "tests/test_C11.py::test_offline_recovery": {

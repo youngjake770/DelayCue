@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ArrowRight, CheckCircle2, Clock3, CloudOff, Inbox as Tray, ShieldCheck, Package, Plus, RefreshCw, RotateCcw, Timer, UserRound, Warehouse } from "lucide-react"
 import { cases, type Case, risk, type Risk, type Session, type ClockAction } from "./api"
 import { et, date, order } from "./format"
@@ -56,8 +56,8 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
   const [evidence,show] = useState(user.role === "engineer")
   const [r, setRisk] = useState<Risk>()
   const [items,setItems] = useState<Case[]>([])
-  const [selected,setSelected] = useState<string>("4821")
-  const [last,setLast] = useState("4821")
+  const [view,setView] = useState({selected:"4821", focusId:""})
+  const {selected} = view
   const [site, setSite] = useState("")
   const [owner, setOwner] = useState("")
   const [error, setError] = useState("")
@@ -100,14 +100,14 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
   const shown = showingPickup || !!chosen || reporting
   const mayReport = user.role === "lead" || user.role === "employee"
   function toggle(next:string) {
-    if (next) setLast(next)
-    setSelected(next)
-    requestAnimationFrame(() => {
-      const target = document.getElementById(next ? "decision" : "order-" + last)
-      target?.focus({preventScroll:true})
-      if (next || window.matchMedia("(max-width: 900px)").matches) window.scrollTo(0,0)
-    })
+    setView({selected:next, focusId:next ? "decision" : "order-" + selected})
   }
+  // The form and the replacement case share a heading ID. Focus only after the swap.
+  useLayoutEffect(() => {
+    if (!view.focusId) return
+    document.getElementById(view.focusId)?.focus({preventScroll:true})
+    if (view.selected || window.matchMedia("(max-width: 900px)").matches) window.scrollTo(0,0)
+  }, [view])
   function update(next: Case) {
     setItems(current=>[next,...current.filter(item=>item.id !== next.id)])
     if (!match(displayName(next.owner))) setOwner("")

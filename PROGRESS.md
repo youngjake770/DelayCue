@@ -331,3 +331,27 @@ Schema, models and index generation are unchanged. Next, run `python3 tools/dela
 `python3 tools/delaycue_steps.py verify C12` passed 108 checks across 37 suites with zero failures or skips on `091692e7e55ec7cf9467e635857333f1f64e90062e4d2db60595981a30211db7`, run `6c21f2688bf04e269a424e1b863aa1cd`. The 12 web tests passed. Both Bandit scans reproduced the focused results. All 288 replay decisions matched the previous run. Seventeen retrieval ranks changed without affecting top-three recall. The [manifest](docs/evidence/reports/manifest.json) verified all 31 outputs. See [acceptance](docs/acceptance.md) and the [handoff](docs/handoff.md).
 
 Schema `migrations/010b.sql`, both local models, index generation 1 and the frozen evaluation are unchanged. Independent CI and operator review remain pending. Stop at Core 1.0. Future releases remain inactive.
+
+## Core 1.0 manual handoff · C12 reopened
+
+### 1 · Reproduce the missing deadline
+
+On `e07b2e9bdfa542638b961fda36b3ba9374072f922f53670e8b7c188a0d9d0868`, the new `tests/test_C11.py` browser journey was the only failure in `make gate-C11`. Amy's short manual handoff showed the lead's 3:40 PM ET deadline. After she saved a long note and a later check, the draft ended inside the earlier note. The deadline and latest result were missing. The other four C11 checks and all 12 web tests passed. The proposed `ci/inventory.json` adds the journey and retains all earlier tests.
+
+Schema `migrations/010b.sql`, encoder and generator manifests and index generation 1 are unchanged. Next, fix the draft in `web/src/Case.tsx`, rebuild the frontend and repeat `make gate-C11`.
+
+### 2 · Preserve the deadline and the most recent check
+
+On `0bb79a96e53b4cd7b625bfeb113c4dbacc739da2fad211f78b0d8ddfe1f69877`, `web/src/Case.tsx` keeps short drafts intact. Long drafts put the lead and deadline first and include the latest saved check, with an ellipsis and a pointer to the case timeline when space runs out. The rebuilt frontend passed `make gate-C11` with all five Python checks and 12 web tests. The expanded regression also checked a long note containing emoji, the draft's UTF-16 length, retention of both full notes, the receiving lead and the unchanged deadline. `make test-static` reported zero policy findings and the same three reviewed warnings.
+
+Schema, model manifests and index generation are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect the evidence before updating the handoff.
+
+The first C12 run on this source stopped with 107 passes and two failures. In the generated journey, the heading for the reopened report existed but lacked keyboard focus. The interrupted journey then left the outage screenshot unavailable for the evidence check. The inbox queued focus for the next animation frame, which could precede React replacing the report form. Next, focus the selected view after React commits it, keep the existing focus and evidence requirements, and repeat both gates.
+
+On `63594599048de6770af943e54aca6595ddc692b6e821d29ff8e53950ebe17df5`, `web/src/Inbox.tsx` focuses the destination after the view change commits. The manual handoff test now also checks focus on initial report submission. The existing duplicate-report, Escape and Enter assertions are unchanged. After rebuilding, `make gate-C11` passed five checks and 12 web tests. `make test-static` was clean with the same three audit warnings. Next, repeat the full C12 run and require all reports from that run.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 109 Python checks across 37 suites with zero failures or skips on `63594599048de6770af943e54aca6595ddc692b6e821d29ff8e53950ebe17df5`, run `d92fd7659f1f4640aff971ac61064231`. All 12 web tests passed. Both Bandit scans matched the focused run. All 288 decisions, citations and fallback choices matched the previous replay. The [handoff](docs/handoff.md) records updated timings and rank differences. The [manifest](docs/evidence/reports/manifest.json) covers 31 verified reports.
+
+Schema `migrations/010b.sql`, the local models, index generation 1 and frozen evaluation remain unchanged. Independent CI, review and the operator exercise remain pending. Stop at Core 1.0. All later releases remain inactive.

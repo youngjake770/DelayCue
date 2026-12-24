@@ -91,6 +91,7 @@
   "tests/test_C10.py::test_worker_setting_alone_cannot_read": "access-withdrawal",
   "tests/test_C11.py::test_employee_review_reuse_and_withdrawal": "browser-journey",
   "tests/test_C11.py::test_independent_exercise_remains_unverified": "handoff-evidence",
+  "tests/test_C11.py::test_manual_handoff_preserves_latest_check_and_deadline": "browser-journey",
   "tests/test_C11.py::test_offline_recovery": "accessible-layout",
   "tests/test_C11.py::test_widths_keyboard_and_errors": "accessible-layout",
   "tests/test_C12.py::test_bandit_policy_and_exception_audit": "full-regression",

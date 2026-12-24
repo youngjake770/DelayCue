@@ -2,11 +2,11 @@
 
 **24 December 2026 · Local verification with synthetic data**
 
-The final regression passed **108 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
+The final regression passed **109 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
 
 ## Milestone guides and receipts
 
-Select a milestone number for a worked example with source and test links. Select its receipt for the recorded suite results. Times show when local verification passed, to the second, from the [milestone tracker](../.delaycue/core-v1.json). Git commit timestamps record the later import and documentation work. C12 shows the latest pass including the UTC calendar check.
+Select a milestone number for a worked example with source and test links. Select its receipt for the recorded suite results. Times show when local verification passed, to the second, from the [milestone tracker](../.delaycue/core-v1.json). Git commit timestamps record the later import and documentation work. C12 shows the latest pass including the manual handoff check.
 
 | Guide and receipt | UTC | What changed | First pass | Final C12 |
 |---|---|---|---|---|
@@ -20,11 +20,11 @@ Select a milestone number for a worked example with source and test links. Selec
 | [C08](milestones/C08.md) · [receipt](evidence/core/C08.json) | 16:46:03 | The server validated local model output and checked access again before showing a cited answer. | 11 | 11 |
 | [C09](milestones/C09.md) · [receipt](evidence/core/C09.json) | 16:51:49 | The [paired evaluation](results.md) kept text search as the default because the hybrid advantage could be zero. | 7 | 8 |
 | [C10](milestones/C10.md) · [receipt](evidence/core/C10.json) | 16:55:56 | Withdrawal blocked access before cleanup. The [restore drill](recovery.md) required replaying revocations before reopening access. | 10 | 12 |
-| [C11](milestones/C11.md) · [receipt](evidence/core/C11.json) | 17:00:19 | Separate browser profiles exercised the review workflow. [Layout checks](gallery.md) covered six widths, keyboard and touch. | 4 | 4 |
-| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 21:21:36 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
-| **All milestones** | | **Python tests** | **95** | **108** |
+| [C11](milestones/C11.md) · [receipt](evidence/core/C11.json) | 17:00:19 | Separate browser profiles exercised the review workflow. [Layout checks](gallery.md) covered six widths, keyboard and touch. | 4 | 5 |
+| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 21:58:18 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
+| **All milestones** | | **Python tests** | **95** | **109** |
 
-The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 108 tests, including 14 specific to C12.
+The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 109 tests, including 14 specific to C12.
 
 ## C12 security review
 
@@ -39,3 +39,5 @@ The [pickup regression](milestones/C03.md) now checks that an old revision canno
 The [contribution guide](../CONTRIBUTING.md) and [accessibility statement](../ACCESSIBILITY.md) describe how to report a reproducible problem. Adding the GitHub forms changed the C12 source fingerprint. The full regression passed again with the same application, test inventory and models.
 
 The [calendar check](milestones/C03.md) caught a four-hour discrepancy when the carrier expressed a June pickup in UTC. The evidence now shows the same Eastern time as the assignment. The new test checks both the warning and the linked source record.
+
+A long case history could hide the latest result and the lead’s deadline from a [manual handoff](milestones/C11.md). The draft now reserves space for both. The browser journey verifies that the full notes and original deadline survive the transfer.

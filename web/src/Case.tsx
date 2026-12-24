@@ -59,10 +59,29 @@ const instructions:Partial<Record<Action,string>> = {
   attempt:"Attempted check and result", resolve:"How did you resolve it?",
   dispute:"What needs correction?", dismiss:"Reason for dismissal", handoff:"Handoff summary",
 }
+const actionLimit = 500
+
+function excerpt(text:string, limit:number) {
+  if (text.length <= limit) return text
+  // The textarea counts UTF-16 units. Never leave half of a surrogate pair.
+  return text.slice(0,limit-1).replace(/[\uD800-\uDBFF]$/, "").trimEnd() + "…"
+}
+
 function summary(c:Case) {
-  const attempts = c.events.filter(e=>e.action === "attempt").map(e=>e.text).join(". ")
-  return [c.issue, c.parcels + " parcels, " + c.scans + " scans. Expected " + c.expected,
-    "Tried " + c.tried, attempts, "Verify outstanding evidence with the warehouse lead by " + et(c.due)].filter(Boolean).join("\n")
+  const attempts = c.events.filter(e=>e.action === "attempt").map(e=>e.text)
+  const facts = c.parcels + " parcels, " + c.scans + " scans. Expected "
+  const deadline = "Verify outstanding evidence with the warehouse lead by " + et(c.due)
+  const full = [c.issue, facts + c.expected, "Tried " + c.tried, attempts.join(". "), deadline]
+    .filter(Boolean).join("\n")
+  if (full.length <= actionLimit) return full
+
+  // Reserve the deadline first, then give the latest confirmed check the remaining space.
+  const intro = [deadline, excerpt(c.issue,80), facts + excerpt(c.expected,50),
+    "Tried " + excerpt(c.tried,45), "Full notes in the case timeline."].join("\n")
+  const latest = attempts.at(-1)
+  if (!latest) return intro
+  const prefix = intro + "\nLatest check · "
+  return prefix + excerpt(latest, actionLimit - prefix.length)
 }
 
 function Timeline({c}: {c: Case}) {
@@ -161,10 +180,11 @@ export function Workflow({c,user,update}:Props) {
     })
   }
   function select(action:Action) {
-    const initial = action === "handoff" ? answer?.summary || summary(c) :
+    const suggested = answer?.summary
+    const initial = action === "handoff" ? (suggested && suggested.length <= actionLimit ? suggested : summary(c)) :
       action === "assign" ? user.identity[0]+"-lead" : ""
     setChoice(action)
-    setText(initial.slice(0,500))
+    setText(initial)
     requestAnimationFrame(() => actionInput.current?.focus())
   }
   const actions:Action[] = closed ? ["reopen","dispute"] : ["acknowledge","snooze","escalate","dismiss","dispute"]
@@ -224,7 +244,7 @@ export function Workflow({c,user,update}:Props) {
         {["lead","amy","ben"].map(id=><option key={id} value={user.identity[0]+"-"+id}>{operators[id]}</option>)}
       </select></label> :
       <label>{instructions[choice]}<textarea ref={actionInput} rows={choice === "handoff" ? 6 : 3}
-        value={text} onChange={e=>setText(e.target.value)} maxLength={500} required/></label>}
+        value={text} onChange={e=>setText(e.target.value)} maxLength={actionLimit} required/></label>}
       <p>This will be saved to the case timeline. Omit personal and tracking information.</p>
       <div className="actions">
         <button className="primary" disabled={busy}>{choice === "handoff" ? "Send to internal queue" :

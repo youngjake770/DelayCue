@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import pytest
-from journey import test_employee_review_reuse_and_withdrawal
+from journey import _button, _report, _session, test_employee_review_reuse_and_withdrawal
 from playwright.sync_api import expect
 from browser import live,ORIGIN
 from conftest import reset_database
@@ -56,6 +56,55 @@ def test_widths_keyboard_and_errors():
             observed.append(dict(viewport=[width,height],errors=errors,overflow=False,touch=width<800))
             page.close()
     Path('build/reports/layout.json').write_text(json.dumps(observed,indent=2))
+
+@pytest.mark.suite("browser-journey")
+def test_manual_handoff_preserves_latest_check_and_deadline():
+    reset_database()
+    errors = []
+    with live() as chrome:
+        page = _session(chrome, errors, "amy")
+        _report(page, "5302")
+        expect(page.locator("#decision")).to_be_focused()
+        _button(page, "Hand off").click()
+        draft = page.get_by_label("Handoff summary")
+        expect(draft).to_be_focused()
+        deadline = "warehouse lead by 3:40 PM ET"
+        assert deadline in draft.input_value()
+        _button(page, "Cancel").click()
+
+        earlier = "Checked packing record " + "📦" * 210
+        latest = "Second parcel still lacks a confirmed scan."
+        for check in (earlier, latest):
+            _button(page, "Save attempted step").click()
+            page.get_by_label("Attempted check and result").fill(check)
+            with page.expect_response("**/action") as saved:
+                _button(page, "Save to case").click()
+            assert saved.value.ok
+            expect(page.get_by_label("Attempted check and result")).to_have_count(0)
+            if check == earlier:
+                _button(page, "Hand off").click()
+                expect(draft).to_be_focused()
+                excerpt = draft.input_value()
+                assert deadline in excerpt and "Checked packing record" in excerpt
+                assert excerpt.endswith("…") and "case timeline" in excerpt
+                assert draft.evaluate("el => el.value.length <= 500 && el.value.isWellFormed()")
+                _button(page, "Cancel").click()
+
+        _button(page, "Hand off").click()
+        expect(draft).to_be_focused()
+        summary = draft.input_value()
+        assert deadline in summary and latest in summary
+        assert "One pickup scan missing" in summary and "Two acceptance scans" in summary
+        assert len(summary) <= 500
+        with page.expect_response("**/action") as sent:
+            _button(page, "Send to internal queue").click()
+        assert sent.value.ok
+        case = sent.value.json()
+        assert case["owner"] == "a-lead" and case["events"][-1]["text"] == summary
+        assert case["due"] == saved.value.json()["due"]
+        assert [e["text"] for e in case["events"] if e["action"] == "attempt"] == [earlier, latest]
+        assert not errors
+
 
 @pytest.mark.suite('accessible-layout')
 def test_offline_recovery():
