@@ -66,19 +66,26 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
   async function refresh(action?:ClockAction) {
     setBusy(true)
     setError("")
+    let current = user
     try {
       if (action) {
-        const next = await risk.clock(action,user)
+        current = await risk.clock(action,user)
         if (!alive.current) return
-        setUser(next)
       }
       if (user.role !== "auditor") {
         const [next, list] = await Promise.all([risk.get(),cases.list()])
         if (!alive.current) return
+        // Another session can change the clock or feed. Use the decision's own timestamps.
+        const age = (Date.parse(next.at) - Date.parse(next.sync)) / 60_000
+        if (action || current.now !== next.at || current.age !== age) {
+          setUser({...current, now:next.at, age})
+        }
         setRisk(next)
         setItems(list)
       }
     } catch (err) {
+      // A clock change may have succeeded even if the following read failed.
+      if (alive.current && current !== user) setUser(current)
       setRisk(undefined)
       setItems([])
       setError(err instanceof Error ? err.message : "Could not load the inbox.")

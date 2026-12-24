@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import pytest
-from journey import _button, _report, _session, test_employee_review_reuse_and_withdrawal
+from journey import _ask, _button, _report, _session, test_employee_review_reuse_and_withdrawal
 from playwright.sync_api import expect
 from browser import live,ORIGIN
 from conftest import reset_database
@@ -103,6 +103,55 @@ def test_manual_handoff_preserves_latest_check_and_deadline():
         assert case["owner"] == "a-lead" and case["events"][-1]["text"] == summary
         assert case["due"] == saved.value.json()["due"]
         assert [e["text"] for e in case["events"] if e["action"] == "attempt"] == [earlier, latest]
+        assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_refresh_tracks_shared_warehouse_clock(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        lead = _session(chrome, errors, "lead")
+        amy = _session(chrome, errors, "amy")
+        decision = amy.locator("#decision")
+        toolbar = amy.locator(".toolbar")
+        refresh = _button(amy, "Refresh")
+        expect(decision).to_have_text("Pickup at risk in 25 minutes")
+
+        _button(lead, "Simulate stale feed").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup status unknown")
+        refresh.click()
+        expect(decision).to_have_text("Pickup status unknown")
+        expect(toolbar).to_contain_text("sync 55 min ago")
+        expect(amy.get_by_role("article")).to_contain_text("Last warehouse sync was 55 minutes ago")
+        expect(_button(amy, "Restore feed")).to_have_count(0)
+
+        _button(lead.get_by_role("article"), "Restore feed").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup at risk in 25 minutes")
+        refresh.click()
+        expect(decision).to_have_text("Pickup at risk in 25 minutes")
+        expect(toolbar).to_contain_text("sync just now")
+        expect(amy.get_by_role("article")).not_to_contain_text("Last warehouse sync")
+
+        _button(lead, "+5 min").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup at risk in 20 minutes")
+        refresh.click()
+        expect(decision).to_have_text("Pickup at risk in 20 minutes")
+        expect(toolbar).to_contain_text("3:40 PM ET")
+        expect(toolbar).to_contain_text("sync 5 min ago")
+
+        # Reset changes the evidence time without changing this new case's revision.
+        _report(amy, "5302")
+        answer = _ask(amy, "Which pickup scan is missing?")
+        _button(lead, "Reset").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup at risk in 25 minutes")
+        refresh.click()
+        expect(toolbar).to_contain_text("3:35 PM ET")
+        expect(toolbar).to_contain_text("sync just now")
+        expect(decision).to_have_text("One pickup scan missing")
+        expect(amy.get_by_role("article")).to_contain_text("Order #5302")
+        expect(answer).to_have_count(0)
         assert not errors
 
 

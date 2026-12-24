@@ -355,3 +355,25 @@ On `63594599048de6770af943e54aca6595ddc692b6e821d29ff8e53950ebe17df5`, `web/src/
 `python3 tools/delaycue_steps.py verify C12` passed 109 Python checks across 37 suites with zero failures or skips on `63594599048de6770af943e54aca6595ddc692b6e821d29ff8e53950ebe17df5`, run `d92fd7659f1f4640aff971ac61064231`. All 12 web tests passed. Both Bandit scans matched the focused run. All 288 decisions, citations and fallback choices matched the previous replay. The [handoff](docs/handoff.md) records updated timings and rank differences. The [manifest](docs/evidence/reports/manifest.json) covers 31 verified reports.
 
 Schema `migrations/010b.sql`, the local models, index generation 1 and frozen evaluation remain unchanged. Independent CI, review and the operator exercise remain pending. Stop at Core 1.0. All later releases remain inactive.
+
+## Core 1.0 shared warehouse clock · C12 reopened
+
+### 1 · Reproduce conflicting warehouse status
+
+On `59872d64cdfa90bce19f69d7b58c953231ea239f8c62d296944fbc18d931a926`, the new two-session check in `tests/test_C11.py` reproduced a stale toolbar. After Maya simulated an outage and Amy refreshed, Amy saw “Pickup status unknown” with “Warehouse sync just now”. The incomplete journey left the feed stale for the following recovery test. The new test now restores the disposable database on teardown, including on failure.
+
+On `0e8f40492aa1dd969ca50271f4b3f2f1afc5fb8e860ee64c985cbf1ab20dbb66`, `make gate-C11` reproduced the same mismatch as the only failure. The other five checks and all 12 web tests passed. The proposed `ci/inventory.json` adds the browser journey and retains all prior entries.
+
+Schema `migrations/010b.sql`, both model manifests and index generation 1 remain unchanged. Next, update `web/src/Inbox.tsx` to use the pickup decision's clock and sync time, rebuild and repeat `make gate-C11`.
+
+### 2 · Synchronize the risk inbox on refresh
+
+`web/src/Inbox.tsx` now takes the displayed time and warehouse age from the same pickup response. On `8677d697e5d95856f80a71bc654f3741e1f72d2a863d16fd7a38e0d9a1ba19c1`, the rebuilt frontend passed all six C11 checks, 12 web tests and both Bandit scans. Review identified a brief inconsistency during a lead's own clock change. The inbox now waits for the refreshed pickup before displaying the new clock, retaining the successful clock change if the read fails. The browser check also confirms that #5302 stays open after the old answer disappears.
+
+After rebuilding on `d9e25d233df02526cc2f43b83f55282338ec01fee90d1100c54325a7bfdc46e4`, `make gate-C11` passed all six checks and 12 web tests. `make test-static` checked 28 Python files with no policy findings and the same three reviewed warnings. Schema, local model manifests and index generation are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and compare the reports with the previous replay.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 110 Python checks in 37 suites with no failures or skips on `d9e25d233df02526cc2f43b83f55282338ec01fee90d1100c54325a7bfdc46e4`, run `1370a3bd7c084a10bbbecd3df376d49f`. All 12 web tests passed. The six viewports had no overflow or recorded errors. Both Bandit scans matched the focused results. All 288 decisions, citations and fallback choices matched the manual handoff run. Nine result ranks changed with unchanged top-three recall.
+
+The [acceptance record](docs/acceptance.md), [evaluation](docs/results.md) and [handoff](docs/handoff.md) reflect this run. All 31 [report digests](docs/evidence/reports/manifest.json) and all 24 frozen inputs verified. Schema `migrations/010b.sql`, both local models and index generation 1 are unchanged. Independent verification and the operator exercise remain pending. Stop at Core 1.0 with future releases inactive.
