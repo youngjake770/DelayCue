@@ -2,6 +2,14 @@
 
 Target applicable OWASP ASVS Level 2 controls for input handling, browser sessions, authorization, data protection, logging and configuration. This is a local exercise. External identity assurance, MFA, HTTPS at a real ingress, merchant key custody and independent testing remain unverified. **Anyone on the same computer can enter a simulated role.** Never attach real records or credentials. No support for privileged local adversaries or a compromised database administrator.
 
+## Reporting a security concern
+
+This policy covers the local Core 1.0 synthetic demo. Do not post vulnerability details, credentials, session material or reproduction steps in a public issue or pull request.
+
+If **Report a vulnerability** is available on the [Security tab](https://github.com/youngjake770/DelayCue/security), use it to send a private report. Otherwise, [request a private reporting channel](https://github.com/youngjake770/DelayCue/issues/new) with the title “Private security contact requested” and no technical details. The request is public. Wait for a private channel before sending any details.
+
+In private, include the affected revision, what you expected, the observed impact and a minimal example using only fictional data. Do not send passwords, tokens or raw transcripts. For a leaked credential, revoke it with its issuer immediately.
+
 ## Role matrix
 
 | Path | Employee | Warehouse lead | Engineering | Auditor |

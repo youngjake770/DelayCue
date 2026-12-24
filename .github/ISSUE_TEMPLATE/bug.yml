@@ -1,0 +1,51 @@
+name: Core 1.0 bug
+description: Report a reproducible problem in the local synthetic demo or its verification steps.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Use only the bundled fictional records.
+        Leave out credentials, private conversations, raw logs and personal information.
+        For a possible security issue, follow the [security policy](https://github.com/youngjake770/DelayCue/security/policy) before sharing details.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Risk inbox or pickup estimate
+        - Delivery case or handoff
+        - Checklist search or local generation
+        - Evidence or procedure review
+        - Setup, documentation or verification
+        - Other Core 1.0 behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Version and setup
+      description: Include the commit if known, operating system, browser and local profile.
+      placeholder: Linux, Chromium, Docker Compose with the text checklist
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Start from a known demo state. Give the fictional workspace, role and clock when relevant.
+      placeholder: |
+        1. Open Harbor Goods as Maya at 3:35 PM ET.
+        2. Select order 4821 and choose Simulate stale feed.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Summarize the visible result and its impact. Remove private details from any screenshot.
+    validations:
+      required: true

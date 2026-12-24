@@ -1,0 +1,34 @@
+name: Accessibility barrier
+description: Tell us where a keyboard, screen reader, zoom, contrast or touch interaction gets in your way.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a public report. A short description is enough. No medical information,
+        recordings or screenshots are needed. Use synthetic examples only.
+        For security concerns, see the [security policy](https://github.com/youngjake770/DelayCue/security/policy).
+  - type: textarea
+    id: steps
+    attributes:
+      label: Which task were you trying to complete?
+      description: Include the page or control name and any keys or gestures you used.
+      placeholder: I opened a reported delivery case and pressed Escape.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What got in the way?
+      description: Describe what you could see, hear or reach, and where you got stuck.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What would have helped?
+      placeholder: I expected focus to return to the case I opened.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser or input method, if useful
+      description: Include the device, assistive technology or zoom level only if you want to.

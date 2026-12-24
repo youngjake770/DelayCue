@@ -84,6 +84,8 @@ The [engineering timeline](docs/timeline.md) records all twelve local checkpoint
 
 ## Verify and contribute
 
+[Contribution guide](CONTRIBUTING.md) · [Accessibility](ACCESSIBILITY.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Report a security concern](docs/security.md#reporting-a-security-concern)
+
 From the prepared full environment run `make verify-core` for one complete offline regression or `make evidence` to repeat it and assemble `build/delaycue-evidence.zip`. Each starts a clean synthetic test database. The local helper wraps the same runner during milestone work. Never run the database tests directly against a persistent instance.
 
 | Command | Checks |
