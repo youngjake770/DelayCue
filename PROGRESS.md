@@ -293,3 +293,21 @@ Schema, model manifests and index generation remain unchanged. Next, run `python
 `python3 tools/delaycue_steps.py verify C12` passed 107 Python checks across 37 suites and 12 web tests with no failures or skips on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f`, run `744c0321d95f417baa12bb2e24e37a18`. The [manifest](docs/evidence/reports/manifest.json) binds the fresh reports to the [receipt](docs/evidence/core/C12.json). The replay preserved all 288 decisions and changed two text result ranks. The normal Bandit scan was clean and the audit confirmed the same three low warnings. See [acceptance](docs/acceptance.md) and the [handoff](docs/handoff.md).
 
 Schema `migrations/010b.sql`, encoder, generator, index generation 1 and the frozen evaluation remain unchanged. The earlier Compose image has a separate verification record. Independent CI, operator review and promotion remain pending. This closes the maintenance run at C12. All later releases remain inactive.
+
+## Core 1.0 community guidance · C12 reopened
+
+### 1 · Check the existing reporting paths
+
+The public repository had a README and security guide. A local template check found no issue forms or pull request template. GitHub private vulnerability reporting was disabled. The security guide now explains how to request a private channel without posting incident details. No repository security settings changed.
+
+### 2 · Validate the new forms
+
+The bug and accessibility forms under `.github/ISSUE_TEMPLATE/` parsed with distinct field IDs and the expected reproduction, observed and expected result fields. The pull request template asks for reproducible checks and scope. The contribution guide links to both forms. The accessibility statement describes the coverage and limits of the C11 browser checks.
+
+The C12 fingerprint includes the templates. Schema `migrations/010b.sql`, the application, local models, generation 1 and the evaluation plan are unchanged. Next, verify the full synthetic regression on `246c000e92535db7cf7981c82ec6fe31f7df475a4456bba2c117e0154732b35e` and refresh the handoff.
+
+### 3 · Verify the community update
+
+`python3 tools/delaycue_steps.py verify C12` passed on `246c000e92535db7cf7981c82ec6fe31f7df475a4456bba2c117e0154732b35e`, run `129505621b324b22919e6777a10aa805`. The [receipt](docs/evidence/core/C12.json) records 107 Python checks in 37 suites. All 12 web tests passed. Bandit reported zero policy findings and the audit confirmed three previously reviewed exceptions. All 288 synthetic decisions matched the prior run. The two forms passed SchemaStore validation. See the [handoff](docs/handoff.md) for the reporting paths.
+
+This closes C12 with the same schema, models, index generation and release limits. Independent CI and operator review remain pending. All future releases remain inactive.

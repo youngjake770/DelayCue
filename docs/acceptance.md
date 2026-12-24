@@ -109,6 +109,10 @@ The three standalone coordinator self-tests also passed in a disposable runner. 
 
 The first focused runs failed on a superseded completion and a reported case that stayed open after Escape. After the fixes, `make gate-C03` passed 11 checks and `make gate-C11` passed four on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f`. The [comparison test](../tests/test_C03.py) covers the receipt cutoff, the inclusive 56-day boundary, a fall from 31 to 30 to 29 comparable jobs, fallback, replay and the other company. The [employee journey](../tests/journey.py) checks that Escape collapses the reported case, restores focus to its inbox entry and lets Enter reopen the same case. The proposed inventory adds one time-integrity test and retains every prior test and suite assignment. Independent review is pending.
 
+## Community files
+
+The [bug report](../.github/ISSUE_TEMPLATE/bug.yml) and [accessibility report](../.github/ISSUE_TEMPLATE/accessibility.yml) passed local YAML parsing, duplicate-key and field checks, and validation against the [SchemaStore issue form schema](https://json.schemastore.org/github-issue-forms.json). The templates contribute to the source fingerprint. The complete C12 rerun used the same application code, models, test inventory and workflow. These checks do not establish how GitHub will display the forms.
+
 ## Separate assurance status
 
 | Check | Status | Command or reference | Consequence |
@@ -122,7 +126,7 @@ The first focused runs failed on a superseded completion and a reported case tha
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `246c000e92535db7cf7981c82ec6fe31f7df475a4456bba2c117e0154732b35e` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
 access-withdrawal (6) · accessible-layout (2) · browser-journey (1) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (3) · timed-purge (2) · usage-accounting (1) · withdrawal (2)
 
@@ -145,4 +149,4 @@ access-withdrawal (6) · accessible-layout (2) · browser-journey (1) · case-li
 | C11 | 4 | Lexical browser journey, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `744c0321d95f417baa12bb2e24e37a18`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `129505621b324b22919e6777a10aa805`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

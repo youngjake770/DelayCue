@@ -52,12 +52,16 @@ A corrected completion date could leave an obsolete job in the warehouse estimat
 
 Escape now closes a reported delivery case and returns focus to its inbox entry. Enter reopens the same case and focuses its heading. The [keyboard walkthrough](milestones/C11.md) covers both steps. The local browser tests used a freshly built frontend. The [Compose record](compose.md) describes the previous image. Rebuild that image to see these changes in Compose.
 
+## Community reports
+
+Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choose tests. The [accessibility statement](../ACCESSIBILITY.md) lists tested interactions and unverified environments. For a potential vulnerability, use the [security reporting instructions](security.md#reporting-a-security-concern) and keep technical details private.
+
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **107 passed checks in 37 suites**, with zero failures or skips, on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The regression retained the 95 original tests and 11 security and evaluation checks. It adds one comparison-window test and extends the employee journey to verify keyboard focus.
+The [C12 receipt](evidence/core/C12.json) covers **107 passed checks in 37 suites**, with zero failures or skips, on `246c000e92535db7cf7981c82ec6fe31f7df475a4456bba2c117e0154732b35e`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The regression retained the 95 original tests and 11 security and evaluation checks. It adds one comparison-window test and extends the employee journey to verify keyboard focus.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 73.0 seconds and 35.3 process CPU seconds on x86_64. The process peak of 1,049 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 270 ms for text, 299 ms for hybrid search and 726 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 63.3 seconds and 29.4 process CPU seconds on x86_64. The process peak of 1,043 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 217 ms for text, 277 ms for hybrid search and 650 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the preceding security run, two text results moved from second to first. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Compared with the previous pickup and keyboard run, 13 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

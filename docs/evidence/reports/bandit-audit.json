@@ -1,9 +1,9 @@
 {
   "tool": "bandit",
   "version": "1.8.3",
-  "generated_at": "2026-12-24T20:41:36Z",
-  "revision": "7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f",
-  "run_id": "744c0321d95f417baa12bb2e24e37a18",
+  "generated_at": "2026-12-24T20:53:36Z",
+  "revision": "246c000e92535db7cf7981c82ec6fe31f7df475a4456bba2c117e0154732b35e",
+  "run_id": "129505621b324b22919e6777a10aa805",
   "source_list_sha256": "bc7df13e133025c440214226f1e39ee502f27b85e79a4eda41f41488261ee0bc",
   "coverage_sha256": "d6cd10320cabef12c1fac11d95078528c56882837b6c2ccdc04590835aac0fae",
   "files": 28,
@@ -17,7 +17,7 @@
       "json"
     ],
     "exit_code": 0,
-    "sha256": "c97fdc36865750a0f9ccbe41e47e8f3afd7a30e53c9d3f36860479c48469c3e3",
+    "sha256": "26caa8b2f0f05ecb85120cacd81524dd3d7cd723c0fc008e81ec7c1be28192d8",
     "findings": 0,
     "errors": 0,
     "skipped_tests": 3

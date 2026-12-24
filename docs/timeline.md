@@ -6,7 +6,7 @@ The final regression passed **107 Python tests across 37 suites** with no failur
 
 ## Milestone guides and receipts
 
-Select a milestone number for a worked example with source and test links. Select its receipt for the recorded suite results. Times show when local verification passed, to the second, from the [milestone tracker](../.delaycue/core-v1.json). Git commit timestamps record the later import and documentation work. C12 shows the latest pass after the pickup and keyboard fixes.
+Select a milestone number for a worked example with source and test links. Select its receipt for the recorded suite results. Times show when local verification passed, to the second, from the [milestone tracker](../.delaycue/core-v1.json). Git commit timestamps record the later import and documentation work. C12 shows the latest pass including the community templates.
 
 | Guide and receipt | UTC | What changed | First pass | Final C12 |
 |---|---|---|---|---|
@@ -21,7 +21,7 @@ Select a milestone number for a worked example with source and test links. Selec
 | [C09](milestones/C09.md) · [receipt](evidence/core/C09.json) | 16:51:49 | The [paired evaluation](results.md) kept text search as the default because the hybrid advantage could be zero. | 7 | 8 |
 | [C10](milestones/C10.md) · [receipt](evidence/core/C10.json) | 16:55:56 | Withdrawal blocked access before cleanup. The [restore drill](recovery.md) required replaying revocations before reopening access. | 10 | 12 |
 | [C11](milestones/C11.md) · [receipt](evidence/core/C11.json) | 17:00:19 | Separate browser profiles exercised the review workflow. [Layout checks](gallery.md) covered six widths, keyboard and touch. | 4 | 4 |
-| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 20:41:38 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
+| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 20:53:37 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
 | **All milestones** | | **Python tests** | **95** | **107** |
 
 The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 107 tests, including 14 specific to C12.
@@ -35,3 +35,5 @@ The [security replay](results.md) preserved all 288 decisions on the same synthe
 ## Core 1.0 maintenance
 
 The [pickup regression](milestones/C03.md) now checks that an old revision cannot reappear when a corrected completion leaves the 56-day comparison window. The [keyboard journey](milestones/C11.md) confirms that Escape restores focus to the reported case and Enter reopens it. The integrated rerun retained all 106 previous tests and added one time-integrity check. Both local model paths and both Bandit passes ran again.
+
+The [contribution guide](../CONTRIBUTING.md) and [accessibility statement](../ACCESSIBILITY.md) describe how to report a reproducible problem. Adding the GitHub forms changed the C12 source fingerprint. The full regression passed again with the same application, test inventory and models.
