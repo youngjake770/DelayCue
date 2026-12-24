@@ -20,4 +20,6 @@ test-isolation:
 	bash tools/isolated C02
 test-memory:
 	bash tools/isolated C04
-.PHONY: setup demo contracts test-isolation test-memory
+test-knowledge:
+	bash tools/isolated C05
+.PHONY: setup demo contracts test-isolation test-memory test-knowledge

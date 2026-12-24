@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowLeft, ArrowRight, CalendarClock, Check, ChevronRight, ClipboardList, History, LockKeyhole, MessageCircleQuestion, Package, Truck, UserRound, X } from "lucide-react"
-import { cases, type Case, type Session, type Action, type Answer, type ChatAction } from "./api"
+import { knowledge, type Rating, cases, type Case, type Session, type Action, type Answer, type ChatAction } from "./api"
 import { date, et, order } from "./format"
 import "./case.css"
+import { Share, Citation } from "./Knowledge"
 
 const operators:Record<string,string> = {amy:"Amy Kim", ben:"Ben Reed", lead:"Maya Chen", eng:"Ian Cole"}
 export const displayName = (id:string) => operators[id.split("-")[1]] ?? "Team queue"
@@ -135,6 +136,16 @@ export function Workflow({c,user,update}:Props) {
       document.removeEventListener("visibilitychange",hide)
     }
   },[answer])
+  function rate(rating:Rating) {
+    const version = answer?.version
+    if (!version) return
+    void run(async () => {
+      setAnswer(undefined)
+      await knowledge.feedback(c.id,version,rating,user)
+      setStatus(rating === "unsafe" ? "Checklist suspended for review. Hand off to the warehouse lead." :
+        rating === "worked" ? "Your result is recorded. Resolve the case separately when ready." : "Feedback recorded for this version.")
+    })
+  }
   function select(action:Action) {
     const initial = action === "handoff" ? answer?.summary || summary(c) :
       action === "assign" ? user.identity[0]+"-lead" : ""
@@ -163,14 +174,24 @@ export function Workflow({c,user,update}:Props) {
       </form>
       {answer && <section className="answer" aria-label="Support answer" aria-live="polite">
         <h3>{answer.mode}</h3><p>{answer.message}</p>
+        {answer.step && <p><strong>{answer.step}</strong></p>}
+        {answer.expected && <p>{answer.expected}</p>}
+        {answer.stop && <p>{answer.stop}</p>}
+        {answer.version && answer.citation && <Citation version={answer.version} label={answer.citation}/>}
         <details><summary>What informed this answer?</summary>
           <ul>{answer.facts.map((fact,index)=><li key={index}>{fact}</li>)}</ul>
         </details>
         <div className="actions">
+          {answer.version && <button onClick={()=>rate("worked")} disabled={busy}>Worked</button>}
           {c.parcels>1 && <button onClick={()=> ask("checked")} disabled={busy}>I checked the manifest</button>}
           <button onClick={()=>ask("failed")} disabled={busy}>Still stuck</button>
           <button className="plain" onClick={()=>select("handoff")} disabled={busy}>Skip to human help</button>
         </div>
+        {answer.version && <div className="chat-tools">
+          <span>Rate this checklist</span>
+          {(["helpful","ineffective","unsafe"] as const).map(rating=>
+            <button className="plain" key={rating} disabled={busy} onClick={()=>rate(rating)}>{rating[0].toUpperCase()+rating.slice(1)}</button>)}
+        </div>}
       </section>}
       <div className="chat-tools">
         <span><LockKeyhole size={14} aria-hidden/>Private chat</span>
@@ -200,6 +221,7 @@ export function Workflow({c,user,update}:Props) {
     {error && <p role="alert">{error}</p>}
     <p role="status">{busy ? "Working…" : status}</p>
     <Timeline c={c}/>
+    {!viewer && c.kind === "report" && <Share user={user} c={c}/>}
   </section>
 }
 

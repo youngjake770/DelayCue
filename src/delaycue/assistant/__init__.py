@@ -61,4 +61,17 @@ def answer(c,u:User,case:Delivery,turns,action:str,question:str="")->Answer:
         out.message="Does the second reference show an acceptance scan? If absent or uncertain, hand off now."
         if 'unconfirmed' in case.manifest:
             out.message="The second acceptance scan is absent. Hand off now to the warehouse lead."
+    elif turns and action=="ask":
+        from ..retrieval import find_approved_procedure,current
+        q=question or turns[-1].question
+        result,route=find_approved_procedure(c,case,q if q!="delivery question" else case.issue)
+        from .grounding import safe_source
+        if result and safe_source(result) and current(c,case.id,result.id)==result:
+            out.message="Two parcels share one summary scan. This approved check applies to split shipments with this carrier."
+            out.mode=route+" · Verified checklist"
+            out.citation=f"{result.title} · v{result.edition} · Step 1 · Approved by Engineering"
+            out.version=str(result.id)
+            out.step=result.step
+            out.expected=result.expected
+            out.stop=result.stop
     return out

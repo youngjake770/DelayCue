@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from "react"
-import { ArrowRight, CheckCircle2, Clock3, CloudOff, Inbox as Tray, Package, Plus, RefreshCw, RotateCcw, Timer, UserRound, Warehouse } from "lucide-react"
+import { ArrowRight, CheckCircle2, Clock3, CloudOff, Inbox as Tray, ShieldCheck, Package, Plus, RefreshCw, RotateCcw, Timer, UserRound, Warehouse } from "lucide-react"
 import { cases, type Case, risk, type Risk, type Session, type ClockAction } from "./api"
 import { et, date, order } from "./format"
 import { Badge, Pickup } from "./Pickup"
 import "./inbox.css"
+import { ReviewQueue } from "./Knowledge"
 import { Workflow, Delivery, ReportForm, displayName } from "./Case"
 
 type Clock = (action?:ClockAction)=>void
 
-function Status({user, clock, busy}: {user: Session, clock:Clock, busy:boolean}) {
+function Status({user, clock, busy, evidence, show}: {user: Session, clock:Clock, busy:boolean, evidence:boolean, show:(open:boolean)=>void}) {
   return <div className="toolbar">
     <div className="wrap">
-      <span className="section-title"><Tray size={19} aria-hidden/>Risk inbox</span>
+      {user.role === "engineer" ? <nav aria-label="Workspace views">
+        <button aria-pressed={!evidence} onClick={()=> show(false)}><Tray size={18} aria-hidden/>Risk inbox</button>
+        <button aria-pressed={evidence} onClick={()=> show(true)}><ShieldCheck size={18} aria-hidden/>Evidence</button>
+      </nav> : user.role === "auditor" ? <span className="section-title"><ShieldCheck size={19} aria-hidden/>Evidence</span> : <span className="section-title"><Tray size={19} aria-hidden/>Risk inbox</span>}
       <span className={user.age > 10 ? "stale" : "fresh"}>
         {user.age > 10 ? <CloudOff size={16} aria-hidden/> : <CheckCircle2 size={16} aria-hidden/>}
         <span className="desktop">Warehouse </span>sync {user.age ? user.age + " min ago" : "just now"}
@@ -49,6 +53,7 @@ function Entry({r, selected, choose}: {r:Risk, selected:boolean, choose:()=>void
 }
 
 export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}) {
+  const [evidence,show] = useState(user.role === "engineer")
   const [r, setRisk] = useState<Risk>()
   const [items,setItems] = useState<Case[]>([])
   const [selected,setSelected] = useState<string>("4821")
@@ -108,11 +113,12 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
     if (!match(displayName(next.owner))) setOwner("")
   }
   return <>
-    <Status user={user} clock={refresh} busy={busy}/>
+    <Status user={user} clock={refresh} busy={busy} evidence={evidence} show={show}/>
     {user.role === "auditor" ? <main className="wrap"><div className="welcome panel">
       <h1>Case access restricted</h1>
       <p>Auditors cannot browse delivery cases.</p>
-    </div></main> :
+    </div></main> : evidence && user.role === "engineer" ?
+    <main className="wrap evidence"><h1>Evidence</h1><ReviewQueue user={user} incidents={items}/></main> :
     <main className={"workspace wrap" + (shown ? " viewing" : "")} aria-busy={busy}>
       <div className="rail">
         <h1>Cases {r && <span className="count">{count}</span>}</h1>

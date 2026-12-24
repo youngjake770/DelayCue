@@ -5,16 +5,24 @@ export type Command = { rev: number, action: "acknowledge" | "snooze" | "dismiss
 export type Delivery = { id: string, number: string, kind: string, owner: string, reporter: string, state: string, rev: number, due: string, issue: string, expected: string, tried: string, events: Array<Event>, carrier: string, parcels: number, scans: number, manifest: string, evidence_complete: boolean }
 export type Event = { action: string, text: string, at: string }
 export type Fact = { id: string, source: string, value: string, event: string, received: string }
+export type Fix = { fix: string, applies: string, excludes: string, verified: string, consent: boolean }
 export type HTTPValidationError = { detail?: Array<ValidationError> }
 export type Health = { status?: "ok", mode?: "synthetic" }
 export type Identity = { identity: string }
+export type Item = { id: string, case_id: string, rev: number, status: string, reason: string, assessment: Array<string>, fix: string, applies: string, excludes: string, verified: string, version: string | null, edition: number | null }
 export type OK = { ok: boolean }
+export type Procedure = { id: string, code: string, edition: number, title: string, step: string, expected: string, stop: string, effective: string, expires: string }
 export type Question = { action: "ask" | "checked" | "failed" | "reset" | "forget", question?: string }
+export type Rating = { version: string, rating: "worked" | "helpful" | "ineffective" | "unsafe" }
+export type Reference = { case_id: string, version: string }
 export type Report = { number: string, issue: string, expected: string, tried: string }
 export type Result = { result: string }
+export type Review = { rev: number, decision: "publish" | "details" | "decline" | "merge" | "revoke" | "rollback", reason: string, evidence?: string, reproduced?: boolean, counterexample?: boolean, compatible?: boolean }
+export type Revision = { rev: number }
 export type Risk = { status: "normal" | "at_risk" | "unknown" | "not_applicable" | "breached", remaining: number, slack: number | null, prep: number | null, sample: number, reason: string, clear: string, action: string, latest: string | null, assumption: string, scenario: number | null, id: string, number: string, at: string, pickup: string, owner: string, sync: string, rule: string, facts: Array<Fact> }
 export type User = { identity: string, name: string, role: "lead" | "employee" | "engineer" | "auditor", company: string, site: string, now: string, age: number, csrf: string }
 export type ValidationError = { loc: Array<string | number>, msg: string, type: string, input?: unknown, ctx?: Record<string,unknown> }
+export type Validity = { valid: boolean }
 export interface Endpoints {
   "GET /api/health": { body: unknown, result: Health }
   "POST /api/login": { body: Identity, result: User }
@@ -29,4 +37,11 @@ export interface Endpoints {
   "POST /api/cases/{id}/action": { body: Command, result: Delivery }
   "POST /api/cases/{id}/help": { body: Question, result: Answer }
   "GET /api/tools/{name}": { body: unknown, result: Result }
+  "GET /api/submissions": { body: unknown, result: Array<Item> }
+  "POST /api/cases/{id}/share": { body: Fix, result: Item }
+  "POST /api/submissions/{id}/review": { body: Review, result: Item }
+  "POST /api/submissions/{id}/withdraw": { body: Revision, result: Item }
+  "GET /api/citations/{version}": { body: unknown, result: Procedure }
+  "POST /api/cases/{id}/feedback": { body: Rating, result: OK }
+  "POST /api/recheck": { body: Reference, result: Validity }
 }

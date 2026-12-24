@@ -45,17 +45,22 @@ def act(request:Request,id:UUID,body:Command)->tools.Delivery:
 
 @router.post("/api/cases/{id}/help")
 def ask(request:Request,id:UUID,body:Question)->tools.Answer:
+    from ..retrieval import current
     from ..db import sql
     check(body.question)
     with access(request,"lead","employee") as (c,u):
         case=tools.details(c,cases.get(c,id))
         turns=memory.remember(c,u,id,body.action,body.question)
         answer=tools.answer(c,u,case,turns,body.action,body.question)
+        chosen=current(c,id,UUID(answer.version)) if answer.version else None
     with context(request.cookies.get("dc")) as (c,fresh):
         sql(c,"select tenant from company for share")
         checked=tools.details(c,cases.get(c,id))
-        if fresh!=u or case!=checked or turns!=memory.history(c,fresh,id):
+        if fresh!=u or case!=checked or turns!=memory.history(c,fresh,id) or (chosen and current(c,id,chosen.id)!=chosen):
             return tools.Answer(message="Evidence or access changed. Please recheck or hand off.",facts=[],summary=tools.summarize_troubleshooting(checked))
+        if chosen:
+            sql(c,"""insert into suggestion(case_id,version,at) values(:case,:v,:at)
+                     on conflict do nothing""",case=id,v=chosen.id,at=fresh.now)
         return answer
 
 class Result(Strict):

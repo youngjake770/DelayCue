@@ -72,3 +72,26 @@ export const cases = {
   help: (c:Case, action:ChatAction, question:string, user:Session) =>
     request<Answer>("cases/"+c.id+"/help", {question, action}, user),
 }
+
+export type Rating = "helpful" | "ineffective" | "unsafe" | "worked"
+export type Decision = "publish" | "details" | "decline" | "merge" | "revoke" | "rollback"
+export interface Fix { fix:string, applies:string, excludes:string, verified:string }
+export type Item = Wire.Item
+export interface Review {
+  decision:Decision, reason:string, evidence:string, reproduced:boolean, counterexample:boolean, compatible:boolean
+}
+export function previewText(text:string) {
+  return text.replace(/\b\d+\s+[\w .'-]+\b(?:street|st|avenue|ave|road|rd|drive|dr|way|lane|ln)\b/gi, "[address removed]")
+    .replace(/\S+@\S+|https?:\S+|\b\w*\d{4,}\w*\b|\b(?:password|secret|token)\s*[:=]?\s*\S+/gi,"[removed]")
+}
+export const knowledge = {
+  items: () => request<Item[]>("submissions"),
+  share: (id:string, data:Fix & {consent:true}, user:Session) =>
+    request<Item>("cases/"+id+"/share", data,user),
+  review: (item:Item, data:Review, user:Session) =>
+    request<Item>("submissions/"+item.id+"/review",{rev:item.rev,...data},user),
+  withdraw: (item:Item,user:Session) =>
+    request<Item>("submissions/"+item.id+"/withdraw",{rev:item.rev},user),
+  feedback: (id:string,version:string,rating:Rating,user:Session) =>
+    request<{ok:true}>("cases/"+id+"/feedback",{version,rating},user),
+}
