@@ -38,4 +38,6 @@ evaluate: models-prepare
 	bash tools/isolated C09
 test-recovery: models-prepare
 	bash tools/isolated C10
-.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval models-prepare test-rag demo-rag evaluate test-recovery
+test-e2e:
+	bash tools/isolated C11
+.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval models-prepare test-rag demo-rag evaluate test-recovery test-e2e

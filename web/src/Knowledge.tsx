@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react"
-import { BookOpenCheck, ChevronRight, Lightbulb, RefreshCw, ShieldCheck } from "lucide-react"
+import { BookOpenCheck, ChevronRight, ExternalLink, Lightbulb, RefreshCw, ShieldCheck } from "lucide-react"
 import { knowledge, previewText, type Case, type Decision, type Fix, type Item, type Session } from "./api"
 import { et, order } from "./format"
 import "./knowledge.css"
@@ -45,7 +45,7 @@ function FixView({item, redact=false}: {item:Fix, redact?:boolean}) {
 
 export function Citation({version,label}: {version:string,label:string}) {
   return <a className="citation" target="_blank" rel="noopener" href={"/api/citations/"+encodeURIComponent(version)}>
-    {label} (opens in a new tab)
+    {label} <ExternalLink size={14} aria-label="Opens in a new tab"/>
   </a>
 }
 
