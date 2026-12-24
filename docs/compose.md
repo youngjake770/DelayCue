@@ -1,6 +1,6 @@
 # Local Compose verification
 
-The C12 smoke check used Docker Engine 29.9.2 and Compose v2.40.3 on Linux. It exercised the default text checklist on synthetic data. Follow [model setup](models.md) and [the walkthrough](demo.md) for local generation.
+This record covers the security maintenance build before the pickup and keyboard fixes. The C12 smoke check used Docker Engine 29.9.2 and Compose v2.40.3 on Linux. It exercised the default text checklist on synthetic data. Follow [model setup](models.md) and [the walkthrough](demo.md) for local generation.
 
 ## Reproduce
 

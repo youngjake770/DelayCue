@@ -273,3 +273,23 @@ Source `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57` · sch
 C12 passed locally on `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57`, run `8995e9f3ce3a489e814c658266595317`. All 106 pytest checks in 37 suites and all 12 web tests passed. The [scan review](docs/static.md) accounts for 17 code remediations and three specific exceptions, with zero findings under normal policy. Verified the full C12 inventory, scan coverage, [manifest](docs/evidence/reports/manifest.json), original evaluation controls and the replay decisions. See [acceptance](docs/acceptance.md) and the [updated handoff](docs/handoff.md).
 
 **Stop at Core 1.0.** Independent CI and review remain outstanding. No connected use, deployment or later release is authorized.
+
+## Core 1.0 maintenance · C12 reopened
+
+### 1 · Reproduce two operator issues
+
+On `490e0e19e0daeb8b390f5833acbfbbb75f6dd7e7b6b33696d6a44863c91ae3e5`, `make gate-C03` failed the new comparison-window example in `tests/test_C03.py` with 31 jobs instead of 30. The proposed test inventory adds this time-integrity check. In `tests/journey.py`, `make gate-C11` confirmed that pressing Escape on a reported case left its inbox entry expanded. The remaining ten C03 checks and three C11 checks passed. C01–C11 receipts remain historical.
+
+Schema `migrations/010b.sql`, both local models and index generation 1 are unchanged. Next, fix the history projection and reported-case keyboard behavior, rebuild the UI and repeat both focused gates.
+
+### 2 · Correct the projection and keyboard return
+
+On `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f`, `src/delaycue/domain/__init__.py` now selects the latest known completion before applying the policy window. `web/src/Case.tsx` returns focus to the inbox entry on Escape. The rebuilt UI matched the isolated build byte for byte. `make gate-C03` passed 11 checks and `make gate-C11` passed four. Both ran the 12 web tests. `make test-static` returned zero policy findings and the same three reviewed exceptions across 28 application files.
+
+Schema, model manifests and index generation remain unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and compare the fresh decision records and scan metadata against the previous candidate.
+
+### 3 · Verify and hand off Core 1.0
+
+`python3 tools/delaycue_steps.py verify C12` passed 107 Python checks across 37 suites and 12 web tests with no failures or skips on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f`, run `744c0321d95f417baa12bb2e24e37a18`. The [manifest](docs/evidence/reports/manifest.json) binds the fresh reports to the [receipt](docs/evidence/core/C12.json). The replay preserved all 288 decisions and changed two text result ranks. The normal Bandit scan was clean and the audit confirmed the same three low warnings. See [acceptance](docs/acceptance.md) and the [handoff](docs/handoff.md).
+
+Schema `migrations/010b.sql`, encoder, generator, index generation 1 and the frozen evaluation remain unchanged. The earlier Compose image has a separate verification record. Independent CI, operator review and promotion remain pending. This closes the maintenance run at C12. All later releases remain inactive.

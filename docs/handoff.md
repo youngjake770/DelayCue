@@ -46,12 +46,18 @@ The [finding register](static.md) traces all 20 baseline warnings. The changes e
 
 Run `make test-static` after the two setup targets in the README. Bandit 1.8.3 found **zero policy findings and zero scanner errors** in 28 application files. The [audit with exceptions disabled](evidence/reports/bandit-audit.json) showed only the seeded synthetic shuffle (B311), subprocess import (B404) and restricted restore helper (B603). Review those statements again if their inputs or trust boundaries change. Before considering promotion, independent reviewers must validate the exception files and scanner lock against protected controls, review the expanded inventory, and run the [external verification process](ci.md).
 
+## Pickup and keyboard maintenance
+
+A corrected completion date could leave an obsolete job in the warehouse estimate. The [pickup projection](../src/delaycue/domain/__init__.py) now uses the latest known revision before it checks the 56-day window. The [boundary example](milestones/C03.md) shows the change from 31 to 30 comparables and then to the approved fallback at 29. The other company retains its own 31 records.
+
+Escape now closes a reported delivery case and returns focus to its inbox entry. Enter reopens the same case and focuses its heading. The [keyboard walkthrough](milestones/C11.md) covers both steps. The local browser tests used a freshly built frontend. The [Compose record](compose.md) describes the previous image. Rebuild that image to see these changes in Compose.
+
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **106 passed checks in 37 suites**, with zero failures or skips, on `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The regression retained the 95 original tests and added 11 security and evaluation checks.
+The [C12 receipt](evidence/core/C12.json) covers **107 passed checks in 37 suites**, with zero failures or skips, on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The regression retained the 95 original tests and 11 security and evaluation checks. It adds one comparison-window test and extends the employee journey to verify keyboard focus.
 
-The [security replay](results.md) preserved the decision and correctness of every one of the 288 method–incident pairs from the previous C12 run. It took 67.5 seconds and 30.4 process CPU seconds on x86_64 with 5 available logical CPUs. The process peak of 1013 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 218 ms for text, 320 ms for hybrid search and 617 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 73.0 seconds and 35.3 process CPU seconds on x86_64. The process peak of 1,049 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 270 ms for text, 299 ms for hybrid search and 726 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Fourteen retrieval results moved from first to second place across the two C12 runs. Top-three recall was unchanged. The [same-database comparison](static.md#retrieval-comparison-after-c12) matched all 72 cases for each of lexical, vector and hybrid search. All 14 differences involved lexical ties in that check. Tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Compared with the preceding security run, two text results moved from second to first. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

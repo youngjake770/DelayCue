@@ -92,7 +92,7 @@ The helper archives checkpoint receipts under docs/evidence/core. Reopening C12 
 
 | Proof | What is checked | Consequence |
 |---|---|---|
-| [Compose build rehearsal](compose.md) | Exact local assets, both runtime identities, unauthorized API paths, restart, migrations and worker pulse | Local synthetic launch only |
+| [Earlier Compose build rehearsal](compose.md) | Exact local assets, both runtime identities, unauthorized API paths, restart, migrations and worker pulse | Local synthetic launch only |
 | [Test plan](../ci/inventory.json) | Every mandatory suite and test by name, failure on skipped or absent checks | A changed inventory requires independent review |
 | [Promotion denials](evidence/reports/promotion-denial.json) | Signed synthetic claim, all candidate components, untrusted key, stale, duplicate, missing, malformed and substituted results | Evidence consistency alone cannot authorize release |
 | [Lifecycle](evidence/reports/replacement.json) | New pooling, actual ONNX vectors, incomplete index denial, atomic generation switch, rollback and erasure | Only the original generation is enabled |
@@ -104,6 +104,10 @@ The original, pre-maintenance native smoke ran `make demo-rag` on a new private 
 ## Security maintenance
 
 The three standalone coordinator self-tests also passed in a disposable runner. They are outside the application totals. The [baseline](evidence/bandit-before.json) covers the original 20 findings. The [new scanner tests](../tools/static_check.py) require exact coverage and verify the three exceptions separately. The original 95 pytest nodes retain their suite assignments. The 11 additions exercise socket isolation, deterministic fixture history, typed SQL, freeze integrity, command restrictions, listener checks and static evidence. The [1.2 replay](../evals/frozen-1.2.json) retains the 1.1 thresholds, labels, models and inputs apart from the documented implementation changes.
+
+## Core 1.0 maintenance
+
+The first focused runs failed on a superseded completion and a reported case that stayed open after Escape. After the fixes, `make gate-C03` passed 11 checks and `make gate-C11` passed four on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f`. The [comparison test](../tests/test_C03.py) covers the receipt cutoff, the inclusive 56-day boundary, a fall from 31 to 30 to 29 comparable jobs, fallback, replay and the other company. The [employee journey](../tests/journey.py) checks that Escape collapses the reported case, restores focus to its inbox entry and lets Enter reopen the same case. The proposed inventory adds one time-integrity test and retains every prior test and suite assignment. Independent review is pending.
 
 ## Separate assurance status
 
@@ -118,19 +122,19 @@ The three standalone coordinator self-tests also passed in a disposable runner. 
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
-access-withdrawal (6) · accessible-layout (2) · browser-journey (1) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (2) · timed-purge (2) · usage-accounting (1) · withdrawal (2)
+access-withdrawal (6) · accessible-layout (2) · browser-journey (1) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (3) · timed-purge (2) · usage-accounting (1) · withdrawal (2)
 
 ## Final candidate
 
-**106 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+**107 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
 
 | Milestone | Tests on final candidate | Demonstrated behavior |
 |---|---:|---|
 | C01 | 14 | Synthetic boot, repeatable fixture history, private sockets and blocked ingress |
 | C02 | 6 | Isolated tenants, roles and pooled request state |
-| C03 | 10 | Time-aware risk, cutoff boundaries and feed recovery |
+| C03 | 11 | Time-aware risk, corrected comparison window, cutoff boundaries and feed recovery |
 | C04 | 7 | Authorized handoff survives a chat reset |
 | C05 | 6 | Pending fixes stay private and revocation ends reuse |
 | C06 | 4 | Distinct attempts, corrected outcomes and suppression |
@@ -141,4 +145,4 @@ access-withdrawal (6) · accessible-layout (2) · browser-journey (1) · case-li
 | C11 | 4 | Lexical browser journey, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `8995e9f3ce3a489e814c658266595317`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `744c0321d95f417baa12bb2e24e37a18`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

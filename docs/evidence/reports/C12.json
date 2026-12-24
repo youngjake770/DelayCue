@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57",
-  "run_id": "8995e9f3ce3a489e814c658266595317",
+  "revision": "7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f",
+  "run_id": "744c0321d95f417baa12bb2e24e37a18",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -169,7 +169,7 @@
       "skipped": 0
     },
     "time-integrity": {
-      "passed": 2,
+      "passed": 3,
       "failed": 0,
       "skipped": 0
     },
@@ -295,6 +295,10 @@
       "status": "passed"
     },
     "tests/test_C03.py::test_replay_and_correction": {
+      "suite": "time-integrity",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_corrected_completions_leave_the_comparison_window": {
       "suite": "time-integrity",
       "status": "passed"
     },
