@@ -47,6 +47,7 @@
   "tests/test_C06.py::test_fixture_and_correction": "usage-accounting",
   "tests/test_C06.py::test_private_failure_and_confirmed_attempt_have_different_visibility": "memory-isolation",
   "tests/test_C06.py::test_repeats_do_not_unlock_sparse_counts_or_exports": "privacy-suppression",
+  "tests/test_C06.py::test_resolution_time_excludes_review_delay": "usage-accounting",
   "tests/test_C06.py::test_versioned_outcome_neither_publishes_nor_grants_access": "memory-isolation",
   "tests/test_C07.py::test_corrupt_asset_disables_loaded_encoder": "real-pgvector",
   "tests/test_C07.py::test_encoder_rejects_truncation": "real-pgvector",

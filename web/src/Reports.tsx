@@ -53,9 +53,11 @@ function Performance() {
           <div><dt>Unknown / attempts</dt><dd>{ratio(row.unknown,row.attempts)}</dd></div>
           <div><dt>Escalated / displayed</dt><dd>{ratio(row.escalated,row.displayed)}</dd></div>
           <div><dt>Reopened / displayed</dt><dd>{ratio(row.reopened,row.displayed)}</dd></div>
+          <div><dt>Timed / verified resolutions</dt><dd>{ratio(row.timed_resolutions,row.resolved)}</dd></div>
           <div><dt>Median time to resolution</dt><dd>{row.median_minutes === null ? "Unknown" : row.median_minutes+" min"}</dd></div>
         </dl>
-        <p>Each episode counts once per checklist version. The latest independent verification determines the known outcome.</p>
+        <p>Each episode counts once per checklist version. The latest independent verification determines the known outcome.
+          Timing runs from case opening to the latest recorded resolution. Cases without a verified resolution time are excluded from the median.</p>
       </section>)}
       {!data.cohorts.length && <p>No versions meet the reporting threshold.</p>}
     </>}
@@ -67,12 +69,12 @@ function Verification({row,c,user,refresh}: {row:Outcome, c?:Case, user:Session,
   const [error,setError] = useState("")
   async function save(e:FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (busy) return
+    if (busy || !c) return
     setBusy(true)
     setError("")
     const data = new FormData(e.currentTarget)
     try {
-      await reports.verify(row,String(data.get("result")) as Outcome["result"],String(data.get("evidence")).trim(),user)
+      await reports.verify(row,String(data.get("result")) as Outcome["result"],String(data.get("evidence")).trim(),user,c.rev)
       await refresh()
     } catch(err) { setError(err instanceof Error ? err.message : "Could not verify.") }
     finally { setBusy(false) }
@@ -82,7 +84,7 @@ function Verification({row,c,user,refresh}: {row:Outcome, c?:Case, user:Session,
     {c ? <>
       <p>{c.issue} · {c.manifest}</p>
       <ol className="sources">{c.events.map((event,i)=><li key={i}><b>{event.action}</b> · {et(event.at)}<p>{event.text}</p></li>)}</ol>
-      <form className="fields" onSubmit={save}>
+      <form key={c.rev} className="fields" onSubmit={save}>
         <label>Independent outcome
           <select name="result" defaultValue={row.result}>
             <option value="unknown">Unknown</option><option value="resolved">Resolved</option><option value="failed">Failed</option>

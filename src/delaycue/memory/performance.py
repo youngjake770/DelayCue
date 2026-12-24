@@ -25,6 +25,7 @@ class Check(Strict):
     rev:int=Field(strict=True,ge=0,le=100000)
     result:RESULT
     evidence:str=Field(min_length=3,max_length=180)
+    case_rev:int|None=Field(default=None,strict=True,ge=1)
 class Cohort(BaseModel):
     version:UUID
     edition:int
@@ -37,6 +38,7 @@ class Cohort(BaseModel):
     unknown:int
     escalated:int
     reopened:int
+    timed_resolutions:int
     median_minutes:float|None
 class Performance(BaseModel):
     cohorts:list[Cohort]
@@ -48,15 +50,26 @@ class Performance(BaseModel):
 def episodes(c):
     return sql(c,"""with events as (
         select tenant,case_id,version,array_agg(kind) as kinds,
+        min(at) filter(where kind='attempt') as attempted_at,
         max(revision) filter(where kind in ('resolved','failed','unknown')) as rev
         from usage_event group by tenant,case_id,version)
-        select e.case_id,s.number,e.version,p.edition,e.kinds,coalesce(e.rev,0) as rev,
-        coalesce(r.kind,'unknown') as result,extract(epoch from r.at-i.opened)/60 as minutes
+        select e.case_id,i.rev as case_rev,s.number,e.version,p.edition,e.kinds,coalesce(e.rev,0) as rev,
+        coalesce(r.kind,'unknown') as result, resolution.rev as closure_rev,
+        case when r.kind='resolved' and r.resolution_rev=resolution.rev
+                  and resolution.at between e.attempted_at and r.at
+             then extract(epoch from resolution.at-i.opened)/60 end as minutes
         from events e join incident i on (i.tenant,i.id)=(e.tenant,e.case_id)
         join shipment s on (s.tenant,s.id)=(e.tenant,i.shipment)
         join procedure_version p on (p.tenant,p.id)=(e.tenant,e.version)
         left join usage_event r on (r.tenant,r.case_id,r.version,r.revision)=(e.tenant,e.case_id,e.version,e.rev)
-          and r.kind in ('resolved','failed','unknown') order by p.edition desc,e.case_id""").mappings().all()
+          and r.kind in ('resolved','failed','unknown')
+        -- A dispute can advance the incident revision without changing its closure.
+        left join lateral (
+            select rev,at from incident_event
+            where tenant=i.tenant and incident=i.id and action='resolve'
+            order by rev desc limit 1
+        ) resolution on i.state='resolved'
+        order by p.edition desc,e.case_id""").mappings().all()
 
 def summarize(c):
     grouped=defaultdict(list)
@@ -74,7 +87,8 @@ def summarize(c):
         times=[r["minutes"] for r in resolved if r["minutes"] is not None and r["minutes"]>=0]
         cohorts.append(Cohort(version=version,edition=rows[0]["edition"],attempts=len(attempted),displayed=n('display'),
              helpful=n('helpful'),known=known,resolved=len(resolved),failed=known-len(resolved),unknown=len(attempted)-known,
-             escalated=n("escalated"),reopened=n("reopened"),median_minutes=median(times) if times else None))
+             escalated=n("escalated"),reopened=n("reopened"),timed_resolutions=len(times),
+             median_minutes=median(times) if times else None))
     base,total,matches,esc=sql(c,"select count(distinct case_id),count(*),count(*) filter(where matched),count(*) filter(where escalated) from help_request").one()
     return Performance(cohorts=cohorts,suppressed=hidden or base<5,eligible=total if base>=5 else None,matched=matches if base>=5 else None,escalations=esc if base>=5 else None)
 
@@ -97,8 +111,12 @@ def verify(request:Request,body:Check)->OK:
         if not row:raise HTTPException(404,"Attempt unavailable.")
         if row["rev"]!=body.rev:raise HTTPException(409,"Outcome changed.")
         if sql(c,"select count(*) from incident where id=:id and dc_actor() in (reporter,owner)",id=body.case_id).scalar():raise HTTPException(403,"Independent verification required.")
-        sql(c,"""insert into usage_event(case_id,version,revision,kind,evidence,at)
-                 values(:case_id,:version,:rev+1,:result,:evidence,:at)""",at=u.now,**body.model_dump())
+        closure = row["closure_rev"] if body.result == "resolved" else None
+        if (closure is not None or body.case_rev is not None) and body.case_rev != row["case_rev"]:
+            raise HTTPException(409,"Case changed. Refresh the workspace before verifying.")
+        sql(c,"""insert into usage_event(case_id,version,revision,kind,evidence,at,resolution_rev)
+                 values(:case_id,:version,:rev+1,:result,:evidence,:at,:closure)""",
+            at=u.now,closure=closure,**body.model_dump(exclude={"case_rev"}))
         audit(c,"outcome",body.result,body.rev+1)
         return OK()
 

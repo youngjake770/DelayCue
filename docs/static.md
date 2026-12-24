@@ -5,8 +5,8 @@
 | Bandit 1.8.3 scan of `src` | Python files | Code lines | High | Medium | Low | Errors | Rule exceptions applied | Exit |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | [Reproduced baseline](evidence/bandit-before.json) | 27 | 1,978 | 0 | 17 | 3 | 0 | 0 | 1 |
-| [Current policy](evidence/reports/bandit.json) | 28 | 2,129 | 0 | 0 | 0 | 0 | 3 | 0 |
-| [Current audit with exceptions disabled](evidence/reports/bandit-audit.json) | 28 | 2,129 | 0 | 0 | 3 | 0 | 0 | 1 |
+| [Current policy](evidence/reports/bandit.json) | 28 | 2,147 | 0 | 0 | 0 | 0 | 3 | 0 |
+| [Current audit with exceptions disabled](evidence/reports/bandit-audit.json) | 28 | 2,147 | 0 | 0 | 3 | 0 | 0 | 1 |
 
 The audit exit of 1 means Bandit found the expected three warnings. It would fail the local check if any finding appeared, moved or disappeared outside the exact reviewed set. Both scans use the same files. The additional file is [retrieval/queries.py](../src/delaycue/retrieval/queries.py). The baseline was reproduced on the previous Python tree with identical findings, errors and metrics. The reports retain locations and omit flagged source excerpts.
 
@@ -50,7 +50,7 @@ python -m bandit -q -r src -f json
 python -m bandit -q -r src -f json --ignore-nosec
 ```
 
-The final candidate is `d9e25d233df02526cc2f43b83f55282338ec01fee90d1100c54325a7bfdc46e4`. The Python source-list SHA-256 is `252ceef621f443bdd2d67b957ef2cdb95753d1f8f6766a52dc395eef0dd88f04`.
+The final candidate is `16e82ed5316a6a9496fff41b5c6d352110dea60e3700d13934b347165e2acc0a`. The Python source-list SHA-256 is `c80f8e23f8cd580c7dd5c59aec08a4fb59c06cd2dbcd0837525a6acd85e33b86`.
 
 The [C12 manifest](evidence/reports/manifest.json) binds the two current reports to the candidate and regression run. The audit summary also records the normal report hash and Python source-list hash. Recompute the latter on GNU/Linux with the following command.
 

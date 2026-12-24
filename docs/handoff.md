@@ -46,6 +46,14 @@ The [finding register](static.md) traces all 20 baseline warnings. The changes e
 
 Run `make test-static` after the two setup targets in the README. Bandit 1.8.3 found **zero policy findings and zero scanner errors** in 28 application files. The [audit with exceptions disabled](evidence/reports/bandit-audit.json) showed only the seeded synthetic shuffle (B311), subprocess import (B404) and restricted restore helper (B603). Review those statements again if their inputs or trust boundaries change. Before considering promotion, independent reviewers must validate the exception files and scanner lock against protected controls, review the expanded inventory, and run the [external verification process](ci.md).
 
+## Reading resolution times
+
+The [performance report](milestones/C06.md#check-the-time-to-resolution) measures minutes from case opening to the latest verified closure. Check **Timed / verified resolutions** for the sample size. The CSV adds `timed_resolutions` before `median_minutes`. A reopened case contributes no duration until an engineer verifies its new closure.
+
+When verifying a recorded closure, send the displayed case revision as `case_rev` alongside the outcome revision `rev`. A missing or stale case revision for that closure returns HTTP 409. Refresh the workspace and check the timeline before resubmitting.
+
+Run the usual bootstrap before serving an existing synthetic database. [Migration 010c](../migrations/010c.sql) links each new review of a resolved case to its closure revision. Earlier outcomes still count, but their timing stays unknown because the old records cannot establish which closure was reviewed. The [Compose rehearsal](compose.md) covered migrations through 010b. The current offline C12 run exercised 010c.
+
 ## Refreshing the risk inbox
 
 After another operator changes the simulation, choose **Refresh**. The inbox uses the [pickup decision’s timestamps](../web/src/Inbox.tsx#L66-L90) for the displayed clock and warehouse age. A stale feed now shows the same gap in the toolbar and the pickup notice. If the clock or age changed, ask for help again to get current guidance. The [two-session walkthrough](milestones/C11.md#check-a-refresh-across-two-sessions) covers the lead and employee views.
@@ -68,10 +76,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **110 passed checks in 37 suites**, with zero failures or skips, on `d9e25d233df02526cc2f43b83f55282338ec01fee90d1100c54325a7bfdc46e4`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 109 tests and adds the shared clock regression. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **111 passed checks in 37 suites**, with zero failures or skips, on `16e82ed5316a6a9496fff41b5c6d352110dea60e3700d13934b347165e2acc0a`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 110 tests and adds the delayed verification regression. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 64.5 seconds and 30.2 process CPU seconds on x86_64. The process peak of 1,038 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 230 ms for text, 286 ms for hybrid search and 672 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 68.5 seconds and 33.1 process CPU seconds on x86_64. The process peak of 1,047 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 239 ms for text, 327 ms for hybrid search and 752 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the manual handoff run, 9 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Compared with the shared clock run, 17 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

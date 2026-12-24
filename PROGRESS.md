@@ -377,3 +377,31 @@ After rebuilding on `d9e25d233df02526cc2f43b83f55282338ec01fee90d1100c54325a7bfd
 `python3 tools/delaycue_steps.py verify C12` passed 110 Python checks in 37 suites with no failures or skips on `d9e25d233df02526cc2f43b83f55282338ec01fee90d1100c54325a7bfdc46e4`, run `1370a3bd7c084a10bbbecd3df376d49f`. All 12 web tests passed. The six viewports had no overflow or recorded errors. Both Bandit scans matched the focused results. All 288 decisions, citations and fallback choices matched the manual handoff run. Nine result ranks changed with unchanged top-three recall.
 
 The [acceptance record](docs/acceptance.md), [evaluation](docs/results.md) and [handoff](docs/handoff.md) reflect this run. All 31 [report digests](docs/evidence/reports/manifest.json) and all 24 frozen inputs verified. Schema `migrations/010b.sql`, both local models and index generation 1 are unchanged. Independent verification and the operator exercise remain pending. Stop at Core 1.0 with future releases inactive.
+
+## Core 1.0 resolution timing · C12 reopened
+
+### 1 · Reproduce delayed verification
+
+On `edccae77fad18deb37efa2c6f73adb72a81a0e3d5304ceec68c34cfe577ea3f2`, `make gate-C06` passed four checks and failed only the new regression in `tests/test_C06.py`. Five cases closed five minutes after opening. A sixth had no resolution event. At minute ten an engineer independently verified all six outcomes, and the reported median was ten minutes. The query measured the delay to review. The proposed `ci/inventory.json` adds the new check without dropping any existing entries.
+
+Schema `migrations/010b.sql`, both local model manifests and index generation 1 are unchanged. Next, measure recorded resolution events in `src/delaycue/memory/performance.py`, show the timing sample size in the report, rebuild and repeat `make gate-C06`.
+
+### 2 · Tie elapsed time to a recorded closure
+
+A first fix based on timestamps passed the delayed review case. Extending `tests/test_C06.py` on `35c66320b51904b3f7f4f6666acb83c8c6e3772d3329746e13d65bb645ea174e` exposed another failure. Reopening and resolving at the same clock reading kept five timed cases when only four still had a matching review.
+
+[Migration 010c](migrations/010c.sql) adds a nullable reference to the closure revision within the same tenant and incident. `src/delaycue/memory/performance.py` records this reference during verification. A previous review can no longer time a replacement closure. The report and CSV show the timing denominator. `web/src/Reports.tsx`, `web/src/api.ts` and `web/src/contracts.ts` reflect the added count.
+
+On `518e298fe328a533ca9bc793eaf0effa2183edc04ef2b0228a54ebae08619f7f`, `make gate-C06` passed five checks, including the five-minute median, matching export and both reopen paths. `make gate-C11` passed six checks and 12 web tests. `make test-static` checked 28 files with zero policy findings and three reviewed low warnings when exceptions were disabled. The local models and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports` before updating the handoff.
+
+#### Review a pending verification before closing C12
+
+Run `d62dfd77ca6e4c78be6f1253e3f9f051` passed 111 checks on the preceding revision. Review identified a case that the initial test missed. On `26999ab3fcca21a364f41783f59ca60039fb0008fa3f174fa56f6292fbbe5913`, `make gate-C11` exposed the missing case revision in `web/tests/reports.test.mjs`. In `make gate-C06`, an old review form received HTTP 200 after the case had closed again.
+
+The client now sends the revision of the case timeline the engineer saw. The API checks it before linking the review to the closure. The expanded regression rejects stale and missing revisions for that closure with HTTP 409 and accepts a refreshed review. On `16e82ed5316a6a9496fff41b5c6d352110dea60e3700d13934b347165e2acc0a`, all five C06 checks, six C11 checks and 12 web tests passed. Both scans in `make test-static` matched the expected findings. Schema `010c`, model manifests and index generation 1 are unchanged from the preceding run. Next, repeat `python3 tools/delaycue_steps.py verify C12` for the complete change and check `build/reports/manifest.json`.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed all 111 Python checks across 37 suites with zero failures or skips, plus 12 web tests, on `16e82ed5316a6a9496fff41b5c6d352110dea60e3700d13934b347165e2acc0a`, run `9eeb5b87afa641d7980d11eb417e8c32`. Both Bandit scans matched the standalone results. Six viewports had no recorded overflow or errors. The two local models yielded unchanged decisions, citations and fallback choices across all 288 comparisons. Seventeen retrieval ranks changed with unchanged top-three recall. The restore drill passed and all three purge checks left zero copies.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe the verified build and migration [010c](migrations/010c.sql). All 31 [report digests](docs/evidence/reports/manifest.json) and all 24 frozen inputs verified. Both model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with later releases inactive.

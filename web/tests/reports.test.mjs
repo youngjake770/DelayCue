@@ -19,4 +19,8 @@ test("outcome verification is bound to the specific case, version and revision",
   assert.equal(url,"/api/outcomes")
   assert.deepEqual(JSON.parse(req.body),{case_id:"demo",version:"v",rev:2,result:"resolved",evidence:"Acceptance recorded"})
   assert.equal(req.headers["X-CSRF"],"demo")
+  await reports.verify(item,"resolved","Checked latest closure",{csrf:"demo"},7)
+  assert.deepEqual(JSON.parse(net.mock.calls[1].arguments[1].body),{
+    case_id:"demo",version:"v",rev:2,case_rev:7,result:"resolved",evidence:"Checked latest closure"
+  })
 })

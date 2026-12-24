@@ -98,7 +98,8 @@ export const knowledge = {
 
 export interface Cohort {
   version:string, edition:number, attempts:number, displayed:number, helpful:number, known:number,
-  resolved:number, failed:number, unknown:number, escalated:number, reopened:number, median_minutes:number|null
+  resolved:number, failed:number, unknown:number, escalated:number, reopened:number,
+  timed_resolutions:number, median_minutes:number|null
 }
 export interface Performance {
   cohorts:Cohort[], suppressed:boolean, eligible:number|null, matched:number|null, escalations:number|null
@@ -118,8 +119,8 @@ export const reports = {
   performance: () => request<Performance>("performance"),
   outcomes: () => request<Outcome[]>("outcomes"),
   audit: () => request<Audit[]>("audit"),
-  verify: ({case_id,version,rev}:Outcome, result:Outcome["result"], evidence:string, user:Session) =>
-    request<{ok:true}>("outcomes",{case_id,version,rev,result,evidence},user),
+  verify: ({case_id,version,rev}:Outcome, result:Outcome["result"], evidence:string, user:Session, case_rev:number) =>
+    request<{ok:true}>("outcomes",{case_id,version,rev,result,evidence,case_rev},user),
 }
 
 export const readiness = () => request<import("./contracts").Readiness>("operations")
