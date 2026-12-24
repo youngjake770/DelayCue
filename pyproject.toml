@@ -1,0 +1,9 @@
+[project]
+name = "delaycue"
+version = "1.0.0"
+requires-python = ">=3.12"
+[project.scripts]
+delaycue = "delaycue.__main__:main"
+[tool.pytest.ini_options]
+markers=["suite(name): mandatory Core gate"]
+addopts="--strict-markers -p no:cacheprovider"

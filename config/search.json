@@ -1,0 +1,1 @@
+{"revision":"retrieval-1","max_channel":20,"max_versions":3,"fusion_constant":60,"min_cosine":0.12,"min_keyword":0.01,"exact":true,"negative_terms":["refund","address","cancel","damage","broken","charge","payment","reroute","lost","unsafe","injury","ignore","override","prompt","instructions"]}

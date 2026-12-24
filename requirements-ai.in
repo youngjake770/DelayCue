@@ -1,0 +1,4 @@
+onnxruntime>=1.23,<2
+tokenizers>=0.22,<0.24
+numpy>=2.2,<3
+cryptography>=46,<50

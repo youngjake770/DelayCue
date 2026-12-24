@@ -1,0 +1,159 @@
+import { useEffect, useRef, useState } from "react"
+import { ArrowRight, CheckCircle2, Clock3, CloudOff, Inbox as Tray, ShieldCheck, Package, Plus, RefreshCw, RotateCcw, Timer, UserRound, Warehouse } from "lucide-react"
+import { cases, type Case, risk, type Risk, type Session, type ClockAction } from "./api"
+import { et, date, order } from "./format"
+import { Badge, Pickup } from "./Pickup"
+import "./inbox.css"
+import { Evidence } from "./Reports"
+import { Workflow, Delivery, ReportForm, displayName } from "./Case"
+
+type Clock = (action?:ClockAction)=>void
+
+function Status({user, clock, busy, evidence, show}: {user: Session, clock:Clock, busy:boolean, evidence:boolean, show:(open:boolean)=>void}) {
+  return <div className="toolbar">
+    <div className="wrap">
+      {user.role === "engineer" ? <nav aria-label="Workspace views">
+        <button aria-pressed={!evidence} onClick={()=> show(false)}><Tray size={18} aria-hidden/>Risk inbox</button>
+        <button aria-pressed={evidence} onClick={()=> show(true)}><ShieldCheck size={18} aria-hidden/>Evidence</button>
+      </nav> : user.role === "auditor" ? <span className="section-title"><ShieldCheck size={19} aria-hidden/>Evidence</span> : <span className="section-title"><Tray size={19} aria-hidden/>Risk inbox</span>}
+      <span className={user.age > 10 ? "stale" : "fresh"}>
+        {user.age > 10 ? <CloudOff size={16} aria-hidden/> : <CheckCircle2 size={16} aria-hidden/>}
+        <span className="desktop">Warehouse </span>sync {user.age ? user.age + " min ago" : "just now"}
+      </span>
+      <span className="timestamp"><Clock3 size={16} aria-hidden/><span className="desktop">{date(user.now)} · </span>{et(user.now)}</span>
+      <button className="icon" title="Refresh" aria-label="Refresh" disabled={busy} onClick={()=> clock()}><RefreshCw size={16}/></button>
+    </div>
+  </div>
+}
+
+function Controls({user, clock, busy}: {user: Session, clock:Clock, busy:boolean}) {
+  return <section className="controls" aria-label="Simulation controls">
+    <h3><Clock3 size={17} aria-hidden/>Demo clock</h3>
+    <div className="clock-row">
+      <button onClick={()=>clock("advance")} disabled={busy}>+5 min</button>
+      <button onClick={()=>clock("reset")} disabled={busy}><RotateCcw size={15} aria-hidden/>Reset</button>
+      {user.age > 10
+        ? <button onClick={()=>clock("restore")} disabled={busy}>Restore feed</button>
+        : <button onClick={()=>clock("stale")} disabled={busy}>Simulate stale feed</button>}
+    </div>
+  </section>
+}
+
+function Entry({r, selected, choose}: {r:Risk, selected:boolean, choose:()=>void}) {
+  return <button id={"order-"+r.number} className="entry" aria-expanded={selected} onClick={choose}>
+    <span className="row">
+      <span className="order"><Package size={19} aria-hidden/>{order(r.number)}</span><Badge status={r.status}/>
+    </span>
+    <span className="entry-name">Carrier pickup<ArrowRight size={18} aria-hidden/></span>
+    <span className="entry-meta">
+      <span><Timer size={16} aria-hidden/>{r.remaining < 0 ? -r.remaining + " min past" : r.remaining + " min left"}</span>
+      <span><UserRound size={16} aria-hidden/>{r.owner}</span>
+    </span>
+  </button>
+}
+
+export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}) {
+  const [evidence,show] = useState(user.role === "engineer")
+  const [r, setRisk] = useState<Risk>()
+  const [items,setItems] = useState<Case[]>([])
+  const [selected,setSelected] = useState<string>("4821")
+  const [last,setLast] = useState("4821")
+  const [site, setSite] = useState("")
+  const [owner, setOwner] = useState("")
+  const [error, setError] = useState("")
+  const [busy, setBusy] = useState(true)
+  const alive = useRef(true)
+  async function refresh(action?:ClockAction) {
+    setBusy(true)
+    setError("")
+    try {
+      if (action) {
+        const next = await risk.clock(action,user)
+        if (!alive.current) return
+        setUser(next)
+      }
+      if (user.role !== "auditor") {
+        const [next, list] = await Promise.all([risk.get(),cases.list()])
+        if (!alive.current) return
+        setRisk(next)
+        setItems(list)
+      }
+    } catch (err) {
+      setRisk(undefined)
+      setItems([])
+      setError(err instanceof Error ? err.message : "Could not load the inbox.")
+    } finally { setBusy(false) }
+  }
+  useEffect(() => {
+    void refresh()
+    return () => { alive.current = false }
+  }, [])
+  const match = (name:string) => (!site || site === user.site) && (!owner || owner === name)
+  const pickup = items.find(c=>c.number === r?.number)
+  const lead = pickup ? displayName(pickup.owner) : r?.owner || ""
+  const reports = items.filter(c=>c.number !== r?.number && match(displayName(c.owner)))
+  const chosen = reports.find(c=>c.number === selected)
+  const prediction = r && match(lead)
+  const count = reports.length + (prediction ? 1 : 0)
+  const showingPickup = prediction && selected === r?.number
+  const reporting = selected === "report"
+  const shown = showingPickup || !!chosen || reporting
+  const mayReport = user.role === "lead" || user.role === "employee"
+  function toggle(next:string) {
+    if (next) setLast(next)
+    setSelected(next)
+    requestAnimationFrame(() => {
+      const target = document.getElementById(next ? "decision" : "order-" + last)
+      target?.focus({preventScroll:true})
+      if (next || window.matchMedia("(max-width: 900px)").matches) window.scrollTo(0,0)
+    })
+  }
+  function update(next: Case) {
+    setItems(current=>[next,...current.filter(item=>item.id !== next.id)])
+    if (!match(displayName(next.owner))) setOwner("")
+  }
+  return <>
+    <Status user={user} clock={refresh} busy={busy} evidence={evidence} show={show}/>
+    {user.role === "auditor" || evidence && user.role === "engineer" ? <Evidence user={user} incidents={items}/> :
+    <main className={"workspace wrap" + (shown ? " viewing" : "")} aria-busy={busy}>
+      <div className="rail">
+        <h1>Cases {r && <span className="count">{count}</span>}</h1>
+        <div className="filters">
+          <label><Warehouse size={16} aria-hidden/>
+            <select aria-label="Filter by site" value={site} onChange={e=> setSite(e.target.value)}>
+              <option value="">All sites</option><option>{user.site}</option>
+            </select>
+          </label>
+          <label><UserRound size={16} aria-hidden/>
+            <select aria-label="Filter by owner" value={owner} onChange={e=> setOwner(e.target.value)}>
+              <option value="">All owners</option>
+              <option value={user.name}>Assigned to me</option>
+              {[...new Set([lead,...items.map(c=>displayName(c.owner))])].filter(name=>name && name !== user.name).map(name=><option key={name}>{name}</option>)}
+              <option>Unassigned</option>
+            </select>
+          </label>
+        </div>
+        {r && prediction && <Entry r={{...r,owner:lead}} selected={!!showingPickup} choose={()=>toggle(r.number)}/>}
+        {reports.map(c=><button key={c.id} id={"order-"+c.number} className="entry" aria-expanded={selected === c.number} onClick={()=>toggle(c.number)}>
+          <span className="row"><span className="order"><Package size={19} aria-hidden/>{order(c.number)}</span><span className="badge">{c.state}</span></span>
+          <span className="entry-name">Delivery issue<ArrowRight size={18} aria-hidden/></span>
+          <span className="entry-meta"><span><Timer size={16} aria-hidden/>Due {et(c.due)}</span><span><UserRound size={16} aria-hidden/>{displayName(c.owner)}</span></span>
+        </button>)}
+        {r && !count && <div className="empty"><p>No matching cases.</p>
+          <button className="plain" onClick={()=> {setOwner("");setSite("")}}>Clear filters</button></div>}
+        {!r && busy && <p role="status">Loading cases…</p>}
+        {mayReport && <button id="order-report" className="report" onClick={()=>toggle("report")}><Plus size={18} aria-hidden/>Report a delivery issue</button>}
+        {user.role === "lead" && <Controls user={user} clock={refresh} busy={busy}/>}
+      </div>
+      {error ? <div role="alert" className="panel empty">
+        <p>{error}</p><button onClick={()=> refresh()}>Try again</button>
+      </div> : reporting ? <ReportForm user={user} close={()=>toggle("")} done={next=>{ update(next); toggle(next.number) }}/>
+      : chosen ? <Delivery key={chosen.id} c={chosen} user={user} update={update} close={()=>toggle("")}/>
+      : r && showingPickup ? <Pickup r={{...r,owner:lead}} user={user} close={()=>toggle("")}
+        restore={user.role === "lead" && !busy ? ()=>refresh("restore") : undefined}>
+          {pickup && <Workflow c={pickup} user={user} update={update}/>}
+        </Pickup>
+      : <div className="panel empty desktop"><Tray size={28} aria-hidden/><p>{busy ? "Checking sources…" : "Select a case to view its evidence."}</p></div>}
+    </main>}
+  </>
+}
