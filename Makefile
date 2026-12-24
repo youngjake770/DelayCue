@@ -24,7 +24,14 @@ test-knowledge:
 	bash tools/isolated C05
 setup-ai:
 	uv pip sync --require-hashes requirements-ai.lock
+models-prepare:
+	.venv/bin/python tools/encoder.py
+	.venv/bin/python tools/generator.py
 test-retrieval:
 	.venv/bin/python tools/encoder.py
 	bash tools/isolated C07
-.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval
+demo-rag: models-prepare
+	DELAYCUE_RAG=1 $(MAKE) demo
+test-rag: models-prepare
+	bash tools/isolated C08
+.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval models-prepare test-rag demo-rag

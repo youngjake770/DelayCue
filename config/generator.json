@@ -1,0 +1,27 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "revision": "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+  "license": "Apache-2.0",
+  "model_card": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/README.md",
+  "runtime": {"onnxruntime": "1.32.0", "tokenizers": "0.23.3", "numpy": "2.5.5"},
+  "cpu": "CPUExecutionProvider, two threads, tested on x86-64",
+  "min_memory_mib": 1536,
+  "min_free_storage_mib": 300,
+  "native_context": 8192,
+  "max_input_tokens_including_chat_template": 1024,
+  "max_new_tokens_excluding_eos": 128,
+  "preprocessing": "smollm-chatml-v1",
+  "decoding": "Deterministic greedy decoding at every branch of the allowed token trie, including EOS. Forced spans are consumed as blocks. Per-request attention state is discarded.",
+  "files": {
+    "model_int8.onnx": {
+      "source": "onnx/model_int8.onnx",
+      "bytes": 137147867,
+      "sha256": "a7c33f9ef85d06734cc9d1f943f7e2ba57c77e769df727f4d3e217d9f672b0cc"
+    },
+    "tokenizer.json": {
+      "source": "tokenizer.json",
+      "bytes": 2104556,
+      "sha256": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c"
+    }
+  }
+}

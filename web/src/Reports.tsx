@@ -144,10 +144,11 @@ function Operations({user}: {user:Session}) {
     <div className="row"><h2>Source coverage</h2>{controls}</div>
     {data && <>
       <p>Warehouse sync {data.lag_minutes} min ago · {data.worker ? "Worker online" : "Worker heartbeat overdue"}</p>
-      <p>{data.search}</p>
+      <p>{data.search} · {data.generation}</p>
       {data.configured && <button disabled={pending} onClick={()=>simulate(!data.enabled)}>{data.enabled ? "Simulate vector outage" : "Restore vector search"}</button>}
       {failed && <p role="alert">Unable to change search mode. Refresh and try again.</p>}
       <p>{data.approved} approved procedures · {data.pending ? "Semantic indexing pending for " + data.pending : "No pending versions"}</p>
+      <p>Help requests at p95 {data.p95_ms == null ? "unavailable" : Math.round(data.p95_ms)+" ms"} · {data.abstentions} withheld</p>
       <p>Oldest queued work {data.queue_age_seconds} seconds · {data.retries} retries · {data.dead} dead letters</p>
     </>}
   </section>

@@ -9,6 +9,7 @@ class Readiness(BaseModel):
     configured:bool
     enabled:bool
     search:str
+    generation:str
     pending:int
     approved:int
     lag_minutes:float
@@ -16,6 +17,8 @@ class Readiness(BaseModel):
     queue_age_seconds:int
     retries:int
     dead:int
+    abstentions:int
+    p95_ms:float|None
 
 @router.get("/api/operations")
 def operations(request:Request)->Readiness:
@@ -31,8 +34,13 @@ def operations(request:Request)->Readiness:
             if vector:pending=sum(not ready(c,i) for i in ids)
         heartbeat=sql(c,"select at>now()-interval '30 sec' from heartbeat").scalar()
         age,retries,dead=sql(c,"select * from queue_stats()").one()
-        return Readiness(configured=configured,enabled=enabled,search="Hybrid search" if vector else "Text search only",
-           approved=len(ids),pending=pending,worker=bool(heartbeat),lag_minutes=u.age,
+        generation="Verified checklist"
+        if vector:
+            from ..assistant.model import available
+            if available():generation="Local AI ready"
+        withheld,latency=sql(c,"select count(*) filter(where result='withheld'),percentile_cont(0.95) within group(order by duration_ms) from inference_trace").one()
+        return Readiness(abstentions=withheld,p95_ms=latency,configured=configured,enabled=enabled,search="Hybrid search" if vector else "Text search only",
+           generation=generation,approved=len(ids),pending=pending,worker=bool(heartbeat),lag_minutes=u.age,
            queue_age_seconds=age,retries=retries,dead=dead)
 
 class Availability(Strict):

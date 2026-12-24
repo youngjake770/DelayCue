@@ -45,14 +45,31 @@ def act(request:Request,id:UUID,body:Command)->tools.Delivery:
 
 @router.post("/api/cases/{id}/help")
 def ask(request:Request,id:UUID,body:Question)->tools.Answer:
+    from ..assistant import grounding
     from ..retrieval import current
     from ..db import sql
+    from time import perf_counter
+    started=perf_counter()
     check(body.question)
     with access(request,"lead","employee") as (c,u):
         case=tools.details(c,cases.get(c,id))
         turns=memory.remember(c,u,id,body.action,body.question)
         answer=tools.answer(c,u,case,turns,body.action,body.question)
         chosen=current(c,id,UUID(answer.version)) if answer.version else None
+    # Never keep a write lock or the user's transaction across model decoding.
+    status="checklist" if chosen else "withheld"
+    model_id=encoder_id=None
+    import os
+    if chosen and answer.mode.startswith("Hybrid") and os.getenv("DELAYCUE_GENERATION")!="off":
+        from ..retrieval import encoder
+        from ..assistant import model
+        encoder_id=encoder.revision()
+        model_id=model.revision()
+        packet=grounding.evidence(chosen,body.question,case)
+        text,status=grounding.infer(packet)
+        if text:
+            answer.message=text
+            answer.mode="Hybrid search · Local AI"
     with context(request.cookies.get("dc")) as (c,fresh):
         sql(c,"select tenant from company for share")
         checked=tools.details(c,cases.get(c,id))
@@ -63,6 +80,9 @@ def ask(request:Request,id:UUID,body:Question)->tools.Answer:
                      on conflict do nothing""",case=id,v=chosen.id,at=fresh.now)
         if body.action=="ask":
             sql(c,"insert into help_request(case_id,at,matched,escalated) values(:i,:at,:m,:e)",i=id,at=fresh.now,m=bool(answer.step),e="hand off" in answer.message.lower())
+            sql(c,"""insert into inference_trace(version,mode,encoder,generator,duration_ms,result,at)
+                 values(:v,:m,:enc,:gen,:ms,:result,:at)""",v=chosen.id if chosen else None,m=answer.mode,
+                 enc=encoder_id,gen=model_id,ms=round((perf_counter()-started)*1000),result=status,at=fresh.now)
         return answer
 
 class Result(Strict):
