@@ -1,0 +1,10 @@
+set -eu
+if [[ $1 == static ]]; then exec python tools/static_check.py; fi
+tools/postgres.sh start "$DELAYCUE_SOCKET"
+trap 'tools/postgres.sh stop "$DELAYCUE_SOCKET"' EXIT
+if [[ $1 == C12 || $1 == C11 || $1 == C03 ]]; then
+ (cd web && node --test tests/*.test.mjs && node node_modules/typescript/bin/tsc --noEmit && node node_modules/vite/bin/vite.js build --outDir /tmp/web && diff -qr /tmp/web dist)
+fi
+python -m delaycue bootstrap
+python tools/contracts.py --check
+python tools/gate.py "$@"

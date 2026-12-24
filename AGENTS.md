@@ -1,0 +1,12 @@
+# DelayCue · Active release is Core 1.0
+
+When asked to build or resume DelayCue, use `DELAYCUE_MASTER_PROMPT.md` as the implementation specification. A review or explanation alone does not trigger a build. Preserve unrelated work and follow the owner's current instructions.
+
+- **Scope** — Work on C01–C12 only. Use synthetic delivery records and local services. Real credentials, external communications, live store access including shadow reads, public deployment and real data imports are disabled. Do not work on the future reference, the retired 28-step plan or any other feature after C12. This release ends with a local handoff.
+- **Start** — Inspect the worktree and progress files. Read Sections 1–3, the relevant feature and security sections and the final acceptance criteria. Run `python tools/delaycue_steps.py next`. For a fresh project run `python tools/delaycue_steps.py start C01`. Resume an active ID directly. Never copy old M-series passes into the new state. The first milestone creates application code, tests and Make targets.
+- **Progress** — Use the three actions in each row, tests first. Update `PROGRESS.md` and `docs/acceptance.md`. Save a precise next action with `python tools/delaycue_steps.py note C01 "Next action"`, substituting the active ID. Work one step at a time, repair failures and advance automatically while eligible work remains.
+- **Verification** — Inspect local gate code. Use a disposable, secret-free, network-restricted environment with a supported Python 3.10+ and Make. Run `python tools/delaycue_steps.py verify C01` with the current ID. It launches the local gate with restricted environment variables. Implement all named tests and generate actual receipts as specified in Section 3. No live credentials, host secrets or external endpoints in any test. The helper is a progress aid. Independent CI and separate authorization are mandatory for any future release to a merchant.
+- **Recovery** — Use `status`, `block`, `retry` and `reopen` as described in Section 3. If an asset or runtime is unavailable, report exactly what remains blocked and continue eligible work. Never substitute mocked AI evidence. Never advance into a future release to fill a blocker.
+- **Finish** — At C12 verify the integrated demo and provide the Section 9 handoff. Stop. A future release requires its own request and plan.
+
+The included helper tests can be run with `python tools/test_delaycue_steps.py`. They exercise the helper in a disposable copy. Their results are never application evidence.
