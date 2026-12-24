@@ -95,3 +95,22 @@ export const knowledge = {
   feedback: (id:string,version:string,rating:Rating,user:Session) =>
     request<{ok:true}>("cases/"+id+"/feedback",{version,rating},user),
 }
+
+export interface Cohort {
+  version:string, edition:number, attempts:number, displayed:number, helpful:number, known:number,
+  resolved:number, failed:number, unknown:number, escalated:number, reopened:number, median_minutes:number|null
+}
+export interface Performance {
+  cohorts:Cohort[], suppressed:boolean, eligible:number|null, matched:number|null, escalations:number|null
+}
+export interface Outcome {
+  case_id:string, number:string, version:string, edition:number, rev:number, result:"resolved"|"failed"|"unknown"
+}
+export interface Audit { action:string, reason:string, at:string, rev:number|null }
+export const reports = {
+  performance: () => request<Performance>("performance"),
+  outcomes: () => request<Outcome[]>("outcomes"),
+  audit: () => request<Audit[]>("audit"),
+  verify: ({case_id,version,rev}:Outcome, result:Outcome["result"], evidence:string, user:Session) =>
+    request<{ok:true}>("outcomes",{case_id,version,rev,result,evidence},user),
+}

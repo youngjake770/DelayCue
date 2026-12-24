@@ -4,7 +4,7 @@ import { cases, type Case, risk, type Risk, type Session, type ClockAction } fro
 import { et, date, order } from "./format"
 import { Badge, Pickup } from "./Pickup"
 import "./inbox.css"
-import { ReviewQueue } from "./Knowledge"
+import { Evidence } from "./Reports"
 import { Workflow, Delivery, ReportForm, displayName } from "./Case"
 
 type Clock = (action?:ClockAction)=>void
@@ -114,11 +114,7 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
   }
   return <>
     <Status user={user} clock={refresh} busy={busy} evidence={evidence} show={show}/>
-    {user.role === "auditor" ? <main className="wrap"><div className="welcome panel">
-      <h1>Case access restricted</h1>
-      <p>Auditors cannot browse delivery cases.</p>
-    </div></main> : evidence && user.role === "engineer" ?
-    <main className="wrap evidence"><h1>Evidence</h1><ReviewQueue user={user} incidents={items}/></main> :
+    {user.role === "auditor" || evidence && user.role === "engineer" ? <Evidence user={user} incidents={items}/> :
     <main className={"workspace wrap" + (shown ? " viewing" : "")} aria-busy={busy}>
       <div className="rail">
         <h1>Cases {r && <span className="count">{count}</span>}</h1>

@@ -1,0 +1,152 @@
+import { useEffect, useState, type FormEvent } from "react"
+import { ChartColumn, ChevronRight, Download, ListChecks, RefreshCw, ShieldCheck, SquareCheckBig } from "lucide-react"
+import { reports, type Case, type Outcome, type Session } from "./api"
+import { date, et, order, ratio } from "./format"
+import { ReviewQueue } from "./Knowledge"
+import "./reports.css"
+
+function useReport<T>(read:()=>Promise<T>) {
+  const [data,setData] = useState<T>()
+  const [busy,setBusy] = useState(true)
+  const [error,setError] = useState("")
+  async function reload() {
+    setBusy(true)
+    setError("")
+    try { setData(await read()) }
+    catch(err) { setData(undefined); setError(err instanceof Error ? err.message : "Report unavailable.") }
+    finally { setBusy(false) }
+  }
+  useEffect(()=> { void reload() }, [read])
+  const controls = <div className="actions">
+    <button onClick={reload} disabled={busy}><RefreshCw size={16} aria-hidden/>Refresh report</button>
+    {busy && <span role="status">Refreshing…</span>}
+    {error && <span role="alert">{error}</span>}
+  </div>
+  return {data, controls, reload}
+}
+
+function Performance() {
+  const {data,controls} = useReport(reports.performance)
+  return <>
+    <div className="row"><h2>Checklist performance</h2>{controls}</div>
+    {data && <>
+      <section className="panel report-section">
+        <div className="row">
+          <h3>Eligible requests</h3>
+          <a href="/api/export" download="delaycue-performance.csv"><Download size={16} aria-hidden/>Export CSV</a>
+        </div>
+        <dl className="metrics">
+          <div><dt>Approved matches / eligible</dt><dd>{ratio(data.matched,data.eligible)}</dd></div>
+          <div><dt>Escalations / eligible</dt><dd>{ratio(data.escalations,data.eligible)}</dd></div>
+        </dl>
+        {data.suppressed && <p>Groups below the privacy threshold of five are hidden.</p>}
+        <p>Counts come from simulated suggestions and case outcomes. Helpfulness is self-reported. These figures cannot establish whether guidance caused a resolution.</p>
+      </section>
+      {data.cohorts.map(row=><section key={row.version} className="panel report-section">
+        <h3>Checklist v{row.edition} · {row.displayed} displayed</h3>
+        <dl className="metrics">
+          <div><dt>Attempts / displayed</dt><dd>{ratio(row.attempts,row.displayed)}</dd></div>
+          <div><dt>Helpful / displayed</dt><dd>{ratio(row.helpful,row.displayed)}</dd></div>
+          <div><dt>Resolved / known</dt><dd>{ratio(row.resolved,row.known)}</dd></div>
+          <div><dt>Failed / known</dt><dd>{ratio(row.failed,row.known)}</dd></div>
+          <div><dt>Outcome coverage / attempts</dt><dd>{ratio(row.known,row.attempts)}</dd></div>
+          <div><dt>Unknown / attempts</dt><dd>{ratio(row.unknown,row.attempts)}</dd></div>
+          <div><dt>Escalated / displayed</dt><dd>{ratio(row.escalated,row.displayed)}</dd></div>
+          <div><dt>Reopened / displayed</dt><dd>{ratio(row.reopened,row.displayed)}</dd></div>
+          <div><dt>Median time to resolution</dt><dd>{row.median_minutes === null ? "Unknown" : row.median_minutes+" min"}</dd></div>
+        </dl>
+        <p>Each episode counts once per checklist version. The latest independent verification determines the known outcome.</p>
+      </section>)}
+      {!data.cohorts.length && <p>No versions meet the reporting threshold.</p>}
+    </>}
+  </>
+}
+
+function Verification({row,c,user,refresh}: {row:Outcome, c?:Case, user:Session, refresh:()=>Promise<void>}) {
+  const [busy,setBusy] = useState(false)
+  const [error,setError] = useState("")
+  async function save(e:FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (busy) return
+    setBusy(true)
+    setError("")
+    const data = new FormData(e.currentTarget)
+    try {
+      await reports.verify(row,String(data.get("result")) as Outcome["result"],String(data.get("evidence")).trim(),user)
+      await refresh()
+    } catch(err) { setError(err instanceof Error ? err.message : "Could not verify.") }
+    finally { setBusy(false) }
+  }
+  return <details className="expand panel report-section">
+    <summary>{order(row.number)} · v{row.edition}<span className="badge">{row.result}</span><ChevronRight size={18} aria-hidden/></summary>
+    {c ? <>
+      <p>{c.issue} · {c.manifest}</p>
+      <ol className="sources">{c.events.map((event,i)=><li key={i}><b>{event.action}</b> · {et(event.at)}<p>{event.text}</p></li>)}</ol>
+      <form className="fields" onSubmit={save}>
+        <label>Independent outcome
+          <select name="result" defaultValue={row.result}>
+            <option value="unknown">Unknown</option><option value="resolved">Resolved</option><option value="failed">Failed</option>
+          </select>
+        </label>
+        <label>Verification evidence<textarea name="evidence" rows={2} required minLength={3} maxLength={180}/></label>
+        <div className="actions">
+          <button className="primary" disabled={busy}>{row.rev ? "Record correction" : "Verify outcome"}</button>
+          <span>Current revision {row.rev}</span>
+        </div>
+        {error && <p role="alert">{error}</p>}
+      </form>
+    </> : <p>Refresh the workspace to check incident access.</p>}
+  </details>
+}
+
+function Outcomes({user,incidents}: {user:Session, incidents:Case[]}) {
+  const {data,controls,reload} = useReport(reports.outcomes)
+  const [saved,setSaved] = useState("")
+  return <>
+    <div className="row"><h2>Independent outcomes</h2>{controls}</div>
+    <p>Check case evidence before confirming a result. Corrections retain earlier decisions.</p>
+    {saved && <p role="status">{saved} · Verification saved</p>}
+    {data?.map(row=><Verification key={row.case_id+row.version+row.rev} row={row} user={user}
+      c={incidents.find(c=>c.id===row.case_id)} refresh={async ()=> {setSaved(order(row.number));await reload()}}/>)}
+    {data?.length === 0 && <p>No outcomes to verify yet.</p>}
+  </>
+}
+
+function AuditLog() {
+  const {data,controls} = useReport(reports.audit)
+  return <>
+    <div className="row"><h2>Audit timeline</h2>{controls}</div>
+    <section className="panel report-section">
+      <p>Source · Access and change log · Event times in ET</p>
+      <ol className="sources audit">{data?.map((row,i)=><li key={i}>
+        <small>{date(row.at)} · {et(row.at)}{row.rev != null && " · Revision "+row.rev}</small>
+        <p><b>{row.action}</b> · {row.reason}</p>
+      </li>)}</ol>
+      {data?.length === 0 && <p>No visible audit records.</p>}
+    </section>
+  </>
+}
+
+const tabs = [
+  ["Review queue", ListChecks], ["Performance", ChartColumn],
+  ["Verify outcomes", SquareCheckBig], ["Audit", ShieldCheck],
+] as const
+export function Evidence({user,incidents}: {user:Session,incidents:Case[]}) {
+  const [page,setPage] = useState<string>("Review queue")
+  const restricted = user.role === "auditor"
+  if (!restricted && user.role !== "engineer") return null
+  return <main className="wrap evidence">
+    <div className="row">
+      <h1>Evidence</h1>
+      <p>{user.company} · {user.site} · {date(user.now)}, {et(user.now)}</p>
+    </div>
+    {!restricted && <nav className="report-tabs" aria-label="Evidence reports">{tabs.map(([label,Icon])=>
+      <button key={label} aria-pressed={page===label} onClick={()=>setPage(label)}>
+        <Icon size={17} aria-hidden/>{label}
+      </button>)}</nav>}
+    {restricted || page === "Audit" ? <AuditLog/> :
+      page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
+      page === "Performance" ? <Performance/> :
+      <ReviewQueue user={user} incidents={incidents}/>}
+  </main>
+}

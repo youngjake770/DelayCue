@@ -61,6 +61,8 @@ def ask(request:Request,id:UUID,body:Question)->tools.Answer:
         if chosen:
             sql(c,"""insert into suggestion(case_id,version,at) values(:case,:v,:at)
                      on conflict do nothing""",case=id,v=chosen.id,at=fresh.now)
+        if body.action=="ask":
+            sql(c,"insert into help_request(case_id,at,matched,escalated) values(:i,:at,:m,:e)",i=id,at=fresh.now,m=bool(answer.step),e="hand off" in answer.message.lower())
         return answer
 
 class Result(Strict):

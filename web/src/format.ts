@@ -32,3 +32,8 @@ export function headline(r: Risk) {
 }
 
 export const order = (number: string) => "Order #" + String(number).replace(/^#/, "")
+
+export function ratio(n:number|null,d:number|null) {
+  if (n === null || d === null) return "Suppressed"
+  return d ? n + " / " + d : "No observations"
+}

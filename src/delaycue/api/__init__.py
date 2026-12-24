@@ -53,3 +53,5 @@ from .cases import router as cases
 app.include_router(cases)
 from .knowledge import router as knowledge
 app.include_router(knowledge)
+from ..memory.performance import router as metrics
+app.include_router(metrics)

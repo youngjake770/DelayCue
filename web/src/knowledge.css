@@ -29,4 +29,3 @@
   .review form { border: none; padding: 16px 0; }
   .evidence { grid-template-columns: minmax(0,1fr); }
 }
-.review-queue { display: grid; gap: 16px; min-width: 0; grid-template-columns: minmax(0,1fr); }
