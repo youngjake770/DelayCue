@@ -10,7 +10,7 @@ Core 1.0 also helps employees resolve missing pickup scans. A colleague can reus
 
 **Stack** · React and TypeScript · FastAPI · PostgreSQL 17 and pgvector · Optional ONNX inference
 
-[Five-minute demo](docs/demo.md) · [Milestone timeline](docs/timeline.md) · [Engineering handoff](docs/handoff.md) · [Screenshots](docs/gallery.md) · [Results](docs/results.md) · [Test evidence](docs/acceptance.md) · [Bandit review](docs/static.md)
+[Five-minute demo](docs/demo.md) · [Milestone guides and timeline](docs/timeline.md) · [Engineering handoff](docs/handoff.md) · [Screenshots](docs/gallery.md) · [Results](docs/results.md) · [Test evidence](docs/acceptance.md) · [Bandit review](docs/static.md)
 
 ## Start locally
 

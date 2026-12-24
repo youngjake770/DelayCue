@@ -4,13 +4,13 @@
 
 The final regression passed **106 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
 
-## Milestone receipts
+## Milestone guides and receipts
 
-Each milestone links to its receipt. Times show when local verification passed, to the second, from the [milestone tracker](../.delaycue/core-v1.json). Git commit timestamps record the later import of the finished project. C12 shows the final pass after the security review.
+Select a milestone number for a worked example with source and test links. Select its receipt for the recorded suite results. Times show when local verification passed, to the second, from the [milestone tracker](../.delaycue/core-v1.json). Git commit timestamps record the later import and documentation work. C12 shows the final pass after the security review.
 
-| Receipt | UTC | What changed | First pass | Final C12 |
+| Guide and receipt | UTC | What changed | First pass | Final C12 |
 |---|---|---|---|---|
-| [C01](evidence/core/C01.json) | 16:23:41 | The local app, worker and database survived a restart with real-data inputs blocked. | 12 | 14 |
+| [C01](milestones/C01.md) · [receipt](evidence/core/C01.json) | 16:23:41 | The local app, worker and database survived a restart with real-data inputs blocked. | 12 | 14 |
 | [C02](evidence/core/C02.json) | 16:25:43 | Tenant and role checks isolated identical order numbers, even on reused connections. | 6 | 6 |
 | [C03](evidence/core/C03.json) | 16:29:19 | The inbox explained why order #4821 had 20 minutes too little preparation time. Stale data hid the estimate. | 10 | 10 |
 | [C04](evidence/core/C04.json) | 16:32:24 | A chat reset cleared private details while confirmed steps survived a shift handoff. | 7 | 7 |
