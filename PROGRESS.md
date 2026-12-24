@@ -1,0 +1,275 @@
+# DelayCue Core 1.0 · local execution log
+
+### C01 · 1
+
+Inspected clean kit, matching prompt, artwork, helper and all three helper tests (passed separately). Created progress, acceptance, requirements.in and hash lock. No inherited state.
+
+Source `2ef94830b3195994ed93b63369c259c498b50d285c3d9a229fe7b8a29181c8d5` · schema `none` · models None · lexical. Next tests/test_C01.py then python tools/delaycue_steps.py verify C01
+
+### C01 · 2
+
+Built locked web UI and Python packages, PostgreSQL 17.12, branded assets, socket-only database bootstrap, health and heartbeat worker. Initial boot tests failed at import before implementation.
+
+Source `59786b97c924ee9fdd93d4f3fa8e4dfba91c216bc5a751ace5458c79475a915c` · schema `migrations/001.sql` · models None · lexical. Next tools/isolated and tests/test_C01.py via make gate-C01
+
+### C01 · 3
+
+tools/check and gate.py ran 12 tests in disposable Docker with only loopback and read-only source. Repeated bootstrap preserved the installation. Synthetic-only ingress tests passed.
+
+Source `9abc2f1eadc86f271168a19df9262ea5f8cf8d36f2d8d2670176820a6b21c3c4` · schema `migrations/001.sql` · models None · lexical. Next Run python tools/delaycue_steps.py verify C01 and inspect build/reports/C01.json
+
+C01 local gate passed at `9abc2f1eadc86f271168a19df9262ea5f8cf8d36f2d8d2670176820a6b21c3c4`. See [acceptance](docs/acceptance.md).
+
+### C02 · 1
+
+Wrote tests/test_C02.py and support.py (initial missing identity import). Added migrations/002.sql with forced row security, scoped memberships and isolated non-owner request and worker logins.
+
+Source `ffafb23356d3b042c257d929dcc715a6421df2f2bb681a714ad7c5e736501c6a` · schema `migrations/002.sql` · models None · lexical. Next src/delaycue/identity and API, test_sessions via make gate-C02
+
+### C02 · 2
+
+Added server sessions, csrf, role checks, rotated credentials, audited access, retention matrix and UI switcher. Verified C01 container assets and peer protection in Compose.
+
+Source `4c774c94de01c09e2dc460d3ef8fee55da98ee650d7aef8823e80a65ffaea796` · schema `migrations/002.sql` · models None · lexical. Next tests/jobs.py and tests/test_C02.py via make gate-C02
+
+### C02 · 3
+
+All six role, cross-tenant, connection rollback, atomic job, lease expiry and retry tests passed. Added automatic grant revision bump on role or access change. No external review.
+
+Source `7017941554364d93345292198c21fa673133d6afa44d5494b312b6ed3448b546` · schema `migrations/002b.sql` · models None · lexical. Next Inspect build/reports/C02.json after python tools/delaycue_steps.py verify C02
+
+C02 local gate passed at `7017941554364d93345292198c21fa673133d6afa44d5494b312b6ed3448b546`. See [acceptance](docs/acceptance.md).
+
+### C03 · 1
+
+Added migrations/003.sql, validated fixtures/sites.json and deterministic event replay in domain. Test initially failed importing seed. UTC event and received time gate linked revisions, 31 comparables per tenant.
+
+Source `2923cb7b5487a869484ff911e2d44f7acc7db5638c921f7110dab4ed47750b56` · schema `migrations/003.sql` · models None · lexical. Next domain/rule.py and test_C03.py via make gate-C03
+
+### C03 · 2
+
+domain/rule.py pure checks passed six examples including freshness, holiday and fallback branches. Added API and calculated scenario.
+
+Source `43c4268db8258e8305ab885a3d973a07e8c67401cfe40a6ab454386991f736ab` · schema `migrations/003.sql` · models None · lexical. Next web/src and tests/test_C03.py via make gate-C03
+
+### C03 · 3
+
+Nine isolated domain and API tests passed on computed A and B, including stale feed and restoration. Added actual Chromium switch and recovery test, UI build comparison and database reseed per suite module.
+
+Source `098a59c96bb5ac6d2609008e9b463fcd75962adc118539d38d87d0c4113caa84` · schema `migrations/003.sql` · models None · lexical. Next Verify UI in tests/test_C03.py with python tools/delaycue_steps.py verify C03
+
+C03 local gate passed at `5063cb238481ca012b107eb9068e6e1084fa4717c5230b3d159b143495611f15`. See [acceptance](docs/acceptance.md).
+
+### C04 · 1
+
+Added shipment scenarios and initial failing shift-change tests, case form and schema in progress. Incident and entry permissions follow the current assignee and lead, independent of chat.
+
+Source `176ea351726744df502fd0f61b13df6f59c59f96cb8828fb0632912c2d29b69c` · schema `migrations/004a.sql` · models None · lexical. Next src/delaycue/api/cases.py and test_shift_change via make gate-C04
+
+### C04 · 2
+
+Integrated read-only tools, question handling, manual handoff and clock sweep. Added OpenAPI wire type generation and static compatibility checks. UI and role tests under integration.
+
+Source `0d59a8175b1a812efc099bcebaf157f689cb53a4fa8062af6d690371aca787a1` · schema `migrations/004b.sql` · models None · lexical. Next make contracts then make gate-C04 with tests/chat.py and tests/cases.py
+
+### C04 · 3
+
+Seven isolated tests passed across chat expiry, handoff and case lifecycle. Aligned generated response defaults with the TypeScript checks. Fresh production bundle built.
+
+Source `8cb63537d21771da1d586271457ad98ac44cc58271d52ed1722c452a69b841ec` · schema `migrations/004b.sql` · models None · lexical. Next Inspect build/reports/C04.json from python tools/delaycue_steps.py verify C04
+
+C04 local gate passed at `8cb63537d21771da1d586271457ad98ac44cc58271d52ed1722c452a69b841ec`. See [acceptance](docs/acceptance.md).
+
+### C05 · 1
+
+Defined private opt-in submission and fixed public checklist contract. Added red lexical tests, scoped candidate SQL and suggestion to feedback bindings. Review source remains separate from shared text.
+
+Source `a5fa0ba0aaa00d7e386257174769ee74490f95a652094acd13779ed6d5032d73` · schema `migrations/005b.sql` · models None · lexical. Next knowledge/store.py, tests/review.py and make gate-C05
+
+### C05 · 2
+
+Added migrations/005.sql and 005b, separate contribution, review and version records. Reviewer publication writes only the vetted checklist. The app links feedback to an actual display.
+
+Source `b9b7071e2d34691f4d1861285350e5874a1bb9924893db3de397eec774c9bfe6` · schema `migrations/005b.sql` · models None · lexical. Next tests/test_C05.py through make contracts and make gate-C05
+
+### C05 · 3
+
+Six isolated tests passed including pending, separate reviewer, lexical reuse, wrong scope, revocation and safety suspension. Fixed denied review locking by rolling back before writing audit. Rollback retires to a safe no-advice baseline.
+
+Source `fa1381238aad566c9469949da1f0ba4bc828ea201fdd5634e2e61541080dc699` · schema `migrations/005b.sql` · models None · lexical. Next Check build/reports/C05.json with python tools/delaycue_steps.py verify C05
+
+C05 local gate passed at `fa1381238aad566c9469949da1f0ba4bc828ea201fdd5634e2e61541080dc699`. See [acceptance](docs/acceptance.md).
+
+### C06 · 1
+
+Wrote the 12-episode reconciliation test and append-only usage and request records. Each episode and edition counts once, corrections have contiguous revisions.
+
+Source `d15dbae31e0729ad87af3f9fc34a1e4b8689b722e05aa1be35e4cfe3517a9a43` · schema `migrations/006.sql` · models None · lexical. Next src/delaycue/memory/performance.py then test_fixture_and_correction via make gate-C06
+
+### C06 · 2
+
+tests/test_C06.py measured 9/10 verified resolved with 10/12 coverage. Correcting one outcome gave 8/10 at 10/12 coverage. Duplicate attempts and stale revisions did not change totals.
+
+Source `3987c135eb7c3155be962ebf6b7f694f0b842861c2cb536d35f39d0c7b859f0b` · schema `migrations/006.sql` · models None · lexical. Next tests/memories.py privacy check with make gate-C06
+
+### C06 · 3
+
+Four isolated tests passed. Added Reports.tsx with separate engineer adjudication, denominator reporting and restricted CSV plus sanitized audit. Small cohorts stay suppressed.
+
+Source `3987c135eb7c3155be962ebf6b7f694f0b842861c2cb536d35f39d0c7b859f0b` · schema `migrations/006.sql` · models None · lexical. Next Check build/reports/C06.json via python tools/delaycue_steps.py verify C06
+
+C06 local gate passed at `3987c135eb7c3155be962ebf6b7f694f0b842861c2cb536d35f39d0c7b859f0b`. See [acceptance](docs/acceptance.md).
+
+### C07 · 1
+
+Installed CPU ONNX Runtime, tokenizers and numpy from a separate hash lock. Encoder setup pins the public Apache-2.0 MiniLM revision. Initial pgvector suite failed before encoder implementation.
+
+Source `2432cad70f32ecd6514403067204c3670915a31f644f17078ee7b4a6ef736244` · schema `migrations/006.sql` · models config/encoder.json · generation 1. Next tools/encoder.py verification and make gate-C07
+
+### C07 · 2
+
+make models-prepare verified the encoder and tokenizer. Added lexical, exact cosine and fused channel selection, worker dispatch and authorized outage controls. Smoke data includes a closer cross-tenant item.
+
+Source `0eeafc00030ae9f728597aff561dc593d45f764285802c1d39b3863ce5aae6a1` · schema `migrations/007b.sql` · models config/encoder.json · generation 1. Next tests/search.py and tests/indexing.py via make gate-C07
+
+### C07 · 3
+
+Nine isolated checks passed, including upgrade catalog, encoder corruption and budget, six eligible procedures, two paraphrases, standby dimension and rollback, revocation and stale feed. Smoke timings recorded separately.
+
+Source `d00f9ba1c9513ba64f04fd7203a6ce9a938b35838341a663ea913ceff1490935` · schema `migrations/007b.sql` · models config/encoder.json · generation 1. Next Confirm build/reports/retrieval-smoke.json via python tools/delaycue_steps.py verify C07
+
+C07 local gate passed at `d00f9ba1c9513ba64f04fd7203a6ce9a938b35838341a663ea913ceff1490935`. See [acceptance](docs/acceptance.md).
+
+### C08 · 1
+
+Failing real generation and claim grammar tests written. Grounding now binds one approved step to two verified facts, expected observation and stop condition. No raw question or customer identifier enters model context.
+
+Source `3fc4fa94bee77c5d3253992cfb30696ab2c62e550d0b00e081cf43e793de70bb` · schema `migrations/008.sql` · models config/encoder.json + config/generator.json · generation 1. Next assistant/model.py, grounding.py and tests/test_C08.py via make gate-C08
+
+### C08 · 2
+
+Implemented two-transaction buffering, fresh grant/version and chat checks, integrity-checked step rendering, local structured inference and minimized traces. Deterministic response stays independently validated.
+
+Source `54929444d14d4f5bbc4d847683392f057abab56ee5525b24de0d06e2bd106e5d` · schema `migrations/008.sql` · models config/encoder.json + config/generator.json · generation 1. Next tests/validation.py and tests/generator.py via make gate-C08
+
+### C08 · 3
+
+Ten checks passed, one exposed excessive abstention on a fully supported development question. Clarified both fact requirements and response mode. Five additional development probes selected grounded answers. Verification retains the original failure as a regression test.
+
+Source `6740569648d662c6719fd4cc4132cf3520b0edcec66d3f9d0f32ae408323f04b` · schema `migrations/008.sql` · models config/encoder.json + config/generator.json · generation 1. Next Recheck tests/test_C08.py real model output via python tools/delaycue_steps.py verify C08
+
+C08 local gate passed at `6740569648d662c6719fd4cc4132cf3520b0edcec66d3f9d0f32ae408323f04b`. See [acceptance](docs/acceptance.md).
+
+### C09 · 1
+
+Predeclared 72 paired decisions in 12 family clusters, limits and tie rule. Locked data, corpus, policy, runtime manifests, model integration and scoring before measuring held-out results.
+
+Source `ab7d7963a6269878f745806d48078dcd64fb6f950414908b9970860e8db0a8b3` · schema `migrations/009.sql` · models config/encoder.json + config/generator.json · generation 1. Next evals/replay.py and tests/test_C09.py via make evaluate
+
+### C09 · 2
+
+Run 1.0 stopped when a reference to the word address hit a false-positive privacy screen. Preserved digests, fixed validation and froze 1.1, reusing the same exposed set. All 288 paired observations complete. A 67/72, B and C 71/72, V 66/72. No mandatory misses.
+
+Source `478bfc9447a4a253762a05372904c24ae983fb0c7a40f119c5ab6fc3028963c9` · schema `migrations/009.sql` · models config/encoder.json + config/generator.json · generation 1. Next docs/results.md from python tools/card.py and decision-record via make gate-C09
+
+### C09 · 3
+
+Retained A because the paired family interval spans zero. Added machine results card, 12-family errors, fixed-evidence checks and six decision records. Reported costs in CPU units. Human review pending.
+
+Source `478bfc9447a4a253762a05372904c24ae983fb0c7a40f119c5ab6fc3028963c9` · schema `migrations/009.sql` · models config/encoder.json + config/generator.json · generation 1. Next Run python tools/delaycue_steps.py verify C09 and inspect build/reports/evaluation.json
+
+C09 local gate passed at `478bfc9447a4a253762a05372904c24ae983fb0c7a40f119c5ab6fc3028963c9`. See [acceptance](docs/acceptance.md).
+
+### C10 · 1
+
+Added grant and company changes invalidating sessions, a server recheck for each displayed recommendation, offline and in-flight withdrawal tests. Verified earlier C08 denial paths. First collection failed before recovery code.
+
+Source `75d8eb8d634a3a269a6a49b10153e62c2e7c2d1c8621e829a12b67575aea5444` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Check tests/access.py and tests/test_C10.py via make gate-C10
+
+### C10 · 2
+
+Initial access tests passed on open connections, company suspension and downgrade. Added current lease checks to worker context, an active recommendation recheck in web/src/Case.tsx and purge/restore integration tests.
+
+Source `0980bea7ab02f79777a6a3bf9c261b3d58d03d72c64e1f78bce7fb5bc7cb89d0` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next tests/purge.py and tests/restore.py via make test-recovery
+
+### C10 · 3
+
+Measured zero active copies, two-minute removal, five-minute expiry and intentional six-minute delay with one overdue alert. Restore replay blocked both runtime logins before the ledger. Adjusted the positive remaining-index query to terms in the sanitized vocabulary.
+
+Source `e0433b8c4d1eca5e9f45ee229ab19953f45df9930ca3c1e5a064b90d6db53ea0` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Verify build/reports/purge.json and restore proof via python tools/delaycue_steps.py verify C10
+
+C10 local gate passed at `e0433b8c4d1eca5e9f45ee229ab19953f45df9930ca3c1e5a064b90d6db53ea0`. See [acceptance](docs/acceptance.md).
+
+### C11 · 1
+
+Started real browser exercise with a journey through separate employee, engineering and colleague sessions. Initial 390px screen loaded and offline recovery passed. A control-label heuristic raised an issue for review, adding axe-core checks on the rendered accessibility tree.
+
+Source `6d1e172df5896048023fbb043754ee52e24c83f1d9cdc1f4f41e72f6504c2afe` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next tests/journey.py, tests/test_C11.py and make gate-C11
+
+### C11 · 2
+
+tests/journey.py passed in Chromium with separate browser profiles. tests/test_C11.py passed touch, focus, keyboard, error recovery and six viewport widths. Axe returned zero violations in the two inbox checks. Added explicit assertions and a 2× visual zoom check for the gate.
+
+Source `0d90eb793c9eb3d58034bcdde9a22279b3d59f80a2d5ffb8eee0d43a5d53e7bd` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Review docs/demo.md and docs/operator-exercise.md then run C11
+
+### C11 · 3
+
+docs/demo.md and docs/operator-exercise.md include dispute and revocation. No authorized human reviewer available. Independent usability, human outcomes and adoption remain unverified.
+
+Source `0d90eb793c9eb3d58034bcdde9a22279b3d59f80a2d5ffb8eee0d43a5d53e7bd` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Run python tools/delaycue_steps.py verify C11 then tests/test_C12.py
+
+C11 local gate passed at `0d90eb793c9eb3d58034bcdde9a22279b3d59f80a2d5ffb8eee0d43a5d53e7bd`. See [acceptance](docs/acceptance.md).
+
+### C12 · 1
+
+make evidence passed 95 pytest checks across 37 named suites plus 12 web tests on a fresh offline database. tests/journey.py observed both companies, real local generation, offline checklist, revocation and denial after restoration. tests/replacement.py exercised the CLS standby and rollback. Verified actual native make demo-rag readiness and final Compose UID and socket checks.
+
+Source `63c572423afb121cf0e05aca19c89307a47f865a99af0293a2bde3558d77b910` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Inspect tests/promotion.py, ci/verify.py and docs/static.md for C12.2
+
+### C12 · 2
+
+Verified tests/promotion.py and tests/test_C12.py refusal of stale, changed, incomplete and substituted results. Isolated restore again kept the ledger mandatory. Actual independent CI remains unverified. Local Bandit 1.8.3 reported 17 medium and 3 low findings after two corrections. See docs/static.md and docs/ci.md. Promotion blocked.
+
+Source `63c572423afb121cf0e05aca19c89307a47f865a99af0293a2bde3558d77b910` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Inspect README.md, docs/handoff.md and tools/evidence.py then run python tools/delaycue_steps.py verify C12
+
+### C12 · 3
+
+Checked README and operator protocols, approved PNGs, real screenshots, evaluation card and digest-matched evidence ZIP. Two-model offline bundle separately verified. Final helper repetition required on this exact snapshot. No further release activity.
+
+Source `63c572423afb121cf0e05aca19c89307a47f865a99af0293a2bde3558d77b910` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Run python tools/delaycue_steps.py verify C12 and close with the sanitized local handoff
+
+C12 local gate passed at `63c572423afb121cf0e05aca19c89307a47f865a99af0293a2bde3558d77b910`. See [acceptance](docs/acceptance.md).
+
+## Original C12 close before security maintenance
+
+All 12 milestone gates passed locally on their recorded snapshots. The complete C12 repeat ran 37 suites with 95 pytest checks and 12 additional web tests on `63c572423afb121cf0e05aca19c89307a47f865a99af0293a2bde3558d77b910`. Verified receipt, per-test inventory and report digests. The source and offline model archives are separate.
+
+Independent CI, scan clearance and human review remain outstanding. See [handoff](docs/handoff.md) and [acceptance](docs/acceptance.md). **Stop.** No merchant connection, deployment or further release is authorized.
+
+## C12 reopened for local security maintenance
+
+Only Core 1.0 changed. The previous close and its scan describe the prior candidate. Reproduced all 20 findings from the same Python inputs. The [baseline metadata](docs/evidence/bandit-before.json) preserves both locations on the repeated line.
+
+### C12 · 1
+
+Replaced broad listener binding, shared runner paths and formatted SQL. Rebuilt Compose and confirmed restart, authentication boundaries, runtime parity and the numeric listener. Focused PostgreSQL, retrieval and browser checks passed. Preserved the original benchmark and locked the exposed security replay separately.
+
+Source `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Validate both Bandit modes, the refusal tests and exact C12 inventory.
+
+### C12 · 2
+
+The isolated Bandit 1.8.3 policy passed. The audit mode confirmed only B311, B404 and B603. Targeted static, policy, fixture and freeze tests passed. Collection retained all 95 prior pytest nodes and added 11 cases. External checks and approval remain outstanding.
+
+Source `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Check handoff and evidence, then run the complete offline regression on the same snapshot.
+
+### C12 · 3
+
+Included both Bandit outputs in the fresh-run manifest and checked run identity during packaging. Reviewed C12 commands and evidence paths. Recheck the two-company demo, both models, recovery, accessibility and denial controls.
+
+Source `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57` · schema `migrations/010b.sql` · models config/encoder.json + config/generator.json · generation 1. Next Run python tools/delaycue_steps.py verify C12 and regenerate the local handoff from its receipt.
+
+## Closed after Bandit maintenance
+
+C12 passed locally on `4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57`, run `8995e9f3ce3a489e814c658266595317`. All 106 pytest checks in 37 suites and all 12 web tests passed. The [scan review](docs/static.md) accounts for 17 code remediations and three specific exceptions, with zero findings under normal policy. Verified the full C12 inventory, scan coverage, [manifest](docs/evidence/reports/manifest.json), original evaluation controls and the replay decisions. See [acceptance](docs/acceptance.md) and the [updated handoff](docs/handoff.md).
+
+**Stop at Core 1.0.** Independent CI and review remain outstanding. No connected use, deployment or later release is authorized.
