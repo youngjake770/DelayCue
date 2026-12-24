@@ -1,0 +1,60 @@
+{
+  "milestone": "C07",
+  "revision": "1b765e225f91335c2b1e26bdf14fd29ae1f061b07eed50a33f7c7acad8423a80",
+  "run_id": "5af4f2444b634fd8a7df435d4313100a",
+  "suites": {
+    "indexing-recovery": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "real-pgvector": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "scoped-retrieval": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C07.py::test_local_encoder_semantic_and_normalized": {
+      "suite": "real-pgvector",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_encoder_rejects_truncation": {
+      "suite": "real-pgvector",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_corrupt_asset_disables_loaded_encoder": {
+      "suite": "real-pgvector",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_upgrade_preserves_vectors": {
+      "suite": "indexing-recovery",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_standby_and_recovery": {
+      "suite": "indexing-recovery",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_semantic_smoke_and_scope_across_users_and_companies": {
+      "suite": "scoped-retrieval",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_pending_is_private_and_approved_text_precedes_indexing": {
+      "suite": "scoped-retrieval",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_vector_capability": {
+      "suite": "real-pgvector",
+      "status": "passed"
+    },
+    "tests/test_C07.py::test_rank_evidence_and_absence": {
+      "suite": "scoped-retrieval",
+      "status": "passed"
+    }
+  }
+}

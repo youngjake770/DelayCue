@@ -1,0 +1,22 @@
+{
+  "milestone": "C09",
+  "revision": "478bfc9447a4a253762a05372904c24ae983fb0c7a40f119c5ab6fc3028963c9",
+  "run_id": "320fe10422a34e2c946dd431c33b7340",
+  "suites": {
+    "decision-record": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "escalation-quality": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "paired-evaluation": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

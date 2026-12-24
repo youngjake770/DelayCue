@@ -1,0 +1,68 @@
+{
+  "milestone": "C08",
+  "revision": "6740569648d662c6719fd4cc4132cf3520b0edcec66d3f9d0f32ae408323f04b",
+  "run_id": "209d3e0beb474605aa079e514b559b51",
+  "suites": {
+    "citation-validity": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "local-generation": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "safe-fallback": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C08.py::test_cpu_instruct_logits_choose_among_three": {
+      "suite": "local-generation",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_invalid_grammar_and_untrusted_chat_controls_refused": {
+      "suite": "local-generation",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_generator_denies_missing_assets_after_warmup": {
+      "suite": "local-generation",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_invalid_fields_cannot_change_a_display": {
+      "suite": "citation-validity",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_local_inference_unavailable_keeps_reviewed_check": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_hostile_retrieved_steps_are_withheld_even_without_generation": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_authorization_rechecked_after_inference_before_release[article]": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_authorization_rechecked_after_inference_before_release[membership]": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_real_supported_response": {
+      "suite": "local-generation",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_buffer_contract": {
+      "suite": "citation-validity",
+      "status": "passed"
+    },
+    "tests/test_C08.py::test_conflicting_current_guidance": {
+      "suite": "safe-fallback",
+      "status": "passed"
+    }
+  }
+}

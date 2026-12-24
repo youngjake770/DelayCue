@@ -1,0 +1,101 @@
+{
+  "schema": "core-v1",
+  "steps": {
+    "C01": {
+      "passed": 12,
+      "receipt": "99a34fbaad91116c9078ced25f6da256d7a074194d7b598fe153274bcc433109",
+      "revision": "9abc2f1eadc86f271168a19df9262ea5f8cf8d36f2d8d2670176820a6b21c3c4",
+      "row": "a944fa235fcd98bde25415a002d43c70ddedfa5df2ca4b96c4ebe403d99bf6da",
+      "state": "passed",
+      "time": "2026-12-24T16:23:41.017325+00:00"
+    },
+    "C02": {
+      "passed": 6,
+      "receipt": "f9ef4267e5c3b78592b0b69646158e08ff9edb6bda81ba9f43324db81a2d38d7",
+      "revision": "7017941554364d93345292198c21fa673133d6afa44d5494b312b6ed3448b546",
+      "row": "386090b4dfbd5a9e7c8eaf540cbb2f98492a3328efbc4bda8e6199e01623ffad",
+      "state": "passed",
+      "time": "2026-12-24T16:25:43.425999+00:00"
+    },
+    "C03": {
+      "passed": 10,
+      "receipt": "ce31f0f582d113da9ff9c8aa189e377e65c626b0120f68c49a1f8db99db1d2a4",
+      "revision": "5063cb238481ca012b107eb9068e6e1084fa4717c5230b3d159b143495611f15",
+      "row": "966a1e4877664e08cf90f0c5bbaf65c0046be4e410a1eab1223e88bbc433e637",
+      "state": "passed",
+      "time": "2026-12-24T16:29:19.957078+00:00"
+    },
+    "C04": {
+      "passed": 7,
+      "receipt": "1a60b6df39f39be17d8542f22c2521eff0dc9b6dee997b4627edc8e9c64a8796",
+      "revision": "8cb63537d21771da1d586271457ad98ac44cc58271d52ed1722c452a69b841ec",
+      "row": "4d723683854af873297fc7b1e187c690ae2efc721e6fc5826aefdf18a3f1087f",
+      "state": "passed",
+      "time": "2026-12-24T16:32:24.688715+00:00"
+    },
+    "C05": {
+      "passed": 6,
+      "receipt": "125b48102478de4440a985fdd935ad4a70bac32d7f0630f665dff37aff267377",
+      "revision": "fa1381238aad566c9469949da1f0ba4bc828ea201fdd5634e2e61541080dc699",
+      "row": "aa22af67bac5341cb23eff9916dbe8ebc8bd3a100ea54a1e0fbde8f2c59470b3",
+      "state": "passed",
+      "time": "2026-12-24T16:36:13.187037+00:00"
+    },
+    "C06": {
+      "passed": 4,
+      "receipt": "1813cdd4533c8756c38b261e5d76af1d00992b59e007a1400176be6ff0eba083",
+      "revision": "3987c135eb7c3155be962ebf6b7f694f0b842861c2cb536d35f39d0c7b859f0b",
+      "row": "4db9d60baa6d8560329049a1884403925b10b3e4714df88a0d2fcd5d527940f0",
+      "state": "passed",
+      "time": "2026-12-24T16:38:20.118674+00:00"
+    },
+    "C07": {
+      "passed": 9,
+      "receipt": "1eb850ee5a5771d403fb83bb4f7aa857baed00bb1511d22502f23d456024509b",
+      "revision": "d00f9ba1c9513ba64f04fd7203a6ce9a938b35838341a663ea913ceff1490935",
+      "row": "6aa59bffc35b88d3fef52df132a019574832ab32a405618b7572cd19d845fbe2",
+      "state": "passed",
+      "time": "2026-12-24T16:42:32.243447+00:00"
+    },
+    "C08": {
+      "passed": 11,
+      "receipt": "547d253cad2128195fb2e8ed1e6c96c386f3efba42dfc74898bce94e0b4567fb",
+      "revision": "6740569648d662c6719fd4cc4132cf3520b0edcec66d3f9d0f32ae408323f04b",
+      "row": "ed8e5bf9e896d30de4ee2dd1916fe0b1183fad508e326469ba6ea514d6a9bef0",
+      "state": "passed",
+      "time": "2026-12-24T16:46:03.144822+00:00"
+    },
+    "C09": {
+      "passed": 7,
+      "receipt": "1bdb8db1474d1bf0be74960005f54d0e16ec9934e3da0d49ffb12cfd505d1b3f",
+      "revision": "478bfc9447a4a253762a05372904c24ae983fb0c7a40f119c5ab6fc3028963c9",
+      "row": "1e7c52e2dbef9a26cd28c9efd8ecc083b29d8ffb9ee3d84ec36e6aed753e3d08",
+      "state": "passed",
+      "time": "2026-12-24T16:51:49.233442+00:00"
+    },
+    "C10": {
+      "passed": 10,
+      "receipt": "4ff818d045c77dc5ba187a6a504900d770d1a26a42e319331d7670c0f6a6e6b3",
+      "revision": "e0433b8c4d1eca5e9f45ee229ab19953f45df9930ca3c1e5a064b90d6db53ea0",
+      "row": "613cb3b693f3520945d29e18a1a8727c0357c113601d118353dc4e14e580e848",
+      "state": "passed",
+      "time": "2026-12-24T16:55:56.838207+00:00"
+    },
+    "C11": {
+      "passed": 4,
+      "receipt": "6bf4497252319a1ea72171916a1f3f574fb62ac77b49ae8ea832009be2e9fb94",
+      "revision": "0d90eb793c9eb3d58034bcdde9a22279b3d59f80a2d5ffb8eee0d43a5d53e7bd",
+      "row": "e8af2cff0c051103fb511bf06cc5b53bc5c9c1a0f961c35e4f64a466fb397b87",
+      "state": "passed",
+      "time": "2026-12-24T17:00:19.572779+00:00"
+    },
+    "C12": {
+      "passed": 106,
+      "receipt": "9be4b833b0ab18ccb50ea9c320566e7d49cb604f161f99e0fcefeda4c04e5826",
+      "revision": "4cb9561a8211421b119dbed205b47ec9312e12d6005907104a76e02a02d95b57",
+      "row": "43ee05b526eb09628e924af6618bd93835051eb16887dc8549f0f33c64b323fa",
+      "state": "passed",
+      "time": "2026-12-24T17:55:03.492042+00:00"
+    }
+  }
+}

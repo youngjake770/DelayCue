@@ -1,0 +1,22 @@
+{
+  "milestone": "C04",
+  "revision": "8cb63537d21771da1d586271457ad98ac44cc58271d52ed1722c452a69b841ec",
+  "run_id": "2428b2d2dea44d079af4573b45bbb15d",
+  "suites": {
+    "case-lifecycle": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chat-reset": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "handoff": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "milestone": "C08",
+  "revision": "6740569648d662c6719fd4cc4132cf3520b0edcec66d3f9d0f32ae408323f04b",
+  "run_id": "209d3e0beb474605aa079e514b559b51",
+  "suites": {
+    "citation-validity": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "local-generation": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "safe-fallback": {
+      "passed": 5,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

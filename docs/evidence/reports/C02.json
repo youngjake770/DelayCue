@@ -1,0 +1,48 @@
+{
+  "milestone": "C02",
+  "revision": "7017941554364d93345292198c21fa673133d6afa44d5494b312b6ed3448b546",
+  "run_id": "fb66452fc3c94ba7a319db6047e63c9f",
+  "suites": {
+    "pooled-connections": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    },
+    "role-boundary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "tenant-boundary": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C02.py::test_outbox_scope_and_authority": {
+      "suite": "pooled-connections",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_lease_restart_and_revoked_job": {
+      "suite": "pooled-connections",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_retry_limit_and_atomicity": {
+      "suite": "pooled-connections",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_order_scope": {
+      "suite": "tenant-boundary",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_sessions": {
+      "suite": "role-boundary",
+      "status": "passed"
+    },
+    "tests/test_C02.py::test_reuse": {
+      "suite": "pooled-connections",
+      "status": "passed"
+    }
+  }
+}

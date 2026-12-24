@@ -1,0 +1,22 @@
+{
+  "milestone": "C05",
+  "revision": "fa1381238aad566c9469949da1f0ba4bc828ea201fdd5634e2e61541080dc699",
+  "run_id": "a3304b3085cd4e85a2a54adf554f1aa3",
+  "suites": {
+    "independent-review": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "lexical-reuse": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "withdrawal": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  }
+}

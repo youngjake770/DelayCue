@@ -1,0 +1,52 @@
+{
+  "milestone": "C04",
+  "revision": "8cb63537d21771da1d586271457ad98ac44cc58271d52ed1722c452a69b841ec",
+  "run_id": "2428b2d2dea44d079af4573b45bbb15d",
+  "suites": {
+    "case-lifecycle": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "chat-reset": {
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
+    },
+    "handoff": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C04.py::test_manual_case_revision_and_scope": {
+      "suite": "case-lifecycle",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_transfer_preserves_deadline_and_confirmed_attempt": {
+      "suite": "handoff",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_chat_is_bounded_and_case_specific": {
+      "suite": "chat-reset",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_session_rotation_and_logout_purge_private_turns": {
+      "suite": "chat-reset",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_chat_idle_expiry_and_clock_rewind": {
+      "suite": "chat-reset",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_shift_change": {
+      "suite": "handoff",
+      "status": "passed"
+    },
+    "tests/test_C04.py::test_tools": {
+      "suite": "case-lifecycle",
+      "status": "passed"
+    }
+  }
+}

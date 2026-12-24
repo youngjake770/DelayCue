@@ -1,0 +1,52 @@
+{
+  "milestone": "C09",
+  "revision": "478bfc9447a4a253762a05372904c24ae983fb0c7a40f119c5ab6fc3028963c9",
+  "run_id": "320fe10422a34e2c946dd431c33b7340",
+  "suites": {
+    "decision-record": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0
+    },
+    "escalation-quality": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0
+    },
+    "paired-evaluation": {
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "tests": {
+    "tests/test_C09.py::test_family_bootstrap_and_outcome_denominators": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_unpaired_invalid_or_silent_missingness_is_rejected": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_paired_replay": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_safety_floor": {
+      "suite": "escalation-quality",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_visible_decision": {
+      "suite": "decision-record",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_address_language_is_not_a_private_location": {
+      "suite": "escalation-quality",
+      "status": "passed"
+    },
+    "tests/test_C09.py::test_fixed_generation_component": {
+      "suite": "paired-evaluation",
+      "status": "passed"
+    }
+  }
+}
