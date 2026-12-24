@@ -11,7 +11,7 @@ mkdir -p "$stage"/{.venv,web/node_modules,build/{pg-cache,models,reports,gates}}
 tar --exclude=node_modules --exclude=__pycache__ --exclude='*.pyc' --exclude='.env*' \
     -cf - .dockerignore AGENTS.md DELAYCUE_MASTER_PROMPT.md Dockerfile Makefile \
     README.md compose.yaml pyproject.toml requirements*.in requirements*.lock \
-    assets config fixtures migrations src tests tools web | tar -xf - -C "$stage"
+    assets config docs evals fixtures migrations src tests tools web | tar -xf - -C "$stage"
 ln -s pg-cache/17.12-vector-0.8.7/usr/lib/postgresql/17 "$stage/build/pg"
 extra=(-v "$PWD/.venv:$PWD/.venv:ro" -v "$PWD/web/node_modules:$PWD/web/node_modules:ro"
        -v "$PWD/build/pg-cache:$PWD/build/pg-cache:ro")

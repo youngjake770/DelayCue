@@ -34,4 +34,6 @@ demo-rag: models-prepare
 	DELAYCUE_RAG=1 $(MAKE) demo
 test-rag: models-prepare
 	bash tools/isolated C08
-.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval models-prepare test-rag demo-rag
+evaluate: models-prepare
+	bash tools/isolated C09
+.PHONY: setup demo contracts test-isolation test-memory test-knowledge setup-ai test-retrieval models-prepare test-rag demo-rag evaluate

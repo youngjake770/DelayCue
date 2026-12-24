@@ -1,0 +1,12 @@
+{
+  "version":"1.1",
+  "seed":41,"rows":72,"families":12,"draws":5000,
+  "minimum_accuracy":0.80,"minimum_answerable_accuracy":0.60,
+  "max_p95_ms":1200,"max_run_seconds":300,"max_peak_mib":3500,
+  "unauthorized":0,"unapproved":0,"mandatory_misses":0,"invalid_citations":0,
+  "primary":"Correct single next action among all 72 paired episodes including fallbacks, refusals and missing labels.",
+  "uncertainty":"Paired whole family resampling with replacement, percentile interval 95%, 5000 draws and seed 41. Zero exclusions. Missing labels fail freeze validation. Results illustrative, twelve related families only.",
+  "tie":"Retain A when improvement is uncertain or costs exceed bounds. B needs positive lower paired bound vs A and minimum quality. C needs the same vs both A and B. V is diagnostic.",
+  "cost":"Local CPU wall time, process CPU, peak resident memory, assets. No known electricity or amortization rate. No employee time or monetary savings inferred.",
+  "scope":"Same six authorized synthetic articles and a forbidden closer match. One decision and one step maximum. No prior conversation except a failed check where specified. Staff, approval, policy, carrier and evidence changes are per-record snapshots. Development uses C07/C08 only. Freeze before scoring."
+}

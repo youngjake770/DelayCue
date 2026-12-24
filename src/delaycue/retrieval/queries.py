@@ -17,7 +17,7 @@ join incident i on i.tenant=p.tenant and i.id=:case
 join shipment s on s.tenant=i.tenant and i.shipment=s.id
 where p.tenant=dc_tenant() and p.active and b.clock>=p.effective and b.clock<p.expires
 and p.workflow='delivery' and p.carrier=s.carrier and p.shipment_type='split' and s.parcels=2 and s.scans=1
-and p.issue='scan' and b.clock-b.sync_at between interval '0 minutes' and interval '10 min'
+and p.issue=s.service_issue and p.issue='scan' and b.clock-b.sync_at between interval '0 minutes' and interval '10 min'
 and b.clock-s.checked_at between interval '0 minutes' and interval '10 min'
 and i.state not in ('dismissed','resolved') and i.due>b.clock
 and dc_role() in ('lead','employee')

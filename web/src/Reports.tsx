@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react"
-import { ChartColumn, ChevronRight, Download, ListChecks, RefreshCw, ShieldCheck, SquareCheckBig } from "lucide-react"
+import { ChartColumn, ChevronRight, FlaskConical, Download, ListChecks, RefreshCw, ShieldCheck, SquareCheckBig } from "lucide-react"
 import { request, readiness, reports, type Case, type Outcome, type Session } from "./api"
-import { date, et, order, ratio } from "./format"
+import { date, et, order, ratio, points } from "./format"
 import { ReviewQueue } from "./Knowledge"
 import "./reports.css"
 
@@ -154,9 +154,60 @@ function Operations({user}: {user:Session}) {
   </section>
 }
 
+const methods: Record<string,string> = {
+  A:"Keyword checklist", B:"Hybrid checklist", C:"Hybrid with local AI", V:"Vector only · diagnostic",
+}
+
+function EvaluationCard() {
+  const {data,controls} = useReport(reports.evaluation)
+  return <>
+    <div className="row"><h2>Evaluation</h2>{controls}</div>
+    {data === null && <div className="panel empty"><p>No local benchmark is available. Run <code>make evaluate</code> with the verified local models to prepare this report.</p></div>}
+    {data && <article className="panel report-section experiment">
+      <p className="eyebrow">Machine evaluation · {data.n} held-out incidents</p>
+      <h3>Correct next action</h3>
+      <p>Each method sees the same simulated incidents. A correct choice may be a verified step, a clarification or a handoff.</p>
+      <div className="score-head" aria-hidden="true">
+        <span>Method</span><span>Correct / total</span><span>p50 / p95 latency</span><span>Generated / total</span>
+      </div>
+      {Object.keys(methods).map(id=>{
+        const m = data.methods[id]
+        if (!m) return <p key={id}>Method {id} unavailable.</p>
+        return <section key={id} className="score-row">
+          <h4><span>{id}</span>{methods[id]}</h4>
+          <p><small>Correct / total</small>
+            {ratio(m.correct,m.n)} <b>{(m.accuracy*100).toFixed(1)}%</b>
+            <svg viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="100" height="6" fill="#dce3e9"/>
+              <rect width={100*m.accuracy} height="6" fill="#00796e"/>
+            </svg>
+          </p>
+          <p><small>p50 / p95 latency</small>{m.p50_ms.toFixed(1)} / {m.p95_ms.toFixed(1)} ms</p>
+          <p><small>Generated / total</small>{ratio(m.generated,m.n)}</p>
+        </section>
+      })}
+      <div className="paired">
+        <section>
+          <h4>Paired change in accuracy</h4>
+          <p>Percentage points (pp) · cluster bootstrap over 12 incident families</p>
+          <dl>{Object.entries(data.paired).map(([label,pair])=>
+            <div key={label}><dt>{label.replace("-"," − ")}</dt><dd><b>{points(pair.delta)}</b> · {points(pair.low)} to {points(pair.high)}</dd></div>
+          )}</dl>
+        </section>
+        <section>
+          <h4>Recommendation</h4><p>{data.decision}</p>
+          <h4>Error analysis</h4><p>{data.mistake}</p>
+        </section>
+      </div>
+      <p><b>Local CPU</b> · {data.wall_seconds.toFixed(1)} seconds elapsed · {data.peak_mib.toFixed(1)} MiB peak memory · Dollar cost unknown</p>
+      <p>Only validated model output counts as generated. The small number of families limits generalization. No human task times, savings or adoption were measured.</p>
+    </article>}
+  </>
+}
+
 const tabs = [
   ["Review queue", ListChecks], ["Performance", ChartColumn],
-  ["Verify outcomes", SquareCheckBig], ["Audit", ShieldCheck], ["Operations", RefreshCw],
+  ["Verify outcomes", SquareCheckBig], ["Audit", ShieldCheck], ["Operations", RefreshCw], ["Evaluation", FlaskConical],
 ] as const
 export function Evidence({user,incidents}: {user:Session,incidents:Case[]}) {
   const [page,setPage] = useState<string>("Review queue")
@@ -173,7 +224,7 @@ export function Evidence({user,incidents}: {user:Session,incidents:Case[]}) {
       </button>)}</nav>}
     {restricted || page === "Audit" ? <AuditLog/> :
       page === "Operations" ? <Operations user={user}/> : page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
-      page === "Performance" ? <Performance/> :
+      page === "Performance" ? <Performance/> : page === "Evaluation" ? <EvaluationCard/> :
       <ReviewQueue user={user} incidents={incidents}/>}
   </main>
 }

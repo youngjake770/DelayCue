@@ -57,3 +57,5 @@ from ..memory.performance import router as metrics
 app.include_router(metrics)
 from .operations import router as operations
 app.include_router(operations)
+from .evaluation import router as evaluation
+app.include_router(evaluation)

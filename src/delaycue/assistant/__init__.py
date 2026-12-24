@@ -23,11 +23,12 @@ class Delivery(Case):
     scans:int
     manifest:str
     evidence_complete:bool
+    issue_class:str
 
 def details(c,case:Case)->Delivery:
     s=sql(c,"select * from shipment where number=:n",n=case.number).mappings().one()
     manifest="One parcel" if s['parcels']==1 else "Separate references · second acceptance "+("recorded" if s["second_scan"] else "unconfirmed")
-    return Delivery(**(case.model_dump()|dict(carrier=s['carrier'],parcels=s['parcels'],scans=s['scans'],manifest=manifest,evidence_complete=s["checked_at"] is not None)))
+    return Delivery(**(case.model_dump()|dict(carrier=s['carrier'],parcels=s['parcels'],scans=s['scans'],manifest=manifest,evidence_complete=s["checked_at"] is not None,issue_class=s["service_issue"])))
 
 def summarize_troubleshooting(case:Delivery):
     attempts=[e.text for e in case.events if e.action=='attempt']
@@ -56,6 +57,7 @@ def answer(c,u:User,case:Delivery,turns,action:str,question:str="")->Answer:
     elif case.due<=u.now or any("failed" in a.lower() for a in attempts) or any(t.action=="failed" for t in turns):
         out.message="A check failed or the deadline has arrived. Hand off now."
     elif not case.evidence_complete:out.message="Which parcel has a current acceptance record? Ask the warehouse lead if the record is unavailable."
+    elif case.issue_class!="scan":out.message="This issue needs a different check. Hand off to the warehouse lead."
     elif case.parcels!=2 or case.carrier!='Arrow':out.message="The shipment is outside verified coverage. Please hand off."
     elif any(t.action=='checked' for t in turns) or any("manifest" in t.lower() for t in attempts):
         out.message="Does the second reference show an acceptance scan? If absent or uncertain, hand off now."

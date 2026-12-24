@@ -37,3 +37,8 @@ export function ratio(n:number|null,d:number|null) {
   if (n === null || d === null) return "Suppressed"
   return d ? n + " / " + d : "No observations"
 }
+
+export function points(delta:number) {
+  const magnitude = (Math.abs(delta)*100).toFixed(1)
+  return (magnitude === "0.0" ? "" : delta > 0 ? "+" : "−") + magnitude + " pp"
+}

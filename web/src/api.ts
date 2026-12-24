@@ -107,7 +107,14 @@ export interface Outcome {
   case_id:string, number:string, version:string, edition:number, rev:number, result:"resolved"|"failed"|"unknown"
 }
 export interface Audit { action:string, reason:string, at:string, rev:number|null }
+export interface Evaluation {
+  n:number
+  methods:Record<string,{n:number,correct:number,accuracy:number,p50_ms:number,p95_ms:number,generated:number}>
+  paired:Record<string,{delta:number,low:number,high:number}>
+  decision:string, mistake:string, wall_seconds:number, peak_mib:number
+}
 export const reports = {
+  evaluation: () => request<Evaluation|null>("evaluation"),
   performance: () => request<Performance>("performance"),
   outcomes: () => request<Outcome[]>("outcomes"),
   audit: () => request<Audit[]>("audit"),

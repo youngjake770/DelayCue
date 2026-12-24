@@ -2,11 +2,13 @@
 export type Answer = { message: string, mode: string, summary: string, facts: Array<string>, citation: string | null, step: string | null, expected: string | null, stop: string | null, version: string | null }
 export type Audit = { action: string, reason: string, at: string, rev: number | null }
 export type Availability = { enabled: boolean }
+export type Card = { n: number, methods: Record<string,Score>, paired: Record<string,Change>, decision: string, mistake: string, wall_seconds: number, peak_mib: number }
+export type Change = { delta: number, low: number, high: number }
 export type Check = { case_id: string, version: string, rev: number, result: "resolved" | "failed" | "unknown", evidence: string }
 export type Clock = { action: "reset" | "advance" | "stale" | "restore" }
 export type Cohort = { version: string, edition: number, attempts: number, displayed: number, helpful: number, known: number, resolved: number, failed: number, unknown: number, escalated: number, reopened: number, median_minutes: number | null }
 export type Command = { rev: number, action: "acknowledge" | "snooze" | "dismiss" | "resolve" | "reopen" | "attempt" | "handoff" | "assign" | "dispute" | "escalate", text?: string }
-export type Delivery = { id: string, number: string, kind: string, owner: string, reporter: string, state: string, rev: number, due: string, issue: string, expected: string, tried: string, events: Array<Event>, carrier: string, parcels: number, scans: number, manifest: string, evidence_complete: boolean }
+export type Delivery = { id: string, number: string, kind: string, owner: string, reporter: string, state: string, rev: number, due: string, issue: string, expected: string, tried: string, events: Array<Event>, carrier: string, parcels: number, scans: number, manifest: string, evidence_complete: boolean, issue_class: string }
 export type Event = { action: string, text: string, at: string }
 export type Fact = { id: string, source: string, value: string, event: string, received: string }
 export type Fix = { fix: string, applies: string, excludes: string, verified: string, consent: boolean }
@@ -27,6 +29,7 @@ export type Result = { result: string }
 export type Review = { rev: number, decision: "publish" | "details" | "decline" | "merge" | "revoke" | "rollback", reason: string, evidence?: string, reproduced?: boolean, counterexample?: boolean, compatible?: boolean }
 export type Revision = { rev: number }
 export type Risk = { status: "normal" | "at_risk" | "unknown" | "not_applicable" | "breached", remaining: number, slack: number | null, prep: number | null, sample: number, reason: string, clear: string, action: string, latest: string | null, assumption: string, scenario: number | null, id: string, number: string, at: string, pickup: string, owner: string, sync: string, rule: string, facts: Array<Fact> }
+export type Score = { n: number, correct: number, accuracy: number, p50_ms: number, p95_ms: number, generated: number }
 export type User = { identity: string, name: string, role: "lead" | "employee" | "engineer" | "auditor", company: string, site: string, now: string, age: number, csrf: string }
 export type ValidationError = { loc: Array<string | number>, msg: string, type: string, input?: unknown, ctx?: Record<string,unknown> }
 export type Validity = { valid: boolean }
@@ -58,4 +61,5 @@ export interface Endpoints {
   "GET /api/export": { body: unknown, result: unknown }
   "GET /api/operations": { body: unknown, result: Readiness }
   "POST /api/operations/vector": { body: Availability, result: OK }
+  "GET /api/evaluation": { body: unknown, result: Card | null }
 }
