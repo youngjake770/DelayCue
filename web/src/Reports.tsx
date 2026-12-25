@@ -39,13 +39,19 @@ function useReport<T>(read:()=>Promise<T>, refreshOn?:unknown, workspace?:Worksp
 function Performance() {
   const {data,controls} = useReport(reports.performance)
   return <>
-    <div className="row"><h2>Checklist performance</h2>{controls}</div>
+    <div className="row">
+      <h2>Checklist performance</h2>
+      <div className="row">
+        {data && data.cohorts.length > 0 &&
+          <a className="actions" href="/api/export" download="delaycue-performance.csv">
+            <Download size={16} aria-hidden/>Export checklist outcomes CSV
+          </a>}
+        {controls}
+      </div>
+    </div>
     {data && <>
       <section className="panel report-section">
-        <div className="row">
-          <h3>Eligible requests</h3>
-          <a href="/api/export" download="delaycue-performance.csv"><Download size={16} aria-hidden/>Export CSV</a>
-        </div>
+        <h3>Eligible requests</h3>
         <dl className="metrics">
           <div><dt>Approved matches / eligible</dt><dd>{ratio(data.matched,data.eligible)}</dd></div>
           <div><dt>Escalations / eligible</dt><dd>{ratio(data.escalations,data.eligible)}</dd></div>

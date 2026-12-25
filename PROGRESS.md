@@ -695,3 +695,23 @@ On the rebuilt source `8803b020aa5a1eedd86f2310cf54e5c976983ed8377e2c580cc05f278
 `python3 tools/delaycue_steps.py verify C12` passed 131 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `6843b8f3a8124e62b3c18c38aea57d5a` covered `8803b020aa5a1eedd86f2310cf54e5c976983ed8377e2c580cc05f2780c895e8`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 12 of 288 comparisons with the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 checklist outcome export
+
+### 1 · Reproduce a header-only download
+
+On `49d5c43be9fc82fb6abbf3083291e4daf4b7009d3d54a3aa2cd60f49773550ae`, `make gate-C11` passed all 21 previous Python checks and 12 web tests. The new check in `tests/test_C11.py` showed five approved matches across seven requests but only four attempted cases. The CSV contained just its header. The test failed because Performance still offered **Export CSV** beside Eligible requests. The proposed `ci/inventory.json` keeps all 131 existing checks.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, tie the export link to reportable checklist outcomes in `web/src/Reports.tsx`, rebuild and run `make gate-C11`, `make gate-C06` and `make test-static`.
+
+### 2 · Offer the export when it has outcome rows
+
+In `web/src/Reports.tsx`, **Export checklist outcomes CSV** now appears with the report controls only when the report contains a qualifying version. The API, CSV columns and privacy rules are unchanged. In `tests/test_C11.py`, the link was absent at four attempts. After the fifth attempt and a refresh, the CSV contained one row with five displays and five attempts. Eligible request totals stayed separate.
+
+On the rebuilt source `d45d8229215dff425351be389b71a2db2055a6b57f5c26cdcfc4aa52b2c0fe3b`, `make gate-C11` passed all 22 Python checks and 12 web tests. `make gate-C06` passed five checks. `make test-static` checked 28 files with zero policy findings and three reviewed exceptions. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before archiving.
+
+### 3 · Verify checklist outcome exports and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 132 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `77b408e6bac841288947968096f7be11` covered `d45d8229215dff425351be389b71a2db2055a6b57f5c26cdcfc4aa52b2c0fe3b`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 7 of 288 comparisons with the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

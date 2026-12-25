@@ -110,6 +110,7 @@
   "tests/test_C11.py::test_operations_refresh_tracks_warehouse_sync": "browser-journey",
   "tests/test_C11.py::test_outcome_refresh_reloads_case_evidence": "browser-journey",
   "tests/test_C11.py::test_owner_filter_survives_last_case_handoff": "browser-journey",
+  "tests/test_C11.py::test_performance_export_requires_reportable_outcomes": "browser-journey",
   "tests/test_C11.py::test_refresh_tracks_shared_warehouse_clock": "browser-journey",
   "tests/test_C11.py::test_report_draft_survives_failed_inbox_refresh": "browser-journey",
   "tests/test_C11.py::test_review_queue_preserves_draft_when_case_read_fails": "browser-journey",

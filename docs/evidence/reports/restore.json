@@ -6,7 +6,7 @@
   "backup_created": "2026-06-16T19:35:00+00:00",
   "backup_due": "2026-06-17T19:35:00+00:00",
   "backup_removed": "2026-06-17T19:35:00+00:00",
-  "wall_ms_including_snapshot_and_shutdown": 1248,
+  "wall_ms_including_snapshot_and_shutdown": 1692,
   "revoked_derivative_rows": 0,
   "managed_backup_files": 0,
   "result": "passed"

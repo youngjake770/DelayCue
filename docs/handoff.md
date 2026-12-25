@@ -50,7 +50,7 @@ Run `make test-static` after the two setup targets in the README. Bandit 1.8.3 f
 
 ## Reading resolution times
 
-The [performance report](milestones/C06.md#check-the-time-to-resolution) measures minutes from case opening to the latest verified closure. Check **Timed / verified resolutions** for the sample size. The CSV adds `timed_resolutions` before `median_minutes`. A reopened case contributes no duration until an engineer verifies its new closure.
+The [performance report](milestones/C06.md#check-the-time-to-resolution) measures minutes from case opening to the latest verified closure. Check **Timed / verified resolutions** for the sample size. [Export checklist outcomes CSV](milestones/C11.md#export-checklist-outcomes) appears once a version has five distinct attempted cases. The file includes `timed_resolutions` and `median_minutes`. Eligible request totals appear separately on screen. A reopened case contributes no duration until an engineer verifies its new closure.
 
 When verifying a recorded closure, send the displayed case revision as `case_rev` alongside the outcome revision `rev`. A missing or stale case revision for that closure returns HTTP 409. In **Verify outcomes**, choose **Refresh report** and read the updated timeline before resubmitting.
 
@@ -108,10 +108,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **131 passed checks in 37 suites**, with zero failures or skips, on `8803b020aa5a1eedd86f2310cf54e5c976983ed8377e2c580cc05f2780c895e8`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 130 tests and adds a two-session check for warehouse sync in Operations. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **132 passed checks in 37 suites**, with zero failures or skips, on `d45d8229215dff425351be389b71a2db2055a6b57f5c26cdcfc4aa52b2c0fe3b`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 131 tests and adds a check for the checklist export threshold. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 64.9 seconds and 29.7 process CPU seconds on x86_64. The process peak of 1,038.5 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 231 ms for text, 306 ms for hybrid search and 653 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 68.6 seconds and 31.7 process CPU seconds on x86_64. The process peak of 1,012.3 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 215 ms for text, 385 ms for hybrid search and 666 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Search rank changed in 12 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Search rank changed in 7 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

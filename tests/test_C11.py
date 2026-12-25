@@ -800,3 +800,55 @@ def test_operations_refresh_tracks_warehouse_sync(request):
         expect(toolbar).to_contain_text("sync 55 min ago")
         expect(coverage).to_contain_text("Warehouse sync 55 min ago")
         assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_performance_export_requires_reportable_outcomes(request):
+    import csv
+    from memories import _read, _worked
+    from support import admin, sql
+    from test_C05 import ask, publish
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    _, ben, _, _, _, checklist = publish()
+    # Give Ben four more cases like #5302.
+    with admin.begin() as c:
+        sql(c, """with shipments as (
+            insert into shipment(tenant,number,parcels,scans,second_scan)
+            select 'a','T'||n,2,1,true from generate_series(1,4) n returning id,tenant)
+            insert into incident(tenant,shipment,reporter,owner,opened,due,issue,expected,tried)
+            select tenant,id,'a-ben','a-ben',clock,clock+interval '5 minutes',
+                   'Missing scan','Two scans','Checked summary'
+            from shipments join company using(tenant)""")
+    cases = [row for row in _read(ben, "cases") if row["owner"] == "a-ben"]
+    assert len(cases) == 5
+    for row in cases:
+        assert ask(ben, row)["version"] == checklist["version"]
+    for row in cases[:-1]:
+        _worked(ben, row, checklist["version"])
+
+    errors = []
+    with live() as chrome:
+        eng = _session(chrome, errors, "eng")
+        _button(eng, "Performance").click()
+        # Two requests before publication and five matches, but only four attempts.
+        expect(eng.get_by_text("5 / 7", exact=True)).to_be_visible()
+        expect(eng.get_by_text("No versions meet the reporting threshold.")).to_be_visible()
+        sparse = eng.request.get(ORIGIN + "/api/export")
+        assert sparse.ok and len(sparse.text().splitlines()) == 1
+        expect(eng.locator('a[href="/api/export"]')).to_have_count(0)
+
+        _worked(ben, cases[-1], checklist["version"])
+        _button(eng, "Refresh report").click()
+        link = eng.get_by_role("link", name="Export checklist outcomes CSV")
+        expect(link).to_be_visible()
+        expect(link).to_have_attribute("href", "/api/export")
+        expect(link).to_have_attribute("download", "delaycue-performance.csv")
+        expect(eng.locator(".report-section").filter(has_text="Eligible requests").get_by_role("link")).to_have_count(0)
+        exported = eng.request.get(ORIGIN + link.get_attribute("href"))
+        assert exported.ok
+        rows = list(csv.DictReader(exported.text().splitlines()))
+        assert len(rows) == 1 and rows[0]["attempts"] == rows[0]["displayed"] == "5"
+        assert "eligible" not in rows[0]
+        assert not errors
