@@ -611,3 +611,27 @@ On `5a69dee391ffaeb35bedd34819af86495a1b94c4e40b3749c48ef93450aa441b`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 127 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `e7dabe052d214c1f863bf17251c2fd55` covered `5a69dee391ffaeb35bedd34819af86495a1b94c4e40b3749c48ef93450aa441b`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Compared with the review queue run, 2 of 288 result ranks changed.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 withdrawal after publication
+
+### 1 · Reproduce a confirmation that survives publication
+
+In `tests/test_C11.py`, Amy chose **Withdraw** on a pending fix for #5301. An unchanged status check kept the confirmation open. After Engineering published Version 1, **Check status** showed the new version alongside the old **Confirm withdrawal** button. On `5f7e862ebd87e5e1838ca9607060843f92aa93de57475b16b2fe442bab80330c`, `make gate-C11` passed the 17 prior checks and 12 web tests and failed the new check at that button. The proposed `ci/inventory.json` retains the previous 127 tests.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, match the submission revision in `web/src/Knowledge.tsx`, rebuild and run `make gate-C11` and `make test-static`.
+
+### 2 · Require a new choice on a changed revision
+
+The contributor form in `web/src/Knowledge.tsx` compares both the submission ID and revision with the selection. An unchanged refresh preserves the prompt. Publication closes it. The new check also confirms that choosing **Withdraw** again sends the published revision and returns the withdrawn status.
+
+After rebuilding at `608ba275a453705c275f28d0dd6a2050aab6ff51db82bd84974dc0dbdaf46df8`, `make gate-C11` passed all 18 checks and 12 web tests. `make test-static` checked 28 application files with no policy findings and the same three reviewed exceptions. Schema `010c`, both model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before archiving.
+
+### 3 · Inspect the integrated screenshots
+
+C12 run `4fe54da3d47441deb0eb4610b30b1e64` on `608ba275a453705c275f28d0dd6a2050aab6ff51db82bd84974dc0dbdaf46df8` passed all 128 Python checks and 12 web tests. Both scans matched the standalone checks. The desktop pickup scenario captured a stretched square icon in the wordmark area. The other layout checks reported no errors. The replay kept all 288 decisions and changed seven retrieval ranks. Schema `010c`, model manifests and index generation 1 are unchanged. Next, repeat `python3 tools/delaycue_steps.py verify C12` on the same source and review `build/reports/pickup-scenario.png` before packaging one complete run.
+
+### 3 · Repeat verification and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 128 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `0150a9779ec0441290769ffa3676a934` covered `608ba275a453705c275f28d0dd6a2050aab6ff51db82bd84974dc0dbdaf46df8`. The pickup screenshot matched the previous commit byte for byte. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Compared with the case transfer run, 8 of 288 result ranks changed.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

@@ -90,7 +90,8 @@ export function Share({user,c}: {user:Session,c:Case}) {
     <p>Optional and private until reviewed. Only an independent engineer can publish a sanitized checklist. Leave out customer details and identifiers.</p>
     {supporting.map(item=><section className="submission" key={item.id}>
       <ItemStatus item={item}/>
-      {["pending","published","details","suspended"].includes(item.status) && (withdraw?.id === item.id ?
+      {["pending","published","details","suspended"].includes(item.status) && (
+        withdraw?.id === item.id && withdraw.rev === item.rev ?
         <div className="actions">
           <p>Withdraw this contribution and stop reuse of its checklist?</p>
           <button disabled={busy} onClick={async ()=>{

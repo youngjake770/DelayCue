@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "5a69dee391ffaeb35bedd34819af86495a1b94c4e40b3749c48ef93450aa441b",
-  "run_id": "e7dabe052d214c1f863bf17251c2fd55",
+  "revision": "608ba275a453705c275f28d0dd6a2050aab6ff51db82bd84974dc0dbdaf46df8",
+  "run_id": "0150a9779ec0441290769ffa3676a934",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -14,7 +14,7 @@
       "skipped": 0
     },
     "browser-journey": {
-      "passed": 13,
+      "passed": 14,
       "failed": 0,
       "skipped": 0
     },

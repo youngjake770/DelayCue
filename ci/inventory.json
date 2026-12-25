@@ -112,6 +112,7 @@
   "tests/test_C11.py::test_review_queue_preserves_draft_when_case_read_fails": "browser-journey",
   "tests/test_C11.py::test_review_queue_refresh_loads_supporting_case": "browser-journey",
   "tests/test_C11.py::test_widths_keyboard_and_errors": "accessible-layout",
+  "tests/test_C11.py::test_withdrawal_confirmation_tracks_submission_revision": "browser-journey",
   "tests/test_C12.py::test_bandit_policy_and_exception_audit": "full-regression",
   "tests/test_C12.py::test_even_complete_metadata_cannot_enable_first_read": "promotion-denial",
   "tests/test_C12.py::test_exact_candidate_coverage": "full-regression",

@@ -21,8 +21,8 @@
       "contributions": 0,
       "jobs": 0
     },
-    "denial_wall_ms": 89.75,
-    "observation_wall_ms": 239.73,
+    "denial_wall_ms": 85.18,
+    "observation_wall_ms": 216.27,
     "result": "Removed within deadline"
   },
   {
@@ -47,8 +47,8 @@
       "contributions": 0,
       "jobs": 0
     },
-    "denial_wall_ms": 81.03,
-    "observation_wall_ms": 225.46,
+    "denial_wall_ms": 87.22,
+    "observation_wall_ms": 217.63,
     "result": "Controlled overdue purge alerted"
   },
   {
@@ -73,8 +73,8 @@
       "contributions": 0,
       "jobs": 0
     },
-    "denial_wall_ms": 43.72,
-    "observation_wall_ms": 198.93,
+    "denial_wall_ms": 31.39,
+    "observation_wall_ms": 145.26,
     "result": "Removed within deadline"
   }
 ]

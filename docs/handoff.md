@@ -68,6 +68,8 @@ When you assign or hand off an escalated case, check the new owner and the origi
 
 ## Engineering review
 
+For contributors, **Check status** keeps a [withdrawal confirmation](milestones/C11.md#check-status-before-withdrawing-a-fix) open for the same revision. If Engineering has published the fix, review the new version before choosing **Withdraw** again.
+
 Use **Refresh queue** or the toolbar **Refresh** to load new submissions and their [supporting cases](milestones/C11.md#refresh-the-review-queue). If a case read fails, retry before approving. The form keeps your evidence on a retry with unchanged revisions. Check the timeline again if a new event clears your draft.
 
 ## Auditor refresh
@@ -100,10 +102,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **127 passed checks in 37 suites**, with zero failures or skips, on `5a69dee391ffaeb35bedd34819af86495a1b94c4e40b3749c48ef93450aa441b`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 126 tests and adds a regression for transfers after escalation. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **128 passed checks in 37 suites**, with zero failures or skips, on `608ba275a453705c275f28d0dd6a2050aab6ff51db82bd84974dc0dbdaf46df8`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 127 tests and adds a regression for withdrawal after publication. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 66.8 seconds and 31.7 process CPU seconds on x86_64. The process peak of 1,012 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 207 ms for text, 290 ms for hybrid search and 736 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 70.9 seconds and 33.9 process CPU seconds on x86_64. The process peak of 1,012 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 251 ms for text, 320 ms for hybrid search and 732 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the review queue run, 2 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Compared with the case transfer run, 8 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

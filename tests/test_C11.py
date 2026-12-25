@@ -653,3 +653,43 @@ def test_review_queue_preserves_draft_when_case_read_fails(request):
         expect(draft).to_have_value("Confirmed both reference numbers")
         expect(checked).to_be_checked()
         assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_withdrawal_confirmation_tracks_submission_revision(request):
+    from test_C05 import _private_submission, review_item
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    _, _, engineer, _, _, pending = _private_submission()
+    errors = []
+    with live() as chrome:
+        amy = _session(chrome, errors, "amy")
+        amy.get_by_role("button").filter(has_text="Order #5301").click()
+        amy.locator("summary").filter(has_text="Share what worked").click()
+        check = _button(amy, "Check status")
+        confirm = _button(amy, "Confirm withdrawal")
+        withdraw = _button(amy, "Withdraw")
+        withdraw.click()
+        expect(confirm).to_be_visible()
+
+        # A status check on the same pending revision keeps the choice intact.
+        with amy.expect_response("**/api/submissions") as unchanged:
+            check.click()
+        assert unchanged.value.json()[0]["rev"] == pending["rev"]
+        expect(confirm).to_be_enabled()
+
+        published = review_item(engineer, pending)
+        assert published["id"] == pending["id"] and published["rev"] > pending["rev"]
+        check.click()
+        expect(amy.get_by_text("Version 1", exact=True)).to_be_visible()
+        expect(confirm).to_have_count(0)
+
+        withdraw.click()
+        with amy.expect_response("**/withdraw") as result:
+            confirm.click()
+        assert result.value.request.post_data_json == {"rev": published["rev"]}
+        assert result.value.json()["status"] == "withdrawn"
+        expect(withdraw).to_have_count(0)
+        expect(confirm).to_have_count(0)
+        assert not errors
