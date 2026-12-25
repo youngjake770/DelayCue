@@ -72,6 +72,8 @@ A long first note could fill the 500-character draft and hide the deadline and l
 
 ## Pickup and keyboard maintenance
 
+In **Source timeline**, the [shipment entry](milestones/C03.md#check-the-shipment-after-cutoff) now shows the handoff time in Eastern time and any reported miss. If a handoff met the cutoff and the same record reports a miss, R01 keeps the status unknown. Ask the lead to verify the carrier record.
+
 For a June 16 calendar revision at 20:00 UTC, the source record used to say 8 PM ET. The [pickup evidence](milestones/C03.md) now converts the timestamp to Eastern time and shows 4 PM ET in both the warning and its linked fact. The correction leaves the stored timestamp and the −20 minute slack calculation unchanged.
 
 A corrected completion date could leave an obsolete job in the warehouse estimate. The [pickup projection](../src/delaycue/domain/__init__.py) now uses the latest known revision before it checks the 56-day window. The [boundary example](milestones/C03.md) shows the change from 31 to 30 comparables and then to the approved fallback at 29. The other company retains its own 31 records.
@@ -84,10 +86,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **115 passed checks in 37 suites**, with zero failures or skips, on `fa87bc9e7a4f8c76bd15fff8c074d47b057b7385ec2deffa760fb12fccc05131`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 113 tests and adds two auditor refresh regressions. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **118 passed checks in 37 suites**, with zero failures or skips, on `ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 115 tests and adds three shipment evidence checks. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 67.2 seconds and 31.0 process CPU seconds on x86_64. The process peak of 1,014 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 222 ms for text, 350 ms for hybrid search and 649 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 67.0 seconds and 30.5 process CPU seconds on x86_64. The process peak of 1,048 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 214 ms for text, 296 ms for hybrid search and 692 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the delivery report recovery run, 12 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Compared with the auditor refresh run, 19 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

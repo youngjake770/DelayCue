@@ -469,3 +469,23 @@ On `fa87bc9e7a4f8c76bd15fff8c074d47b057b7385ec2deffa760fb12fccc05131`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 115 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `2f6ca270e8994b78aa71f408c7e493bd` covered `fa87bc9e7a4f8c76bd15fff8c074d47b057b7385ec2deffa760fb12fccc05131`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 12 comparisons.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C03 shipment evidence in C12
+
+### 1 · Reproduce missing pickup evidence
+
+On `54f3c9a06ac7372e3d415d6dbe710ff3e3ea69e6599e26b8157b124b7b2ebb20`, `make gate-C03` passed 12 Python checks and all 12 web tests. Three new cases in `tests/test_C03.py` failed on the shipment label. At 4:05 PM ET a reported miss showed “Handoff unconfirmed”. A conflicting on-time handoff and a handoff just past cutoff both showed “Handoff recorded”. R01 returned the correct status in each case. The proposed `ci/inventory.json` keeps all 115 earlier checks.
+
+Schema `migrations/010c.sql`, both local model manifests and index generation 1 are unchanged. Next, preserve the shipment evidence in `src/delaycue/domain/__init__.py` and rerun `make gate-C03` and `make test-static`.
+
+### 2 · Show the two observations independently
+
+The projection in `src/delaycue/domain/__init__.py` now uses the same handoff timestamp and miss flag as R01. It preserves subsecond precision at the inclusive cutoff and keeps both facts visible when they disagree. The no-scan label, policy, access checks and stored records are unchanged.
+
+On `ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b`, `make gate-C03` passed 15 Python checks and all 12 web tests. The three new checks verified the earlier view, the linked fact at receipt and denial to the other company. `make test-static` covered 2,154 lines in 28 files with zero policy findings and three reviewed low warnings with exceptions disabled. Schema `010c`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/manifest.json`.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 118 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `50fc0aace38740e48c7b7d1ce69adf7a` covered `ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 19 comparisons.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

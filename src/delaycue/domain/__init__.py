@@ -92,14 +92,22 @@ def project(c,at=None)->Risk:
           and payload->>'service'=:s and payload->>'site'=:site
     """, at=at, lo=at - timedelta(days=policy.history_days), site=site,
          p=warehouse.get("picking"), s=warehouse.get("service")).scalars().all()
+    handoff = datetime.fromisoformat(shipment["handoff"]) if shipment.get("handoff") else None
+    missed = shipment.get("missed", False)
     decision=evaluate(policy=policy,at=at,pickup=pickup,sync=sync,state=order.get("state"),picking=warehouse.get("picking"),
-        handoff=datetime.fromisoformat(shipment['handoff']) if shipment.get('handoff') else None,
-        missed=shipment.get('missed',False),durations=durations)
+        handoff=handoff, missed=missed, durations=durations)
+    # Preserve both observations even when they conflict. R01 decides the outcome.
+    observations = []
+    if handoff is not None:
+        seconds = "%S.%f" if handoff.microsecond else "%S"
+        observations.append(handoff.astimezone(ET).strftime(f"Handoff %b %-d, %Y at %-I:%M:{seconds} %p ET"))
+    if missed:
+        observations.append("Missed pickup reported")
     labels = {
         "Order": order.get("state"),
         "Carrier calendar": pickup.astimezone(ET).strftime("%-I:%M %p ET · weekday pickup"),
         "Warehouse": warehouse.get("picking"),
-        "Shipment": "Handoff recorded" if shipment.get("handoff") else "Handoff unconfirmed",
+        "Shipment": " · ".join(observations) or "Handoff unconfirmed",
     }
     facts=[]
     for row in sorted(rows,key=lambda r:r['event']):

@@ -109,7 +109,7 @@ The three standalone coordinator self-tests also passed in a disposable runner. 
 
 The first focused runs failed on a superseded completion and a reported case that stayed open after Escape. After the fixes, `make gate-C03` passed 11 checks and `make gate-C11` passed four on `7da2f96de3c5f7e2de07f87e2d53baf1cf46b7f64727ead2b7e4939eff7ba12f`. The [comparison test](../tests/test_C03.py) covers the receipt cutoff, the inclusive 56-day boundary, a fall from 31 to 30 to 29 comparable jobs, fallback, replay and the other company. The [employee journey](../tests/journey.py) checks that Escape collapses the reported case, restores focus to its inbox entry and lets Enter reopen the same case. The proposed inventory adds one time-integrity test and retains every prior test and suite assignment. Independent review is pending.
 
-The [UTC calendar regression](../tests/test_C03.py#L60-L81) first returned 8 PM ET for a June pickup at 20:00 UTC. After conversion to Eastern time, both the risk response and the linked fact show 4 PM ET. The calculation still gives 25 minutes remaining and −20 minutes of slack. `make gate-C03` passed 12 checks on the final C12 source. The proposed inventory retains all 107 previous tests and adds this time-integrity check. Independent review remains pending.
+The [UTC calendar regression](../tests/test_C03.py#L60-L81) first returned 8 PM ET for a June pickup at 20:00 UTC. After conversion to Eastern time, both the risk response and the linked fact show 4 PM ET. The calculation still gives 25 minutes remaining and −20 minutes of slack. `make gate-C03` passed 12 checks in that run. The proposed inventory retains all 107 previous tests and adds this time-integrity check. Independent review remains pending.
 
 ## Community files
 
@@ -141,6 +141,10 @@ The [auditor check](../tests/test_C11.py#L280-L320) reproduced a 3:35 PM display
 
 The [two-tab check](../tests/test_C11.py#L323-L360) verified that an interrupted read hides the timeline until retry succeeds. After the second tab switched workspaces, the original tab returned to sign-in without requesting another log. All ten C11 checks passed locally. The server’s [role matrix](security.md#role-matrix) is unchanged.
 
+## Shipment evidence after cutoff
+
+Three [shipment checks](../tests/test_C03.py#L127-L166) reproduced missing details on the risk card. After the fix, `make gate-C03` passed all 15 checks. The source now identifies a reported miss, retains a conflicting on-time handoff and shows fractional seconds for a late scan. The [three outcomes](milestones/C03.md#check-the-shipment-after-cutoff) agree with the unchanged R01 rule. Each test also checks the pre-receipt view, the authorized fact link and denial to the other company.
+
 ## Separate assurance status
 
 | Check | Status | Command or reference | Consequence |
@@ -154,19 +158,19 @@ The [two-tab check](../tests/test_C11.py#L323-L360) verified that an interrupted
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `fa87bc9e7a4f8c76bd15fff8c074d47b057b7385ec2deffa760fb12fccc05131` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
-access-withdrawal (6) · accessible-layout (2) · browser-journey (7) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (4) · timed-purge (2) · usage-accounting (2) · withdrawal (2)
+access-withdrawal (6) · accessible-layout (2) · browser-journey (7) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (7) · timed-purge (2) · usage-accounting (2) · withdrawal (2)
 
 ## Final candidate
 
-**115 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+**118 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
 
 | Milestone | Tests on final candidate | Demonstrated behavior |
 |---|---:|---|
 | C01 | 14 | Synthetic boot, repeatable fixture history, private sockets and blocked ingress |
 | C02 | 6 | Isolated tenants, roles and pooled request state |
-| C03 | 12 | Eastern pickup times, corrected comparison window, cutoff boundaries and feed recovery |
+| C03 | 15 | Eastern pickup times, shipment evidence, corrected comparison window, cutoff boundaries and feed recovery |
 | C04 | 7 | Authorized handoff survives a chat reset |
 | C05 | 6 | Pending fixes stay private and revocation ends reuse |
 | C06 | 5 | Distinct attempts, corrected outcomes, verified resolution times and suppression |
@@ -177,4 +181,4 @@ access-withdrawal (6) · accessible-layout (2) · browser-journey (7) · case-li
 | C11 | 10 | Lexical journey, draft recovery, manual handoff, clock, outcome and audit refresh, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `2f6ca270e8994b78aa71f408c7e493bd`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `50fc0aace38740e48c7b7d1ce69adf7a`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

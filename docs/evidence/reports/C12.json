@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "fa87bc9e7a4f8c76bd15fff8c074d47b057b7385ec2deffa760fb12fccc05131",
-  "run_id": "2f6ca270e8994b78aa71f408c7e493bd",
+  "revision": "ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b",
+  "run_id": "50fc0aace38740e48c7b7d1ce69adf7a",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -169,7 +169,7 @@
       "skipped": 0
     },
     "time-integrity": {
-      "passed": 4,
+      "passed": 7,
       "failed": 0,
       "skipped": 0
     },
@@ -316,6 +316,18 @@
     },
     "tests/test_C03.py::test_render_recovery": {
       "suite": "stale-feed",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_shipment_evidence_after_cutoff[reported-miss]": {
+      "suite": "time-integrity",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_shipment_evidence_after_cutoff[conflict]": {
+      "suite": "time-integrity",
+      "status": "passed"
+    },
+    "tests/test_C03.py::test_shipment_evidence_after_cutoff[late-handoff]": {
+      "suite": "time-integrity",
       "status": "passed"
     },
     "tests/test_C04.py::test_manual_case_revision_and_scope": {

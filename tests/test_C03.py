@@ -122,3 +122,45 @@ def test_render_recovery():
         expect(heading).to_have_text("Pickup at risk in 25 minutes")
         page.get_by_label("Workspace",exact=True).select_option("b")
         expect(heading).to_have_text("Pickup on track")
+
+
+@pytest.mark.suite("time-integrity")
+@pytest.mark.parametrize("handoff,missed,status,label", [
+    pytest.param(None, True, "breached", "Missed pickup reported", id="reported-miss"),
+    pytest.param("2026-06-16T20:00:00Z", True, "unknown",
+                 "Handoff Jun 16, 2026 at 4:00:00 PM ET · Missed pickup reported", id="conflict"),
+    pytest.param("2026-06-16T20:00:00.000001Z", False, "breached",
+                 "Handoff Jun 16, 2026 at 4:00:00.000001 PM ET", id="late-handoff"),
+])
+def test_shipment_evidence_after_cutoff(handoff, missed, status, label):
+    import json
+
+    lead = browser("a-lead")
+    before = lead.get("/api/risk").json()
+    assert any(f["source"] == "Shipment" and f["value"] == "Handoff unconfirmed"
+               for f in before["facts"])
+    received = BASE + timedelta(minutes=30)
+    with admin.begin() as c:
+        revision = sql(c, """
+            insert into fact(tenant,entity,source,revision,event,received,watermark,payload,prior)
+            select tenant,entity,source,2,:at,:at,:at,cast(:payload as jsonb),id
+            from fact where tenant='a' and source='Shipment' and revision=1
+            returning id
+        """, at=received, payload=json.dumps(dict(handoff=handoff, missed=missed))).scalar_one()
+    try:
+        url = f"/api/facts/{revision}"
+        assert lead.get("/api/risk").json() == before
+        assert lead.get(url).status_code == 404
+        with admin.begin() as c:
+            sql(c, "update company set clock=:at,sync_at=:at where tenant='a'", at=received)
+        risk = lead.get("/api/risk").json()
+        assert (risk["remaining"], risk["status"]) == (-5, status)
+        fact = next(f for f in risk["facts"] if f["source"] == "Shipment")
+        assert fact["id"] == str(revision)
+        assert fact["value"] == label
+        assert lead.get(url).json() == fact
+        assert browser("b-lead").get(url).status_code == 404
+    finally:
+        with admin.begin() as c:
+            sql(c, "update company set clock=:at,sync_at=:at where tenant='a'", at=BASE)
+            sql(c, "delete from fact where tenant='a' and id=:id", id=revision)
