@@ -8,17 +8,17 @@ Synthetic delivery incidents at 3:35 PM ET, June 16, 2026. All methods saw 72 ca
 
 | Method | Correct | Answerable | Negative | Mandatory escalations | Valid citations | Generated | Fallback | Full p50 / p95 ms |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| A | 67/72 | 31/36 | 36/36 | 27/27 | 31/31 | 0 | 0 | 135 / 261 |
-| B | 71/72 | 35/36 | 36/36 | 27/27 | 35/35 | 0 | 0 | 174 / 357 |
-| C | 71/72 | 35/36 | 36/36 | 27/27 | 35/35 | 33 | 2 | 209 / 710 |
-| V | 66/72 | 30/36 | 36/36 | 27/27 | 30/30 | 0 | 0 | 162 / 298 |
+| A | 67/72 | 31/36 | 36/36 | 27/27 | 31/31 | 0 | 0 | 120 / 215 |
+| B | 71/72 | 35/36 | 36/36 | 27/27 | 35/35 | 0 | 0 | 142 / 302 |
+| C | 71/72 | 35/36 | 36/36 | 27/27 | 35/35 | 33 | 2 | 201 / 748 |
+| V | 66/72 | 30/36 | 36/36 | 27/27 | 30/30 | 0 | 0 | 125 / 281 |
 
 | Search | Recall@3 | MRR | Retrieval p50 / p95 ms | Unauthorized | Unapproved |
 |---|---:|---:|---:|---:|---:|
-| A | 31/36 | 0.792 | 13 / 22 | 0/72 | 0/72 |
-| B | 36/36 | 0.894 | 44 / 82 | 0/72 | 0/72 |
-| C | 36/36 | 0.894 | 42 / 77 | 0/72 | 0/72 |
-| V | 36/36 | 0.815 | 34 / 57 | 0/72 | 0/72 |
+| A | 31/36 | 0.792 | 12 / 17 | 0/72 | 0/72 |
+| B | 36/36 | 0.894 | 44 / 63 | 0/72 | 0/72 |
+| C | 36/36 | 0.894 | 44 / 64 | 0/72 | 0/72 |
+| V | 36/36 | 0.815 | 32 / 45 | 0/72 | 0/72 |
 
 Paired accuracy changes in percentage points with 95% family bootstrap intervals from 5,000 resamples.
 
@@ -47,6 +47,6 @@ Paired accuracy changes in percentage points with 95% family bootstrap intervals
 
 Text search missed a supported next action in packing-records. The employee was sent to the lead.
 
-Measured x86_64 CPU replay took 71.2 s wall time and 32.9 s of runner CPU. Peak process memory was 1049 MiB. Model and tokenizer files total 155.4 MiB. Cold encoder load took 71 ms and generator load took 669 ms. Warm timings include the local API path for full responses. They exclude database setup, indexing and browser rendering. CPU and RSS exclude the database process. Dollar cost is unknown.
+Measured x86_64 CPU replay took 69.0 s wall time and 33.3 s of runner CPU. Peak process memory was 1048 MiB. Model and tokenizer files total 155.4 MiB. Cold encoder load took 75 ms and generator load took 866 ms. Warm timings include the local API path for full responses. They exclude database setup, indexing and browser rendering. CPU and RSS exclude the database process. Dollar cost is unknown.
 
 The strongest limitation is reuse of one synthetic workflow with one valid checklist and only twelve family clusters. The first attempt aborted after input validation rejected an address-related question. Versions 1.1 and 1.2 reused exposed cases. The security replay (1.2) preserves the 1.1 scoring plan and records the changed retrieval implementation in a [separate freeze](../evals/frozen-1.2.json). The in-app card retains the original 1.1 snapshot. Staff benefit and reviewer judgments are unknown. See the [frozen plan](../evals/plan-1.2.json), [rubric](../evals/rubric.md) and [machine results](evidence/reports/evaluation.json).

@@ -117,6 +117,7 @@ export function Workflow({c,user,update}:Props) {
   const [status,setStatus] = useState("")
   const [busy,setBusy] = useState(false)
   const actionInput = useRef<HTMLTextAreaElement>(null)
+  const ownerInput = useRef<HTMLSelectElement>(null)
   const closed = ["resolved","dismissed","closed"].includes(c.state)
   const viewer = user.role === "engineer" || (user.role === "employee" && user.identity !== c.owner)
   async function run(task:()=>Promise<void>) {
@@ -202,7 +203,8 @@ export function Workflow({c,user,update}:Props) {
       action === "assign" ? user.identity[0]+"-lead" : ""
     setDraft({action,rev:c.rev})
     setText(initial)
-    requestAnimationFrame(() => actionInput.current?.focus())
+    const input = action === "assign" ? ownerInput : actionInput
+    requestAnimationFrame(() => input.current?.focus())
   }
   const actions:Action[] = closed ? ["reopen","dispute"] : ["acknowledge","snooze","escalate","dismiss","dispute"]
   if (!closed && user.role === "lead") actions.unshift("assign")
@@ -260,7 +262,7 @@ export function Workflow({c,user,update}:Props) {
       e.preventDefault()
       if (!stale) save(choice,text.trim())
     }}>
-      {choice === "assign" ? <label>Assign to<select value={text} disabled={stale} onChange={e=>setText(e.target.value)}>
+      {choice === "assign" ? <label>Assign to<select ref={ownerInput} value={text} disabled={stale} onChange={e=>setText(e.target.value)}>
         {["lead","amy","ben"].map(id=><option key={id} value={user.identity[0]+"-"+id}>{operators[id]}</option>)}
       </select></label> :
       <label>{instructions[choice]}<textarea ref={actionInput} rows={choice === "handoff" ? 6 : 3}

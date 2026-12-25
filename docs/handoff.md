@@ -64,6 +64,8 @@ If a refresh fails while you report a delivery issue, keep the [draft](milestone
 
 ## Transferring an escalated case
 
+For [keyboard assignment](milestones/C11.md#assign-a-case-by-keyboard), press Enter on **Assign** to focus the owner list. Choose the new owner with the arrow keys, then Tab to **Confirm assign** and press Enter to save.
+
 When you assign or hand off an escalated case, check the new owner and the original deadline. The case stays escalated. The [timer walkthrough](milestones/C04.md#transfer-an-escalated-case) shows when to expect a second escalation after reopening.
 
 ## Engineering review
@@ -104,10 +106,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **129 passed checks in 37 suites**, with zero failures or skips, on `e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec725747939`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 128 tests and adds a regression for confirmed results in handoffs after help. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **130 passed checks in 37 suites**, with zero failures or skips, on `16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a1112450c`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 129 tests and adds a keyboard assignment check. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 71.2 seconds and 32.9 process CPU seconds on x86_64. The process peak of 1,049 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 261 ms for text, 357 ms for hybrid search and 710 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 69.0 seconds and 33.3 process CPU seconds on x86_64. The process peak of 1,048 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 215 ms for text, 302 ms for hybrid search and 748 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Search rank changed in 17 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Search rank changed in 1 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

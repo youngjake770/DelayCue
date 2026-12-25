@@ -179,6 +179,10 @@ The [two-session check](../tests/test_C11.py#L658-L695) first reproduced a pendi
 
 The [C11 regression](../tests/test_C11.py#L698-L727) reproduced a draft that cut a confirmed result from “found the second scan was absent” to “found the second scan.” After the fix, **Skip to human help** kept the entire note, and the handoff saved the same text for the warehouse lead with the original deadline. All 19 checks in `make gate-C11` passed locally.
 
+## Keyboard assignment
+
+The [C11 keyboard check](../tests/test_C11.py#L730-L755) reproduced a visible **Assign to** list that did not receive focus. With the correction, Enter on **Assign** moved focus to the list. The lead selected Amy with the down arrow and reached **Confirm assign** with one Tab. Both the saved case and the screen showed Amy as owner. All 20 checks in `make gate-C11` passed locally.
+
 ## Separate assurance status
 
 | Check | Status | Command or reference | Consequence |
@@ -192,13 +196,13 @@ The [C11 regression](../tests/test_C11.py#L698-L727) reproduced a draft that cut
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec725747939` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a1112450c` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
-access-withdrawal (6) · accessible-layout (3) · browser-journey (15) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (3) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (2) · usage-accounting (2) · withdrawal (2)
+access-withdrawal (6) · accessible-layout (4) · browser-journey (15) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (3) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (2) · usage-accounting (2) · withdrawal (2)
 
 ## Final candidate
 
-**129 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+**130 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
 
 | Milestone | Tests on final candidate | Demonstrated behavior |
 |---|---:|---|
@@ -212,7 +216,7 @@ access-withdrawal (6) · accessible-layout (3) · browser-journey (15) · case-l
 | C08 | 11 | Validated local wording, refusals and mid-answer checks |
 | C09 | 8 | Preserved original freeze, paired security replay and escalation safety |
 | C10 | 12 | Timed removal, delayed purge alert, closed command selection and isolated restore |
-| C11 | 19 | Lexical journey, withdrawal after publication, review queue refresh and retry, visible focus on return, draft recovery, manual and assisted handoffs, reassignment, late replies, owner filters, clock, outcome and audit refresh, responsive UI and operator protocol |
+| C11 | 20 | Lexical journey, withdrawal after publication, review queue refresh and retry, visible focus on return, draft recovery, manual and assisted handoffs, keyboard assignment, reassignment, late replies, owner filters, clock, outcome and audit refresh, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `bc12ba9514a4495abf5a765dcb5103f5`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `e5bdacee868f4043bf982e02e7aa4e26`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

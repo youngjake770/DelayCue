@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec725747939",
-  "run_id": "bc12ba9514a4495abf5a765dcb5103f5",
+  "revision": "16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a1112450c",
+  "run_id": "e5bdacee868f4043bf982e02e7aa4e26",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -9,7 +9,7 @@
       "skipped": 0
     },
     "accessible-layout": {
-      "passed": 3,
+      "passed": 4,
       "failed": 0,
       "skipped": 0
     },

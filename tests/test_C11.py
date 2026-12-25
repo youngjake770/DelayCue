@@ -725,3 +725,31 @@ def test_handoff_after_help_preserves_confirmed_result(request):
         assert case["events"][-1]["action"] == "handoff"
         assert case["events"][-1]["text"] == summary
         assert not errors
+
+
+@pytest.mark.suite("accessible-layout")
+def test_assign_moves_keyboard_focus_to_owner(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        lead = _session(chrome, errors, "lead")
+        expect(lead.get_by_role("article")).to_contain_text("Order #4821")
+        lead.locator("summary").filter(has_text="Case actions").focus()
+        lead.keyboard.press("Enter")
+        lead.keyboard.press("Tab")
+        expect(_button(lead, "Assign")).to_be_focused()
+        lead.keyboard.press("Enter")
+
+        owner = lead.get_by_role("combobox", name="Assign to")
+        expect(owner).to_be_visible()
+        expect(owner).to_be_focused()
+        lead.keyboard.press("ArrowDown")
+        expect(owner).to_have_value("a-amy")
+        lead.keyboard.press("Tab")
+        expect(_button(lead, "Confirm assign")).to_be_focused()
+        with lead.expect_response("**/action") as saved:
+            lead.keyboard.press("Enter")
+        assert saved.value.json()["owner"] == "a-amy"
+        expect(lead.get_by_role("article")).to_contain_text("Amy Kim")
+        assert not errors

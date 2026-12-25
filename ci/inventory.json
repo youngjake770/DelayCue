@@ -95,6 +95,7 @@
   "tests/test_C10.py::test_recovery_process_uses_private_runner": "restore-replay",
   "tests/test_C10.py::test_revoke_during_generation": "access-withdrawal",
   "tests/test_C10.py::test_worker_setting_alone_cannot_read": "access-withdrawal",
+  "tests/test_C11.py::test_assign_moves_keyboard_focus_to_owner": "accessible-layout",
   "tests/test_C11.py::test_auditor_refresh_recovers_only_in_same_workspace": "browser-journey",
   "tests/test_C11.py::test_auditor_refresh_updates_clock_and_timeline": "browser-journey",
   "tests/test_C11.py::test_case_editor_closes_after_reassignment": "browser-journey",

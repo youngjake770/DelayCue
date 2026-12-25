@@ -655,3 +655,23 @@ After rebuilding on `e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec7257
 `python3 tools/delaycue_steps.py verify C12` passed 129 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `bc12ba9514a4495abf5a765dcb5103f5` covered `e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec725747939`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 17 of 288 comparisons with the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 keyboard assignment
+
+### 1 · Reproduce the missing focus on Assign
+
+On `b5f1a164670d27b1194c663fc3b9e3ce29bc441c55c8322dd3763c227d0b4299`, `make gate-C11` passed the 19 previous checks and 12 web tests. The new check in `tests/test_C11.py` reached **Assign** by keyboard on #4821 and pressed Enter. The **Assign to** list appeared but did not receive focus. The proposed `ci/inventory.json` adds this check to the previous 129 tests.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, focus the owner list in `web/src/Case.tsx`, rebuild and run `make gate-C11` and `make test-static`.
+
+### 2 · Focus the owner list when Assign opens
+
+In `web/src/Case.tsx`, opening an editor now focuses the owner list for assignment and the text area for other actions. On #4821, the lead pressed Enter on **Assign**, selected Amy with the down arrow and reached **Confirm assign** with one Tab. The saved case and the displayed owner both showed Amy.
+
+After rebuilding on `16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a1112450c`, `make gate-C11` passed all 20 Python checks and 12 web tests. `make test-static` checked 28 files with zero policy findings and the same three reviewed exceptions. Schema `010c`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before archiving.
+
+### 3 · Verify keyboard assignment and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 130 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `e5bdacee868f4043bf982e02e7aa4e26` covered `16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a1112450c`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 1 of 288 comparisons with the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
