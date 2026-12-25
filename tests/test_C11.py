@@ -360,6 +360,44 @@ def test_auditor_refresh_recovers_only_in_same_workspace(request):
         assert audit_reads == ["GET", "GET"] and not errors
 
 
+@pytest.mark.suite("browser-journey")
+def test_owner_filter_survives_last_case_handoff(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        amy = _session(chrome, errors, "amy")
+        _report(amy, "5302")
+        lead = _session(chrome, errors, "lead")
+        owner = lead.get_by_role("combobox", name="Filter by owner")
+        case = lead.get_by_role("button", name="Order #5302")
+        pickup = lead.get_by_role("button", name="Order #4821")
+        owner.select_option(label="Amy Kim")
+        expect(case).to_contain_text("Amy Kim")
+        expect(pickup).to_have_count(0)
+
+        _button(amy, "Hand off").click()
+        with amy.expect_response("**/action") as sent:
+            _button(amy, "Send to internal queue").click()
+        assert sent.value.ok and sent.value.json()["owner"] == "a-lead"
+        _button(lead, "Refresh").click()
+        expect(lead.get_by_text("No matching cases.", exact=True)).to_be_visible()
+        expect(owner).to_have_value("Amy Kim")
+        expect(case).to_have_count(0)
+        expect(pickup).to_have_count(0)
+
+        owner.select_option(label="All owners")
+        expect(case).to_contain_text("Maya Chen")
+        expect(pickup).to_be_visible()
+        expect(owner.get_by_role("option", name="Amy Kim")).to_have_count(0)
+        owner.select_option(label="Unassigned")
+        expect(owner.get_by_role("option", name="Unassigned")).to_have_count(1)
+        _button(lead, "Clear filters").click()
+        expect(owner).to_have_value("")
+        expect(case).to_be_visible()
+        assert not errors
+
+
 @pytest.mark.suite('handoff-evidence')
 def test_independent_exercise_remains_unverified():
     handoff=Path("docs/operator-exercise.md").read_text().lower()

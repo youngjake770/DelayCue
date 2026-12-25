@@ -489,3 +489,23 @@ On `ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 118 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `50fc0aace38740e48c7b7d1ce69adf7a` covered `ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 19 comparisons.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 owner filter after a handoff
+
+### 1 · Reproduce the hidden filter
+
+At `27676ad30cdfa6f7e1f6c516822282ec87929731ca131f01b8bf77c99dc8f370`, `make gate-C11` passed ten checks and all 12 web tests. The new two-session regression in `tests/test_C11.py` failed. Amy handed her only report to Maya. Maya refreshed her inbox while filtering by Amy. The list showed “No matching cases” but the accessible owner menu showed “All owners” selected. The proposed `ci/inventory.json` keeps all 118 earlier checks.
+
+Schema `migrations/010c.sql`, both local model manifests and index generation 1 are unchanged. Next, preserve the active selection in `web/src/Inbox.tsx`. Rebuild the frontend and run `make gate-C11` to check handoff and filter recovery.
+
+### 2 · Keep the active owner visible
+
+The menu in `web/src/Inbox.tsx` now includes the selected owner when a refresh leaves that person with no cases. The list stays filtered until the lead changes the selection. Selecting **All owners** reveals the transferred case and removes the unused name. **Unassigned** appears once, and **Clear filters** restores the list.
+
+On `804b9af537eca6ae97b595d0398bcda402e53601e4b38012dfd4bd1134f45af1`, the rebuilt client passed `make gate-C11` with 11 Python checks and all 12 web tests. `make test-static` found no policy issues in 28 files and reproduced the three documented low warnings with exceptions disabled. Schema `010c`, both model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and compare `build/reports/manifest.json` with the previous evidence.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 119 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `7faf5749cb234921847c1e9cdb179e53` covered `804b9af537eca6ae97b595d0398bcda402e53601e4b38012dfd4bd1134f45af1`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 3 comparisons.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

@@ -78,7 +78,7 @@ The two explicit fetches are one-time setup only. For offline model installation
 | Can another company see the procedure? | The [two-company walkthrough](docs/demo.md) denied access to the other company, even for the same order number. |
 | Does generation improve the next action? | Across [72 synthetic incidents](docs/results.md), text scored 67/72. Hybrid retrieval scored 71/72 with or without generation. The uncertainty interval included zero improvement, so text remains the default. |
 | What happens after withdrawal? | The [recovery exercise](docs/recovery.md) blocked login until the current revocation ledger had been replayed. No revoked rows remained after restore. |
-| How was Core 1.0 checked? | [118 Python checks](docs/evidence/reports/C12.json) and 12 web tests passed locally. [Bandit](docs/static.md) reported zero policy findings, with three documented low warnings visible when exceptions were disabled. |
+| How was Core 1.0 checked? | [119 Python checks](docs/evidence/reports/C12.json) and 12 web tests passed locally. [Bandit](docs/static.md) reported zero policy findings, with three documented low warnings visible when exceptions were disabled. |
 
 The [engineering timeline](docs/timeline.md) records all twelve local checkpoints. Independent CI, security sign-off and operator trials remain pending. This repository contains a local demonstration only.
 

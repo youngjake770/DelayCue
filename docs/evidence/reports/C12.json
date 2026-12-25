@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b",
-  "run_id": "50fc0aace38740e48c7b7d1ce69adf7a",
+  "revision": "804b9af537eca6ae97b595d0398bcda402e53601e4b38012dfd4bd1134f45af1",
+  "run_id": "7faf5749cb234921847c1e9cdb179e53",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -14,7 +14,7 @@
       "skipped": 0
     },
     "browser-journey": {
-      "passed": 7,
+      "passed": 8,
       "failed": 0,
       "skipped": 0
     },
@@ -599,6 +599,10 @@
       "status": "passed"
     },
     "tests/test_C11.py::test_auditor_refresh_recovers_only_in_same_workspace": {
+      "suite": "browser-journey",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_owner_filter_survives_last_case_handoff": {
       "suite": "browser-journey",
       "status": "passed"
     },

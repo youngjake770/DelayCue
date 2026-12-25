@@ -50,7 +50,7 @@ python -m bandit -q -r src -f json
 python -m bandit -q -r src -f json --ignore-nosec
 ```
 
-The final candidate is `ca829f073d83a630ff1720643099a63433e48956aab869ee7933a65a75d12e0b`. The Python source-list SHA-256 is `d0d114db3a9d9ec0d2b269f9e0b623f89a719eb48472d8bfc73366791d11ba6e`.
+The final candidate is `804b9af537eca6ae97b595d0398bcda402e53601e4b38012dfd4bd1134f45af1`. The Python source-list SHA-256 is `d0d114db3a9d9ec0d2b269f9e0b623f89a719eb48472d8bfc73366791d11ba6e`.
 
 The [C12 manifest](evidence/reports/manifest.json) binds the two current reports to the candidate and regression run. The audit summary also records the normal report hash and Python source-list hash. Recompute the latter on GNU/Linux with the following command.
 

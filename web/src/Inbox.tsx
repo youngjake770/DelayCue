@@ -109,6 +109,10 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
   const match = (name:string) => (!site || site === user.site) && (!owner || owner === name)
   const pickup = items.find(c=>c.number === r?.number)
   const lead = pickup ? displayName(pickup.owner) : r?.owner || ""
+  // A handoff can remove the last match while the filter is still active.
+  const ownerOptions = new Set([lead, ...items.map(c=>displayName(c.owner)), owner, "Unassigned"])
+  ownerOptions.delete("")
+  ownerOptions.delete(user.name)
   const reports = items.filter(c=>c.number !== r?.number && match(displayName(c.owner)))
   const chosen = reports.find(c=>c.number === selected)
   const prediction = r && match(lead)
@@ -150,8 +154,7 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
             <select aria-label="Filter by owner" value={owner} onChange={e=> setOwner(e.target.value)}>
               <option value="">All owners</option>
               <option value={user.name}>Assigned to me</option>
-              {[...new Set([lead,...items.map(c=>displayName(c.owner))])].filter(name=>name && name !== user.name).map(name=><option key={name}>{name}</option>)}
-              <option>Unassigned</option>
+              {[...ownerOptions].map(name=><option key={name}>{name}</option>)}
             </select>
           </label>
         </div>
