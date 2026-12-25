@@ -795,3 +795,23 @@ On `3fd9502b3a8976899aa3fda0576863f8a838870e12ed38b9af196b1ddacf09cd`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 138 Python checks across 37 suites and all 12 web tests with zero failures or skips. Run `376ba82b541048d6a31dd3bf2765b8f2` covered `3fd9502b3a8976899aa3fda0576863f8a838870e12ed38b9af196b1ddacf09cd`. Both scans matched the standalone checks. Restore passed, all three purges left zero copies and six layout checks found no overflow or browser errors. Both local models ran. Decisions, citations, top-three recall and fallback choices matched the prior replay. All 288 search rankings matched the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## C12 · Fractional pickup estimates
+
+### 1 · Reproduce the cutoff discrepancy
+
+At 3:35 PM ET, 25.5 minutes of preparation puts readiness 30 seconds after the 4 PM pickup. On `98e765f087208f51ae644025c32f2eba55b379d1264bd76eb069217e78d4a6a5`, `make gate-C03` failed the new check in `web/tests/risk.test.mjs`. The formatter showed 4:00 PM ET despite −0.5 minutes of slack. The other 12 web tests passed. The gate stopped before the new median assertions in `tests/rule.py` ran.
+
+Schema `migrations/010c.sql`, both model manifests and index generation 1 are unchanged. Next, preserve seconds in `web/src/format.ts`, rebuild and rerun `make gate-C03`.
+
+### 2 · Preserve the half minute
+
+The shared Eastern time formatter checks the adjusted time for nonzero seconds. The chart now distinguishes the 4:00 PM ET pickup from 4:00:30 PM ET readiness. The last useful start is 3:34:30 PM ET. With 15 jobs taking 25 minutes and 15 taking 26, the existing rule returns −0.5 minutes of slack and flags the pickup. The rule and whole-minute labels are unchanged.
+
+On `4c58e48a28fb676d0b15b2f1ce2ad4c2be02ab5776f7902bb4ae90c8c7d051a8`, `make gate-C03` passed 16 Python checks and 13 web tests. The new median assertions extend an existing test, so the pytest inventory is unchanged. `make test-static` scanned 28 files with zero policy findings and three reviewed low warnings. Schema `migrations/010c.sql`, both model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/`.
+
+### 3 · Verify the final pickup display
+
+`python3 tools/delaycue_steps.py verify C12` passed 138 Python tests across 37 suites and 13 web tests with no failures or skips. Run `aa6b696c75824085b38e726709974fa1` covered `4c58e48a28fb676d0b15b2f1ce2ad4c2be02ab5776f7902bb4ae90c8c7d051a8`. Both scans matched the standalone checks. Restore passed, three purges left zero copies and six layout checks found no overflow or browser errors.
+
+Both local models ran. Across 288 comparisons, 23 search rankings changed while top-three recall, decisions, citations and fallback choices stayed the same. All 24 frozen inputs and 31 [report digests](docs/evidence/reports/manifest.json) verified. The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) reflect this run. Schema `migrations/010c.sql`, both model manifests and index generation 1 are unchanged. Independent review and operator testing remain pending. Stop at Core 1.0 with future releases inactive.

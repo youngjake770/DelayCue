@@ -12,6 +12,14 @@ test("ET cutoff, gap and sensitivity are duration calculations", () => {
   assert.equal(forecastMinutes({remaining: 145, prep: 45}), 145)
 })
 
+test("a half-minute pickup deficit shows readiness after the cutoff", () => {
+  const prep = 25.5
+  assert.equal(slackLabel(25 - prep), "−0.5 min")
+  assert.equal(et("2026-06-16T20:00:00Z"), "4:00 PM ET")
+  assert.equal(et("2026-06-16T19:35:00Z", prep), "4:00:30 PM ET")
+  assert.equal(et("2026-06-16T19:34:30Z"), "3:34:30 PM ET")
+})
+
 test("withhold estimates on a stale source and distinguish a confirmed breach", () => {
   assert.equal(headline({status:"at_risk", remaining:25}), "Pickup at risk in 25 minutes")
   assert.equal(headline({status:"at_risk", remaining:0}), "Pickup at risk now")

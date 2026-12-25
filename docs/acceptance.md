@@ -207,6 +207,10 @@ The [C11 regression](../tests/test_C11.py#L892-L921) reproduced a stale “Suppr
 
 The [C04 regressions](../tests/cases.py#L113-L134) reproduced a second escalation at the original deadline after **Acknowledge** and **Snooze**. The timer now leaves each case at revision 3 with one report, one escalation and the lead’s action. All ten checks in `make gate-C04` passed, including escalation at a new deadline after reopening.
 
+## Pickup estimates between minutes
+
+With 25 minutes left and a 25.5-minute median, the [web regression](../web/tests/risk.test.mjs#L15-L21) initially showed the same 4:00 PM ET time for pickup and readiness. The chart now shows readiness at 4:00:30 PM ET. The [rule check](../tests/rule.py#L32-L37) confirms −0.5 minutes of slack and an at-risk status. All 16 Python checks and 13 web tests in `make gate-C03` passed.
+
 ## Separate assurance status
 
 | Check | Status | Command or reference | Consequence |
@@ -220,13 +224,13 @@ The [C04 regressions](../tests/cases.py#L113-L134) reproduced a second escalatio
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `3fd9502b3a8976899aa3fda0576863f8a838870e12ed38b9af196b1ddacf09cd` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `4c58e48a28fb676d0b15b2f1ce2ad4c2be02ab5776f7902bb4ae90c8c7d051a8` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
 access-withdrawal (6) · accessible-layout (6) · browser-journey (18) · case-lifecycle (4) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (3) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (3) · usage-accounting (2) · withdrawal (2)
 
 ## Final candidate
 
-**138 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+**138 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 13 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
 
 | Milestone | Tests on final candidate | Demonstrated behavior |
 |---|---:|---|
@@ -243,4 +247,4 @@ access-withdrawal (6) · accessible-layout (6) · browser-journey (18) · case-l
 | C11 | 25 | Lexical journey, text composition, withdrawal after publication, review queue refresh and retry, visible focus on return, draft recovery, manual and assisted handoffs, keyboard assignment, reassignment, late replies, owner filters, warehouse sync in Operations, checklist outcome exports, clock, performance, outcome and audit refresh, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `376ba82b541048d6a31dd3bf2765b8f2`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `aa6b696c75824085b38e726709974fa1`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

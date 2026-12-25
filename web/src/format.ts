@@ -2,8 +2,10 @@ import type { Risk } from "./api"
 
 const zone = {timeZone:"America/New_York"}
 export function et(iso: string, plusMinutes = 0) {
-  return new Date(Date.parse(iso) + plusMinutes*60000).toLocaleTimeString("en-US",
-    {...zone, hour:"numeric", minute:"2-digit"}) + " ET"
+  const time = new Date(Date.parse(iso) + plusMinutes * 60000)
+  return time.toLocaleTimeString("en-US", {
+    ...zone, hour:"numeric", minute:"2-digit", second:time.getUTCSeconds() ? "2-digit" : undefined
+  }) + " ET"
 }
 
 export function date(iso: string) {

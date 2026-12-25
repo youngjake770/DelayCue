@@ -4,32 +4,32 @@
     {
       "validated": true,
       "fallback": false,
-      "ms": 308.07
+      "ms": 318.4
     },
     {
       "validated": true,
       "fallback": false,
-      "ms": 303.72
+      "ms": 282.81
     },
     {
       "validated": true,
       "fallback": false,
-      "ms": 255.45
+      "ms": 327.82
     },
     {
       "validated": true,
       "fallback": false,
-      "ms": 256.18
+      "ms": 379.15
     },
     {
       "validated": false,
       "fallback": true,
-      "ms": 227.56
+      "ms": 250.07
     },
     {
       "validated": true,
       "fallback": false,
-      "ms": 303.82
+      "ms": 276.57
     }
   ],
   "generated": 5,

@@ -96,6 +96,8 @@ The [pickup comparison](milestones/C03.md#exclude-the-current-shipment) now excl
 
 In **Source timeline**, the [shipment entry](milestones/C03.md#check-the-shipment-after-cutoff) now shows the handoff time in Eastern time and any reported miss. If a handoff met the cutoff and the same record reports a miss, R01 keeps the status unknown. Ask the lead to verify the carrier record.
 
+In the [half-minute example](milestones/C03.md#check-a-half-minute-delay), the 4 PM pickup and the 4:00:30 PM ET readiness estimate now show why the lead sees a warning. The Eastern time formatter preserves nonzero seconds, including the last useful start at 3:34:30 PM ET.
+
 For a June 16 calendar revision at 20:00 UTC, the source record used to say 8 PM ET. The [pickup evidence](milestones/C03.md) now converts the timestamp to Eastern time and shows 4 PM ET in both the warning and its linked fact. The correction leaves the stored timestamp and the −20 minute slack calculation unchanged.
 
 A corrected completion date could leave an obsolete job in the warehouse estimate. The [pickup projection](../src/delaycue/domain/__init__.py) now uses the latest known revision before it checks the 56-day window. The [boundary example](milestones/C03.md) shows the change from 31 to 30 comparables and then to the approved fallback at 29. The other company retains its own 31 records.
@@ -108,10 +110,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **138 passed checks in 37 suites**, with zero failures or skips, on `3fd9502b3a8976899aa3fda0576863f8a838870e12ed38b9af196b1ddacf09cd`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 136 tests and adds two checks for duplicate escalations. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **138 passed checks in 37 suites**, with zero failures or skips, on `4c58e48a28fb676d0b15b2f1ce2ad4c2be02ab5776f7902bb4ae90c8c7d051a8`. All 13 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The pickup regression extends the existing threshold test and adds a web test. All 138 pytest identifiers and suite assignments are unchanged. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 69.9 seconds and 32.0 process CPU seconds on x86_64. The process peak of 1,005.8 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 248 ms for text, 345 ms for hybrid search and 692 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 73.8 seconds and 35.1 process CPU seconds on x86_64. The process peak of 1,041.7 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 264 ms for text, 343 ms for hybrid search and 734 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-All 288 search rankings matched the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+23 of 288 search rankings changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

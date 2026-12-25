@@ -32,6 +32,9 @@ def test_scope_and_preview():
 @pytest.mark.suite("pickup-math")
 def test_thresholds_and_confirmation():
     assert decide(durations=[25] * 30).status == "normal"
+    half_minute_late = decide(durations=[25, 26] * 15)
+    assert (half_minute_late.prep, half_minute_late.slack, half_minute_late.status) == (25.5, -0.5, "at_risk")
+    assert half_minute_late.latest == NOW - timedelta(seconds=30)
     assert decide(at=DUE, sync=DUE).status == "at_risk"
     assert decide(at=DUE, sync=DUE, handoff=DUE).status == "normal"
     later = DUE + timedelta(minutes=2)
