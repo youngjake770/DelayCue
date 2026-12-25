@@ -1,28 +1,36 @@
-import { useEffect, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ChartColumn, ChevronRight, FlaskConical, Download, ListChecks, RefreshCw, ShieldCheck, SquareCheckBig } from "lucide-react"
-import { request, readiness, reports, type Case, type Outcome, type Session } from "./api"
+import { cases, request, readiness, reports, type Case, type Outcome, type Session } from "./api"
 import { date, et, order, ratio, points } from "./format"
 import { ReviewQueue } from "./Knowledge"
 import "./reports.css"
 
-function useReport<T>(read:()=>Promise<T>) {
+function useReport<T>(read:()=>Promise<T>, refreshOn?:unknown) {
   const [data,setData] = useState<T>()
   const [busy,setBusy] = useState(true)
   const [error,setError] = useState("")
+  const latest = useRef(0)
   async function reload() {
+    // A workspace refresh can finish before an earlier report request.
+    const id = ++latest.current
     setBusy(true)
     setError("")
-    try { setData(await read()) }
-    catch(err) { setData(undefined); setError(err instanceof Error ? err.message : "Report unavailable.") }
-    finally { setBusy(false) }
+    try {
+      const result = await read()
+      if (id === latest.current) setData(result)
+    } catch(err) {
+      if (id !== latest.current) return
+      setData(undefined)
+      setError(err instanceof Error ? err.message : "Report unavailable.")
+    } finally { if (id === latest.current) setBusy(false) }
   }
-  useEffect(()=> { void reload() }, [read])
+  useEffect(()=> { void reload() }, [read,refreshOn])
   const controls = <div className="actions">
     <button onClick={reload} disabled={busy}><RefreshCw size={16} aria-hidden/>Refresh report</button>
     {busy && <span role="status">Refreshing…</span>}
     {error && <span role="alert">{error}</span>}
   </div>
-  return {data, controls, reload}
+  return {data, controls, reload, busy}
 }
 
 function Performance() {
@@ -64,19 +72,21 @@ function Performance() {
   </>
 }
 
-function Verification({row,c,user,refresh}: {row:Outcome, c?:Case, user:Session, refresh:()=>Promise<void>}) {
+function Verification({row,c,record,refreshing}: {
+  row:Outcome, c?:Case, refreshing:boolean,
+  record:(row:Outcome, c:Case, result:Outcome["result"], evidence:string)=>Promise<void>
+}) {
   const [busy,setBusy] = useState(false)
-  const [error,setError] = useState("")
+  const [error,setError] = useState<{rev:number, message:string}>()
   async function save(e:FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (busy || !c) return
+    if (busy || refreshing || !c) return
     setBusy(true)
-    setError("")
+    setError(undefined)
     const data = new FormData(e.currentTarget)
     try {
-      await reports.verify(row,String(data.get("result")) as Outcome["result"],String(data.get("evidence")).trim(),user,c.rev)
-      await refresh()
-    } catch(err) { setError(err instanceof Error ? err.message : "Could not verify.") }
+      await record(row,c,String(data.get("result")) as Outcome["result"],String(data.get("evidence")).trim())
+    } catch(err) { setError({rev:c.rev, message:err instanceof Error ? err.message : "Could not verify."}) }
     finally { setBusy(false) }
   }
   return <details className="expand panel report-section">
@@ -92,24 +102,39 @@ function Verification({row,c,user,refresh}: {row:Outcome, c?:Case, user:Session,
         </label>
         <label>Verification evidence<textarea name="evidence" rows={2} required minLength={3} maxLength={180}/></label>
         <div className="actions">
-          <button className="primary" disabled={busy}>{row.rev ? "Record correction" : "Verify outcome"}</button>
-          <span>Current revision {row.rev}</span>
+          <button className="primary" disabled={busy || refreshing}>{row.rev ? "Record correction" : "Verify outcome"}</button>
+          <span>Case revision {c.rev} · Outcome revision {row.rev}</span>
         </div>
-        {error && <p role="alert">{error}</p>}
+        {error?.rev === c.rev && <p role="alert">{error.message}</p>}
       </form>
     </> : <p>Refresh the workspace to check incident access.</p>}
   </details>
 }
 
+async function readVerifications() {
+  // A new timeline event need not change the independent outcome revision.
+  const [rows, evidence] = await Promise.all([reports.outcomes(), cases.list()])
+  return rows.map(row => ({row, c:evidence.find(item => item.id === row.case_id)}))
+}
+
 function Outcomes({user,incidents}: {user:Session, incidents:Case[]}) {
-  const {data,controls,reload} = useReport(reports.outcomes)
-  const [saved,setSaved] = useState("")
+  const {data,controls,reload,busy} = useReport(readVerifications, incidents)
+  const [saved,setSaved] = useState<{row:Outcome, caseRev:number}>()
+  async function record(row:Outcome, c:Case, result:Outcome["result"], evidence:string) {
+    setSaved(undefined)
+    await reports.verify(row,result,evidence,user,c.rev)
+    setSaved({row,caseRev:c.rev})
+    await reload()
+  }
+  const confirmed = saved && data?.find(({row,c}) =>
+    row.case_id === saved.row.case_id && row.version === saved.row.version &&
+    row.rev === saved.row.rev + 1 && c?.rev === saved.caseRev)
   return <>
     <div className="row"><h2>Independent outcomes</h2>{controls}</div>
     <p>Check case evidence before confirming a result. Corrections retain earlier decisions.</p>
-    {saved && <p role="status">{saved} · Verification saved</p>}
-    {data?.map(row=><Verification key={row.case_id+row.version+row.rev} row={row} user={user}
-      c={incidents.find(c=>c.id===row.case_id)} refresh={async ()=> {setSaved(order(row.number));await reload()}}/>)}
+    {confirmed && <p role="status">{order(confirmed.row.number)} · Verification saved</p>}
+    {data?.map(({row,c})=><Verification key={row.case_id+row.version+row.rev} row={row}
+      c={c} refreshing={busy} record={record}/>)}
     {data?.length === 0 && <p>No outcomes to verify yet.</p>}
   </>
 }

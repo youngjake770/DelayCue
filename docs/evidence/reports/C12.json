@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "16e82ed5316a6a9496fff41b5c6d352110dea60e3700d13934b347165e2acc0a",
-  "run_id": "9eeb5b87afa641d7980d11eb417e8c32",
+  "revision": "588f0c6a3a7a2b45483d466005b2b80cc0a712a59eb0ac4177be4f6eab9552b6",
+  "run_id": "12aba0dd54694051a420d162b7fc0c87",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -14,7 +14,7 @@
       "skipped": 0
     },
     "browser-journey": {
-      "passed": 3,
+      "passed": 4,
       "failed": 0,
       "skipped": 0
     },
@@ -567,6 +567,10 @@
       "status": "passed"
     },
     "tests/test_C11.py::test_refresh_tracks_shared_warehouse_clock": {
+      "suite": "browser-journey",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_outcome_refresh_reloads_case_evidence": {
       "suite": "browser-journey",
       "status": "passed"
     },

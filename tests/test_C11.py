@@ -155,6 +155,67 @@ def test_refresh_tracks_shared_warehouse_clock(request):
         assert not errors
 
 
+@pytest.mark.suite("browser-journey")
+def test_outcome_refresh_reloads_case_evidence(request):
+    from memories import _worked
+    from test_C05 import ask, publish
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    _, ben, _, _, case, live_version = publish()
+    assert ask(ben, case)["version"] == live_version["version"]
+    _worked(ben, case, live_version["version"])
+    errors = []
+    with live() as chrome:
+        eng = _session(chrome, errors, "eng")
+        _button(eng, "Verify outcomes").click()
+        entry = eng.locator("details").filter(has_text="Order #5302")
+        entry.locator("summary").click()
+        draft = entry.get_by_label("Verification evidence")
+        draft.fill("Still waiting for the second scan")
+        refresh = _button(eng, "Refresh report")
+        with eng.expect_response("**/api/outcomes") as same:
+            refresh.click()
+        assert same.value.ok
+        expect(refresh).to_be_enabled()
+        expect(draft).to_have_value("Still waiting for the second scan")
+
+        # The employee advances the case revision without changing the outcome revision.
+        note = "The carrier confirmed both scans against the manifest."
+        closed = ben.post(f"/api/cases/{case['id']}/action", json={
+            "rev": case["rev"], "action": "resolve", "text": note})
+        assert closed.status_code == 200
+        expect(entry).not_to_contain_text(note)
+        with eng.expect_response("**/api/outcomes") as updated:
+            refresh.click()
+        assert updated.value.ok and updated.value.json() == same.value.json()
+        expect(entry.get_by_text(note, exact=True)).to_be_visible()
+        expect(draft).to_have_value("")
+
+        entry.get_by_label("Independent outcome").select_option("resolved")
+        draft.fill("Independently checked the second carrier acceptance")
+        with eng.expect_response(lambda r: r.url == ORIGIN + "/api/outcomes"
+                                 and r.request.method == "POST") as saved:
+            _button(entry, "Verify outcome").click()
+        assert saved.value.ok
+        assert saved.value.request.post_data_json["case_rev"] == closed.json()["rev"]
+        expect(entry.locator("summary")).to_contain_text("resolved")
+        confirmation = eng.get_by_text("Order #5302 · Verification saved", exact=True)
+        expect(confirmation).to_be_visible()
+
+        # The workspace refresh must also update the report that is already open.
+        reason = "A second carrier check is needed"
+        reopened = ben.post(f"/api/cases/{case['id']}/action", json={
+            "rev": closed.json()["rev"], "action": "reopen", "text": reason})
+        assert reopened.status_code == 200
+        entry.locator("summary").click()
+        _button(eng, "Refresh").click()
+        expect(entry.get_by_text(reason, exact=True)).to_be_visible()
+        expect(entry).to_contain_text(f"Case revision {reopened.json()['rev']} · Outcome revision 1")
+        expect(confirmation).to_have_count(0)
+        assert not errors
+
+
 @pytest.mark.suite('accessible-layout')
 def test_offline_recovery():
     with live() as chrome:

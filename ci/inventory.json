@@ -94,6 +94,7 @@
   "tests/test_C11.py::test_independent_exercise_remains_unverified": "handoff-evidence",
   "tests/test_C11.py::test_manual_handoff_preserves_latest_check_and_deadline": "browser-journey",
   "tests/test_C11.py::test_offline_recovery": "accessible-layout",
+  "tests/test_C11.py::test_outcome_refresh_reloads_case_evidence": "browser-journey",
   "tests/test_C11.py::test_refresh_tracks_shared_warehouse_clock": "browser-journey",
   "tests/test_C11.py::test_widths_keyboard_and_errors": "accessible-layout",
   "tests/test_C12.py::test_bandit_policy_and_exception_audit": "full-regression",

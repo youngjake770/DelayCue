@@ -1,12 +1,12 @@
 # DelayCue Core 1.0 · Engineering timeline
 
-**24 December 2026 · Local verification with synthetic data**
+**24–25 December 2026 · Local verification with synthetic data**
 
-The final regression passed **111 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
+The final regression passed **112 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
 
 ## Milestone guides and receipts
 
-Select a milestone number for a worked example with source and test links. Select its receipt for the recorded suite results. Times show when local verification passed, to the second, from the [milestone tracker](../.delaycue/core-v1.json). Git commit timestamps record the later import and documentation work. C12 shows the latest pass including the resolution timing check.
+Select a milestone number for a worked example with source and test links. Select its receipt for the recorded suite results. Times show when local verification passed, to the second, from the [milestone tracker](../.delaycue/core-v1.json). Git commit timestamps record the later import and documentation work. C01–C11 passed on December 24 UTC. The latest C12 run on December 25 UTC includes the outcome refresh check.
 
 | Guide and receipt | UTC | What changed | First pass | Final C12 |
 |---|---|---|---|---|
@@ -20,11 +20,11 @@ Select a milestone number for a worked example with source and test links. Selec
 | [C08](milestones/C08.md) · [receipt](evidence/core/C08.json) | 16:46:03 | The server validated local model output and checked access again before showing a cited answer. | 11 | 11 |
 | [C09](milestones/C09.md) · [receipt](evidence/core/C09.json) | 16:51:49 | The [paired evaluation](results.md) kept text search as the default because the hybrid advantage could be zero. | 7 | 8 |
 | [C10](milestones/C10.md) · [receipt](evidence/core/C10.json) | 16:55:56 | Withdrawal blocked access before cleanup. The [restore drill](recovery.md) required replaying revocations before reopening access. | 10 | 12 |
-| [C11](milestones/C11.md) · [receipt](evidence/core/C11.json) | 17:00:19 | Separate browser profiles exercised the review workflow. [Layout checks](gallery.md) covered six widths, keyboard and touch. | 4 | 6 |
-| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 23:42:19 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
-| **All milestones** | | **Python tests** | **95** | **111** |
+| [C11](milestones/C11.md) · [receipt](evidence/core/C11.json) | 17:00:19 | Separate browser profiles exercised the review workflow. [Layout checks](gallery.md) covered six widths, keyboard and touch. | 4 | 7 |
+| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 00:16:20 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
+| **All milestones** | | **Python tests** | **95** | **112** |
 
-The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 111 tests, including 14 specific to C12.
+The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 112 tests, including 14 specific to C12.
 
 ## C12 security review
 

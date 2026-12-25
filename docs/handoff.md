@@ -50,7 +50,9 @@ Run `make test-static` after the two setup targets in the README. Bandit 1.8.3 f
 
 The [performance report](milestones/C06.md#check-the-time-to-resolution) measures minutes from case opening to the latest verified closure. Check **Timed / verified resolutions** for the sample size. The CSV adds `timed_resolutions` before `median_minutes`. A reopened case contributes no duration until an engineer verifies its new closure.
 
-When verifying a recorded closure, send the displayed case revision as `case_rev` alongside the outcome revision `rev`. A missing or stale case revision for that closure returns HTTP 409. Refresh the workspace and check the timeline before resubmitting.
+When verifying a recorded closure, send the displayed case revision as `case_rev` alongside the outcome revision `rev`. A missing or stale case revision for that closure returns HTTP 409. In **Verify outcomes**, choose **Refresh report** and read the updated timeline before resubmitting.
+
+The [review screen](milestones/C11.md#refresh-the-outcome-timeline) loads the outcome and supporting case together. The case revision can advance while the outcome revision stays fixed. A refresh preserves drafts only while both revisions match. A reopened case loses the old save confirmation on refresh.
 
 Run the usual bootstrap before serving an existing synthetic database. [Migration 010c](../migrations/010c.sql) links each new review of a resolved case to its closure revision. Earlier outcomes still count, but their timing stays unknown because the old records cannot establish which closure was reviewed. The [Compose rehearsal](compose.md) covered migrations through 010b. The current offline C12 run exercised 010c.
 
@@ -76,10 +78,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **111 passed checks in 37 suites**, with zero failures or skips, on `16e82ed5316a6a9496fff41b5c6d352110dea60e3700d13934b347165e2acc0a`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 110 tests and adds the delayed verification regression. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **112 passed checks in 37 suites**, with zero failures or skips, on `588f0c6a3a7a2b45483d466005b2b80cc0a712a59eb0ac4177be4f6eab9552b6`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 111 tests and adds the outcome refresh regression. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 68.5 seconds and 33.1 process CPU seconds on x86_64. The process peak of 1,047 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 239 ms for text, 327 ms for hybrid search and 752 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 66.4 seconds and 29.9 process CPU seconds on x86_64. The process peak of 1,014 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 244 ms for text, 351 ms for hybrid search and 665 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the shared clock run, 17 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Compared with the resolution timing run, 7 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

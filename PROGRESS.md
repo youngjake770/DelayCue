@@ -405,3 +405,25 @@ The client now sends the revision of the case timeline the engineer saw. The API
 `python3 tools/delaycue_steps.py verify C12` passed all 111 Python checks across 37 suites with zero failures or skips, plus 12 web tests, on `16e82ed5316a6a9496fff41b5c6d352110dea60e3700d13934b347165e2acc0a`, run `9eeb5b87afa641d7980d11eb417e8c32`. Both Bandit scans matched the standalone results. Six viewports had no recorded overflow or errors. The two local models yielded unchanged decisions, citations and fallback choices across all 288 comparisons. Seventeen retrieval ranks changed with unchanged top-three recall. The restore drill passed and all three purge checks left zero copies.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe the verified build and migration [010c](migrations/010c.sql). All 31 [report digests](docs/evidence/reports/manifest.json) and all 24 frozen inputs verified. Both model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with later releases inactive.
+
+## Core 1.0 outcome report refresh · C12 reopened
+
+### 1 · Reproduce an outdated case timeline
+
+On `a0cb15093b57d71c205be1e76c2cad39340d0032cfcd408ed9c181c1bafab293`, `make gate-C11` passed six checks and failed the new journey in `tests/test_C11.py`. Ben resolved #5302 after Ian opened the outcome review. **Refresh report** returned the unchanged outcome, but Ian still saw only the original case report and the draft he had entered before closure. The proposed `ci/inventory.json` adds the journey and retains the previous 111 checks.
+
+Schema `migrations/010c.sql`, both local model manifests and index generation 1 are unchanged. Next, refresh the evidence and outcome together in `web/src/Reports.tsx`, rebuild and rerun `make gate-C11`.
+
+### 2 · Refresh the review and its supporting case
+
+The report in `web/src/Reports.tsx` now reads the outcome and case lists together. It ignores superseded reads, disables verification during refresh and displays both revision numbers. The draft survives an unchanged refresh and clears when its evidence changes.
+
+The expanded journey in `tests/test_C11.py` caught a second stale value. On `80b6d73eb2cdc125e34cfc91b97288b3350359121a7367ca6ff85f0102b29f4e`, six checks passed but the saved confirmation remained visible after Ben reopened #5302. The confirmation now requires the matching outcome and case revisions.
+
+On `588f0c6a3a7a2b45483d466005b2b80cc0a712a59eb0ac4177be4f6eab9552b6`, `make gate-C11` passed seven checks and 12 web tests. Ian saw the new closure, saved the verification with the current case revision and saw the reopened timeline without the old confirmation. `make test-static` returned zero policy findings and the same three reviewed low warnings in the audit. Schema `010c`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/manifest.json`.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 112 Python checks in 37 suites with no failures or skips, plus 12 web tests, on `588f0c6a3a7a2b45483d466005b2b80cc0a712a59eb0ac4177be4f6eab9552b6`, run `12aba0dd54694051a420d162b7fc0c87`. Both Bandit scans matched the standalone findings. Six viewports showed no overflow or recorded errors. The restore drill passed and all three purge checks left zero copies. The local model replay preserved decisions, citations and fallback choices across all 288 comparisons. Seven ranks changed with unchanged top-three recall.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) cover the same run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with future releases inactive.
