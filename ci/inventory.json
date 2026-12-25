@@ -23,6 +23,7 @@
   "tests/test_C03.py::test_carrier_evidence_uses_eastern_time_for_utc_pickup": "time-integrity",
   "tests/test_C03.py::test_clock_and_availability": "stale-feed",
   "tests/test_C03.py::test_corrected_completions_leave_the_comparison_window": "time-integrity",
+  "tests/test_C03.py::test_current_shipment_is_not_its_own_comparable": "time-integrity",
   "tests/test_C03.py::test_cutoffs": "pickup-math",
   "tests/test_C03.py::test_freshness_is_inclusive[policy0]": "stale-feed",
   "tests/test_C03.py::test_freshness_is_inclusive[policy1]": "stale-feed",

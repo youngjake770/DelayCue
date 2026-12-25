@@ -551,3 +551,23 @@ The rebuilt client passed all 15 checks in `make gate-C11` and all 12 web tests.
 `python3 tools/delaycue_steps.py verify C12` passed 123 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `705e5c6a1a7f48a9965cbeb740a21d12` covered `aafd6ea054c840179b0a6cdbea4184ed831315bcf617c68d8c60486970fc3846`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 16 comparisons.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C03 comparisons for the current shipment
+
+### 1 · Reproduce the unavailable pickup
+
+The new `tests/test_C03.py` check records a 90-minute completion against the pickup under review, order #4821. It matches Newark, ground service and the unpicked stage. On `a9f7271ccabca50677dc086c3ad503c362cb207cbaf6a340e17114bd5e46d035`, `make gate-C03` passed the original 15 checks but the new request to `/api/risk` returned 503. The projection tried to display a history row as a current fact. The proposed `ci/inventory.json` retains all 123 prior checks.
+
+Schema `migrations/010c.sql`, both model manifests and index generation 1 are unchanged. Next, scope the fact query in `src/delaycue/domain/__init__.py` to the four R01 evidence sources and rerun `make gate-C03` to inspect the sample and source links.
+
+### 2 · Separate the current evidence from comparison history
+
+After restricting the current evidence to order, calendar, warehouse and shipment records, `make gate-C03` on `922b22454029f76b6186b89536740f094585e2b449f4519d2103f47d1e91f785` returned a card. The new test still failed because the order counted itself. The sample rose to 32 jobs, the median to 45.5 minutes and the preparation gap to 20.5 minutes.
+
+The comparison query in `src/delaycue/domain/__init__.py` now excludes the current shipment by ID. At `ae4aa44dd5e71f39668fd4280fb7e1480b03b39a6f4653a3e25d92bc143e444a`, `make gate-C03` passed all 16 checks and the 12 web tests. The sample stayed at 31, the median at 45 minutes and slack at −20 minutes. The warehouse link worked and the history row was unavailable through the fact endpoint in either company. `make test-static` checked 28 files with zero policy findings and three reviewed exceptions. Schema `010c`, both model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and compare the coverage and report digests in `build/reports/`.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 124 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `8651443249de43b9b79ce6496e5ba7b7` covered `ae4aa44dd5e71f39668fd4280fb7e1480b03b39a6f4653a3e25d92bc143e444a`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 4 comparisons.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

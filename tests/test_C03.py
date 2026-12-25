@@ -164,3 +164,32 @@ def test_shipment_evidence_after_cutoff(handoff, missed, status, label):
         with admin.begin() as c:
             sql(c, "update company set clock=:at,sync_at=:at where tenant='a'", at=BASE)
             sql(c, "delete from fact where tenant='a' and id=:id", id=revision)
+
+
+@pytest.mark.suite("time-integrity")
+def test_current_shipment_is_not_its_own_comparable():
+    lead = browser("a-lead")
+    before = lead.get("/api/risk").json()
+    assert before["sample"] == 31
+    warehouse = next(f for f in before["facts"] if f["source"] == "Warehouse")
+    # A completion linked to this order matches the site, service and stage.
+    with admin.begin() as c:
+        completion = sql(c, """
+            insert into fact(tenant,entity,source,revision,event,received,watermark,payload)
+            select tenant,id,'Completed',1,:at,:at,:at,cast(:payload as jsonb)
+            from shipment where tenant='a' and number='4821'
+            returning id
+        """, at=BASE - timedelta(minutes=1),
+             payload='{"minutes":90,"stage":"unpicked","service":"ground","site":"Newark"}').scalar_one()
+    try:
+        response = lead.get("/api/risk")
+        assert response.status_code == 200
+        risk = response.json()
+        assert (risk["sample"], risk["prep"], risk["slack"]) == (31, 45, -20)
+        assert risk == before
+        assert lead.get(f"/api/facts/{warehouse['id']}").json() == warehouse
+        assert lead.get(f"/api/facts/{completion}").status_code == 404
+        assert browser("b-lead").get(f"/api/facts/{completion}").status_code == 404
+    finally:
+        with admin.begin() as c:
+            sql(c, "delete from fact where tenant='a' and id=:id", id=completion)

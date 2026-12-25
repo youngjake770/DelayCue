@@ -69,8 +69,13 @@ def project(c,at=None)->Risk:
     site,now,sync=sql(c,"select site,clock,sync_at from company").one()
     at=at or now
     id=sql(c,"select id from shipment where number='4821'").scalar_one()
-    rows=sql(c,"""select distinct on (source) source,id,event,received,payload from fact where entity=:id and received<=:at
-      and event<=:at order by source,revision desc""",at=at,id=id).mappings().all()
+    rows = sql(c, """
+        select distinct on (source) source,id,event,received,payload
+        from fact
+        where entity=:id and received<=:at and event<=:at
+          and source in ('Order','Carrier calendar','Warehouse','Shipment')
+        order by source,revision desc
+    """, at=at, id=id).mappings().all()
     by={r["source"]:r['payload'] for r in rows}
     order=by.get("Order",{})
     calendar=by['Carrier calendar']
@@ -85,12 +90,12 @@ def project(c,at=None)->Risk:
         from (
             select distinct on (entity) entity, event, payload
             from fact
-            where source='Completed' and received < :at
+            where source='Completed' and entity <> :id and received < :at
             order by entity, revision desc
         ) history
         where event >= :lo and payload->>'stage'=:p
           and payload->>'service'=:s and payload->>'site'=:site
-    """, at=at, lo=at - timedelta(days=policy.history_days), site=site,
+    """, id=id, at=at, lo=at - timedelta(days=policy.history_days), site=site,
          p=warehouse.get("picking"), s=warehouse.get("service")).scalars().all()
     handoff = datetime.fromisoformat(shipment["handoff"]) if shipment.get("handoff") else None
     missed = shipment.get("missed", False)
