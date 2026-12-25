@@ -101,6 +101,7 @@
   "tests/test_C11.py::test_independent_exercise_remains_unverified": "handoff-evidence",
   "tests/test_C11.py::test_late_help_cannot_replace_current_handoff": "browser-journey",
   "tests/test_C11.py::test_manual_handoff_preserves_latest_check_and_deadline": "browser-journey",
+  "tests/test_C11.py::test_mobile_inbox_keeps_returned_focus_in_view": "accessible-layout",
   "tests/test_C11.py::test_offline_recovery": "accessible-layout",
   "tests/test_C11.py::test_outcome_refresh_reloads_case_evidence": "browser-journey",
   "tests/test_C11.py::test_owner_filter_survives_last_case_handoff": "browser-journey",

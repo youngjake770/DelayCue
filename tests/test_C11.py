@@ -523,3 +523,41 @@ def test_late_help_cannot_replace_current_handoff(request):
         assert note in draft.input_value()
         expect(amy.get_by_role("region", name="Support answer")).to_have_count(0)
         assert not errors
+
+
+@pytest.mark.suite("accessible-layout")
+def test_mobile_inbox_keeps_returned_focus_in_view(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    with live() as chrome:
+        page = chrome.new_page(viewport={"width": 683, "height": 384}, has_touch=True)
+        errors = []
+        page.on("pageerror", lambda error: errors.append(type(error).__name__))
+        page.goto(ORIGIN)
+        back = _button(page, "Risk inbox")
+        back.tap()
+        _report(page, "5302")
+        heading = page.locator("#decision")
+        expect(heading).to_be_focused()
+        page.keyboard.press("Escape")
+        entry = page.get_by_role("button").filter(has_text="Order #5302")
+        expect(entry).to_be_focused()
+        expect(entry).to_have_attribute("aria-expanded", "false")
+        expect(entry).to_be_in_viewport(ratio=1)
+
+        page.keyboard.press("Enter")
+        expect(heading).to_be_focused()
+        back.tap()
+        expect(entry).to_be_focused()
+        expect(entry).to_be_in_viewport(ratio=1)
+
+        page.keyboard.press("Tab")
+        report = _button(page, "Report a delivery issue")
+        expect(report).to_be_focused()
+        page.keyboard.press("Enter")
+        expect(heading).to_have_text("Report a delivery issue")
+        expect(heading).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(report).to_be_focused()
+        expect(report).to_be_in_viewport(ratio=1)
+        assert not errors

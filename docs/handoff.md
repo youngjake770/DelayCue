@@ -82,7 +82,7 @@ For a June 16 calendar revision at 20:00 UTC, the source record used to say 8 PM
 
 A corrected completion date could leave an obsolete job in the warehouse estimate. The [pickup projection](../src/delaycue/domain/__init__.py) now uses the latest known revision before it checks the 56-day window. The [boundary example](milestones/C03.md) shows the change from 31 to 30 comparables and then to the approved fallback at 29. The other company retains its own 31 records.
 
-Escape now closes a reported delivery case and returns focus to its inbox entry. Enter reopens the same case and focuses its heading. The [keyboard walkthrough](milestones/C11.md) covers both steps. The local browser tests used a freshly built frontend. The [Compose record](compose.md) describes the previous image. Rebuild that image to see these changes in Compose.
+Escape now closes a reported delivery case and returns focus to its inbox entry. Enter reopens the same case and focuses its heading. The [landscape walkthrough](milestones/C11.md#return-to-the-inbox-in-landscape) also checks that the focused control is fully on screen after closing a case or report form. The local browser tests used a freshly built frontend. The [Compose record](compose.md) describes the previous image. Rebuild that image to see these changes in Compose.
 
 ## Community reports
 
@@ -90,10 +90,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **122 passed checks in 37 suites**, with zero failures or skips, on `030e6fb2624228187bb15e95a4242ea1766eb02e001691cdd8926a3f05c2ed47`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 119 tests and adds three case refresh regressions. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **123 passed checks in 37 suites**, with zero failures or skips, on `aafd6ea054c840179b0a6cdbea4184ed831315bcf617c68d8c60486970fc3846`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 122 tests and adds a landscape focus regression. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 76.2 seconds and 35.4 process CPU seconds on x86_64. The process peak of 1,012 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 236 ms for text, 338 ms for hybrid search and 806 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 66.9 seconds and 30.0 process CPU seconds on x86_64. The process peak of 1,012 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 229 ms for text, 323 ms for hybrid search and 665 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the owner filter run, 17 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Compared with the case draft run, 16 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

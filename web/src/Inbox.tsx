@@ -127,8 +127,8 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
   // The form and the replacement case share a heading ID. Focus only after the swap.
   useLayoutEffect(() => {
     if (!view.focusId) return
-    document.getElementById(view.focusId)?.focus({preventScroll:true})
-    if (view.selected || window.matchMedia("(max-width: 900px)").matches) window.scrollTo(0,0)
+    if (view.selected) window.scrollTo(0,0)
+    document.getElementById(view.focusId)?.focus()
   }, [view])
   function update(next: Case) {
     setItems(current=>[next,...current.filter(item=>item.id !== next.id)])

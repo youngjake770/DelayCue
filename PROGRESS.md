@@ -531,3 +531,23 @@ The help request now records which case revision and warehouse clock were curren
 `python3 tools/delaycue_steps.py verify C12` passed 122 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `0b8a0e8252d24e8c8c8e702223f39845` covered `030e6fb2624228187bb15e95a4242ea1766eb02e001691cdd8926a3f05c2ed47`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 17 comparisons.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 visible focus on return to the inbox
+
+### 1 · Reproduce the landscape failure
+
+At `09047650fe9ee15b08636093ad8b3e10c00615cda854723ebf0faa94e77cbf19`, `make gate-C11` passed the 14 existing checks. The new check in `tests/test_C11.py` failed in a 683 × 384 viewport. Pressing Escape after reporting #5302 focused its collapsed inbox entry, but the visible fraction was zero. The proposed `ci/inventory.json` retains all 122 prior tests.
+
+Schema `migrations/010c.sql`, both local model manifests and index generation 1 are unchanged. Next, correct return scrolling in `web/src/Inbox.tsx`, rebuild and run `make gate-C11` and `make test-static`.
+
+### 2 · Let focus bring the inbox control into view
+
+`web/src/Inbox.tsx` scrolls to the top when a case or report opens. Returning to the list now lets the browser scroll to the focused control. On `aafd6ea054c840179b0a6cdbea4184ed831315bcf617c68d8c60486970fc3846`, Escape and the touch back button both returned to the fully visible #5302 entry. Enter reopened the case, and closing a new report returned to its fully visible button.
+
+The rebuilt client passed all 15 checks in `make gate-C11` and all 12 web tests. `make test-static` checked 28 files, found zero policy issues and confirmed the three documented warnings. Schema `010c`, both model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and check `build/reports/manifest.json`.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 123 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `705e5c6a1a7f48a9965cbeb740a21d12` covered `aafd6ea054c840179b0a6cdbea4184ed831315bcf617c68d8c60486970fc3846`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 16 comparisons.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
