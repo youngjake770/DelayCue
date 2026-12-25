@@ -735,3 +735,23 @@ On `dd4d5adddedef32d32672aab0aa4bf0d535442c82c91de994482213dae4200f0`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 133 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `22de5a44648143f6acb2b9ce185718ca` covered `dd4d5adddedef32d32672aab0aa4bf0d535442c82c91de994482213dae4200f0`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 14 of 288 comparisons with the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 Escape during text composition
+
+### 1 · Reproduce lost drafts
+
+On `d554cd4c2c26b8806b90c0f8dba7e3ba9af6c3dee2161023ae78d00dfcc38ac9`, `make gate-C11` passed all 22 existing checks. Both new cases in `tests/test_C11.py` failed. A synthetic Escape keydown marked as composing closed the pickup question and the unsent delivery report. Both fields disappeared before the focus check. The proposed `ci/inventory.json` retains all 133 prior tests.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, share the delivery case Escape handler in `web/src/Case.tsx` and `web/src/Pickup.tsx`, rebuild and rerun `make gate-C11`.
+
+### 2 · Keep Escape available to the text field
+
+The report form and pickup case now use the delivery case handler. It leaves the field open when the key event is marked as composing or a control has already handled Escape. Both drafts retained their values and focus. An ordinary Escape closed each panel and returned focus to its inbox control.
+
+On `4979d91a8bc1fb856bbded63daf8411e6b8a708d754b2c1abac56921e851f5b6`, `make gate-C11` passed all 24 checks and 12 web tests. `make test-static` checked 28 files with zero policy findings and three reviewed exceptions. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and review `build/reports/` before archiving.
+
+### 3 · Verify keyboard behavior and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 135 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `7034c9958bc5442f83859ab42f40a891` covered `4979d91a8bc1fb856bbded63daf8411e6b8a708d754b2c1abac56921e851f5b6`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 7 of 288 comparisons with the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

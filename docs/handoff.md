@@ -100,7 +100,7 @@ For a June 16 calendar revision at 20:00 UTC, the source record used to say 8 PM
 
 A corrected completion date could leave an obsolete job in the warehouse estimate. The [pickup projection](../src/delaycue/domain/__init__.py) now uses the latest known revision before it checks the 56-day window. The [boundary example](milestones/C03.md) shows the change from 31 to 30 comparables and then to the approved fallback at 29. The other company retains its own 31 records.
 
-Escape now closes a reported delivery case and returns focus to its inbox entry. Enter reopens the same case and focuses its heading. The [landscape walkthrough](milestones/C11.md#return-to-the-inbox-in-landscape) also checks that the focused control is fully on screen after closing a case or report form. The local browser tests used a freshly built frontend. The [Compose record](compose.md) describes the previous image. Rebuild that image to see these changes in Compose.
+If you press Escape to [cancel text composition](milestones/C11.md#cancel-text-composition), the pickup case or delivery report keeps your draft. Outside composition, an unhandled Escape closes the panel and returns focus to its inbox control. On a case entry, Enter reopens the case and focuses its heading. The [landscape walkthrough](milestones/C11.md#return-to-the-inbox-in-landscape) also checks that the focused control is fully on screen after closing a case or report form. The local browser tests used a freshly built frontend. The [Compose record](compose.md) describes the previous image. Rebuild that image to see these changes in Compose.
 
 ## Community reports
 
@@ -108,10 +108,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **133 passed checks in 37 suites**, with zero failures or skips, on `dd4d5adddedef32d32672aab0aa4bf0d535442c82c91de994482213dae4200f0`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 132 tests and adds a check for queue and removal alerts. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **135 passed checks in 37 suites**, with zero failures or skips, on `4979d91a8bc1fb856bbded63daf8411e6b8a708d754b2c1abac56921e851f5b6`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 133 tests and adds two checks for Escape during composition. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 69.3 seconds and 33.0 process CPU seconds on x86_64. The process peak of 1,009.1 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 239 ms for text, 333 ms for hybrid search and 705 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 64.8 seconds and 30.1 process CPU seconds on x86_64. The process peak of 1,049.6 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 220 ms for text, 266 ms for hybrid search and 649 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Search rank changed in 14 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Search rank changed in 7 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

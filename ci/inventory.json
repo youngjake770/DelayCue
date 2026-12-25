@@ -101,6 +101,8 @@
   "tests/test_C11.py::test_auditor_refresh_updates_clock_and_timeline": "browser-journey",
   "tests/test_C11.py::test_case_editor_closes_after_reassignment": "browser-journey",
   "tests/test_C11.py::test_employee_review_reuse_and_withdrawal": "browser-journey",
+  "tests/test_C11.py::test_escape_preserves_composing_draft[pickup]": "accessible-layout",
+  "tests/test_C11.py::test_escape_preserves_composing_draft[report]": "accessible-layout",
   "tests/test_C11.py::test_handoff_after_help_preserves_confirmed_result": "browser-journey",
   "tests/test_C11.py::test_handoff_draft_requires_current_case": "browser-journey",
   "tests/test_C11.py::test_independent_exercise_remains_unverified": "handoff-evidence",

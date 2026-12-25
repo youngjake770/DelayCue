@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react"
 import { ArrowLeft, ArrowRight, ChartNoAxesGantt, ChevronRight, CircleCheck, CircleHelp, CircleMinus, CircleX, ClipboardCheck, Database, GitCompareArrows, TriangleAlert, Truck, Warehouse, X } from "lucide-react"
 import type { Risk, Session } from "./api"
+import { closeOnEscape } from "./Case"
 import { date, et, forecastMinutes, headline, order, slackLabel } from "./format"
 
 const statuses = {
@@ -86,9 +87,7 @@ function Sources({r}: {r:Risk}) {
 export function Pickup({r, user, close, restore, children}: {
   r: Risk, user: Session, close:()=>void, restore?:()=>void, children?:ReactNode
 }) {
-  return <article className="panel case" aria-labelledby="decision" onKeyDown={e=> {
-    if (e.key === "Escape") close()
-  }}>
+  return <article className="panel case" aria-labelledby="decision" onKeyDown={closeOnEscape(close)}>
     <div className="case-bar">
       <button className="plain back" onClick={close}><ArrowLeft size={18} aria-hidden/>Risk inbox</button>
       <span className="order"><Truck size={20} aria-hidden/>{order(r.number)}</span>

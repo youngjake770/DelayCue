@@ -195,6 +195,10 @@ The [C11 regression](../tests/test_C11.py#L805-L854) caught a download with only
 
 The [C10 regression](../tests/purge.py#L141-L174) reproduced an overdue removal alert after a timer job reached its review deadline with no late purge. After the fix, Operations showed zero removal alerts for the timer and one after a purge finished a minute late. Both events remained in Audit. Repeating cleanup kept the count at one and the other company saw zero. All 13 checks in `make gate-C10` passed locally.
 
+## Escape during text composition
+
+Both [C11 checks](../tests/test_C11.py#L857-L889) first lost the draft when a synthetic Escape keydown marked as composing closed the pickup case or delivery report. After the fix, both fields retained focus and text during composition and when the field had already handled Escape. An ordinary Escape returned focus to the corresponding inbox control. All 24 checks in `make gate-C11` passed. [Native input method testing](milestones/C11.md#cancel-text-composition) remains pending.
+
 ## Separate assurance status
 
 | Check | Status | Command or reference | Consequence |
@@ -208,13 +212,13 @@ The [C10 regression](../tests/purge.py#L141-L174) reproduced an overdue removal 
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `dd4d5adddedef32d32672aab0aa4bf0d535442c82c91de994482213dae4200f0` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `4979d91a8bc1fb856bbded63daf8411e6b8a708d754b2c1abac56921e851f5b6` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
-access-withdrawal (6) · accessible-layout (4) · browser-journey (17) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (3) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (3) · usage-accounting (2) · withdrawal (2)
+access-withdrawal (6) · accessible-layout (6) · browser-journey (17) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (3) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (3) · usage-accounting (2) · withdrawal (2)
 
 ## Final candidate
 
-**133 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+**135 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
 
 | Milestone | Tests on final candidate | Demonstrated behavior |
 |---|---:|---|
@@ -228,7 +232,7 @@ access-withdrawal (6) · accessible-layout (4) · browser-journey (17) · case-l
 | C08 | 11 | Validated local wording, refusals and mid-answer checks |
 | C09 | 8 | Preserved original freeze, paired security replay and escalation safety |
 | C10 | 13 | Timed removal, separate queue and purge alerts, closed command selection and isolated restore |
-| C11 | 22 | Lexical journey, withdrawal after publication, review queue refresh and retry, visible focus on return, draft recovery, manual and assisted handoffs, keyboard assignment, reassignment, late replies, owner filters, warehouse sync in Operations, checklist outcome exports, clock, outcome and audit refresh, responsive UI and operator protocol |
+| C11 | 24 | Lexical journey, text composition, withdrawal after publication, review queue refresh and retry, visible focus on return, draft recovery, manual and assisted handoffs, keyboard assignment, reassignment, late replies, owner filters, warehouse sync in Operations, checklist outcome exports, clock, outcome and audit refresh, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `22de5a44648143f6acb2b9ce185718ca`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `7034c9958bc5442f83859ab42f40a891`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

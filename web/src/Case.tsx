@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from "react"
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react"
 import { ArrowLeft, ArrowRight, CalendarClock, Check, ChevronRight, ClipboardList, History, LockKeyhole, MessageCircleQuestion, Package, Truck, UserRound, X } from "lucide-react"
 import { request, knowledge, type Rating, cases, type Case, type Session, type Action, type Answer, type ChatAction } from "./api"
 import { date, et, order } from "./format"
@@ -14,6 +14,12 @@ const targets = {
 
 function message(err: unknown) {
   return err instanceof Error ? err.message : "Could not save this change."
+}
+
+export function closeOnEscape(close:()=>void) {
+  return (e:KeyboardEvent) => {
+    if (e.key === "Escape" && !e.defaultPrevented && !e.nativeEvent.isComposing) close()
+  }
 }
 
 export function ReportForm({user, done, close, refreshing, refreshError, retry}: {
@@ -35,7 +41,7 @@ export function ReportForm({user, done, close, refreshing, refreshError, retry}:
     } catch (err) { setError(message(err)) }
     finally { setBusy(false) }
   }
-  return <section className="panel case" onKeyDown={e=> {if (e.key === "Escape") close()}}>
+  return <section className="panel case" onKeyDown={closeOnEscape(close)}>
     <div className="case-bar"><button className="plain" onClick={close}><ArrowLeft size={18} aria-hidden/>Risk inbox</button></div>
     <form className="case-content fields" onSubmit={submit}>
       <h2 id="decision" tabIndex={-1}>Report a delivery issue</h2>
@@ -283,9 +289,7 @@ export function Workflow({c,user,update}:Props) {
 }
 
 export function Delivery({c,user,update,close}: Props & {close:()=>void}) {
-  return <article className="panel case" aria-labelledby="decision" onKeyDown={e => {
-    if (e.key === "Escape" && !e.defaultPrevented && !e.nativeEvent.isComposing) close()
-  }}>
+  return <article className="panel case" aria-labelledby="decision" onKeyDown={closeOnEscape(close)}>
     <div className="case-bar">
       <button className="plain back" onClick={close}><ArrowLeft size={18} aria-hidden/>Risk inbox</button>
       <span className="order"><Truck size={20} aria-hidden/>{order(c.number)}</span>

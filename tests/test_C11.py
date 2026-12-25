@@ -852,3 +852,38 @@ def test_performance_export_requires_reportable_outcomes(request):
         assert len(rows) == 1 and rows[0]["attempts"] == rows[0]["displayed"] == "5"
         assert "eligible" not in rows[0]
         assert not errors
+
+
+@pytest.mark.suite("accessible-layout")
+@pytest.mark.parametrize("view", ["pickup", "report"])
+def test_escape_preserves_composing_draft(request, view):
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        page = _session(chrome, errors, "lead")
+        if view == "pickup":
+            entry = page.get_by_role("button").filter(has_text="Order #4821")
+            field = page.get_by_label("Question for delivery support")
+        else:
+            entry = _button(page, "Report a delivery issue")
+            entry.click()
+            field = page.get_by_label("What went wrong?")
+
+        draft = "Waiting for a second scan"
+        field.fill(draft)
+        # Escape belongs to the input method while it is composing text.
+        field.dispatch_event("keydown", {"key": "Escape", "isComposing": True})
+        expect(field).to_be_focused()
+        expect(field).to_have_value(draft)
+
+        # A field that already handled Escape must also keep its draft.
+        field.evaluate("el => el.addEventListener('keydown', e => e.preventDefault(), {once:true})")
+        page.keyboard.press("Escape")
+        expect(field).to_be_focused()
+        expect(field).to_have_value(draft)
+
+        page.keyboard.press("Escape")
+        expect(field).to_have_count(0)
+        expect(entry).to_be_focused()
+        assert not errors

@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "dd4d5adddedef32d32672aab0aa4bf0d535442c82c91de994482213dae4200f0",
-  "run_id": "22de5a44648143f6acb2b9ce185718ca",
+  "revision": "4979d91a8bc1fb856bbded63daf8411e6b8a708d754b2c1abac56921e851f5b6",
+  "run_id": "7034c9958bc5442f83859ab42f40a891",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -9,7 +9,7 @@
       "skipped": 0
     },
     "accessible-layout": {
-      "passed": 4,
+      "passed": 6,
       "failed": 0,
       "skipped": 0
     },
@@ -664,6 +664,14 @@
     },
     "tests/test_C11.py::test_performance_export_requires_reportable_outcomes": {
       "suite": "browser-journey",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_escape_preserves_composing_draft[pickup]": {
+      "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_escape_preserves_composing_draft[report]": {
+      "suite": "accessible-layout",
       "status": "passed"
     },
     "tests/test_C12.py::test_signed_static_findings_errors_and_partial_coverage": {
