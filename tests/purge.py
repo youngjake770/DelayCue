@@ -136,3 +136,39 @@ def test_pending_and_expired_records_are_minimized():
         assert not sql(c,"select count(*) from incident where id=:i", i=second["id"]).scalar()
         assert not sql(c,"select count(*) from submission where fix<>''").scalar()
         assert not sql(c,"select count(*) from audit where action='old.test'").scalar()
+
+
+@pytest.mark.suite("timed-purge")
+def test_operations_separates_queue_and_removal_alerts():
+    reset_database()
+    _, _, eng, _, _, item = publish()
+
+    def operations(client):
+        response = client.get("/api/operations")
+        assert response.is_success
+        return response.json()
+
+    # Age the failed timer for Ben's report past the dead-letter review deadline.
+    with admin.begin() as c:
+        sql(c, """update dc_job set state='dead', attempts=3, created=now()-interval '25 hours'
+                  where tenant='a' and kind='timer' and actor='a-ben' returning ref""").one()
+    assert operations(eng)["dead"] == 1
+    with worker.begin() as c:
+        maintain(c)
+    events = [row["action"] for row in eng.get("/api/audit").json()]
+    assert events.count("queue.overdue") == 1 and "purge.overdue" not in events
+    report = operations(eng)
+    assert report["dead"] == 0
+    assert report["overdue"] == 0
+
+    # A real five-minute removal deadline is then missed by one minute.
+    assert review_item(eng, item, "revoke")["status"] == "revoked"
+    with admin.begin() as c:
+        sql(c, "update company set clock=clock+interval '6 minutes' where tenant='a'")
+    with worker.begin() as c:
+        maintain(c)
+        maintain(c)
+    events = [row["action"] for row in eng.get("/api/audit").json()]
+    assert events.count("queue.overdue") == events.count("purge.overdue") == 1
+    assert operations(eng)["overdue"] == 1
+    assert operations(browser("b-eng"))["overdue"] == 0

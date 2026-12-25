@@ -90,6 +90,7 @@
   "tests/test_C10.py::test_engineering_demotion_invalidates_exports_and_pending_service_grants": "access-withdrawal",
   "tests/test_C10.py::test_member_removed_during_open_transaction_preserves_others_guidance": "access-withdrawal",
   "tests/test_C10.py::test_observed_removal_with_stale_lease_and_overdue_alert": "timed-purge",
+  "tests/test_C10.py::test_operations_separates_queue_and_removal_alerts": "timed-purge",
   "tests/test_C10.py::test_pending_and_expired_records_are_minimized": "timed-purge",
   "tests/test_C10.py::test_recovery_command_selector_is_closed": "restore-replay",
   "tests/test_C10.py::test_recovery_process_uses_private_runner": "restore-replay",

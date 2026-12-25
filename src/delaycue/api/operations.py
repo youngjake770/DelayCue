@@ -42,7 +42,7 @@ def operations(request:Request)->Readiness:
             if available():generation="Local AI ready"
         withheld,latency=sql(c,"select count(*) filter(where result='withheld'),percentile_cont(0.95) within group(order by duration_ms) from inference_trace").one()
         errors=sql(c,"select count(*) from runtime_error").scalar()
-        overdue=sql(c,"select count(*) from audit where reason ilike '%overdue%' or action ilike '%overdue%'").scalar()
+        overdue=sql(c,"select count(*) from audit where action='purge.overdue'").scalar()
         return Readiness(abstentions=withheld,p95_ms=latency,errors=errors,overdue=overdue,configured=configured,enabled=enabled,search="Hybrid search" if vector else "Text search only",
            generation=generation,approved=len(ids),pending=pending,worker=bool(heartbeat),lag_minutes=u.age,
            queue_age_seconds=age,retries=retries,dead=dead)

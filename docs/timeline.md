@@ -2,7 +2,7 @@
 
 **24–25 December 2026 · Local verification with synthetic data**
 
-The final regression passed **132 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
+The final regression passed **133 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
 
 ## Milestone guides and receipts
 
@@ -19,12 +19,12 @@ Select a milestone number for a worked example with source and test links. Selec
 | [C07](milestones/C07.md) · [receipt](evidence/core/C07.json) | 16:42:32 | MiniLM and pgvector found an approved procedure for a paraphrase while excluding a closer match from another company. | 9 | 10 |
 | [C08](milestones/C08.md) · [receipt](evidence/core/C08.json) | 16:46:03 | The server validated local model output and checked access again before showing a cited answer. | 11 | 11 |
 | [C09](milestones/C09.md) · [receipt](evidence/core/C09.json) | 16:51:49 | The [paired evaluation](results.md) kept text search as the default because the hybrid advantage could be zero. | 7 | 8 |
-| [C10](milestones/C10.md) · [receipt](evidence/core/C10.json) | 16:55:56 | Withdrawal blocked access before cleanup. The [restore drill](recovery.md) required replaying revocations before reopening access. | 10 | 12 |
+| [C10](milestones/C10.md) · [receipt](evidence/core/C10.json) | 16:55:56 | Withdrawal blocked access before cleanup. The [restore drill](recovery.md) required replaying revocations before reopening access. | 10 | 13 |
 | [C11](milestones/C11.md) · [receipt](evidence/core/C11.json) | 17:00:19 | Separate sessions exercised the [review queue](milestones/C11.md#refresh-the-review-queue), recovery after a case read failed and [withdrawal after publication](milestones/C11.md#check-status-before-withdrawing-a-fix). The [handoff after help](milestones/C11.md#hand-off-after-asking-for-help) kept the confirmed result. [Layout checks](gallery.md) covered six widths, [keyboard assignment](milestones/C11.md#assign-a-case-by-keyboard), touch and [focus on return](milestones/C11.md#return-to-the-inbox-in-landscape). | 4 | 22 |
-| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 08:46:32 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
-| **All milestones** | | **Python tests** | **95** | **132** |
+| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 09:13:19 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
+| **All milestones** | | **Python tests** | **95** | **133** |
 
-The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 132 tests, including 14 specific to C12.
+The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 133 tests, including 14 specific to C12.
 
 ## C12 security review
 

@@ -715,3 +715,23 @@ On the rebuilt source `d45d8229215dff425351be389b71a2db2055a6b57f5c26cdcfc4aa52b
 `python3 tools/delaycue_steps.py verify C12` passed 132 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `77b408e6bac841288947968096f7be11` covered `d45d8229215dff425351be389b71a2db2055a6b57f5c26cdcfc4aa52b2c0fe3b`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 7 of 288 comparisons with the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C10 removal alerts
+
+### 1 · Reproduce a false removal alert
+
+On `25afe903d1102ed5afd41f01ce5640ba62501b406bb5964018e30c2ace2c4dae`, `make gate-C10` passed the 12 existing checks. The new test in `tests/purge.py` aged a failed timer job past the 24-hour deadline. The worker logged one `queue.overdue` event and no `purge.overdue` event. Operations still showed an overdue removal, failing the new check. The proposed `ci/inventory.json` preserves the 132 existing tests.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, count the removal event in `src/delaycue/api/operations.py` and run `make gate-C10` and `make test-static`.
+
+### 2 · Count late removals separately from queue alerts
+
+In `src/delaycue/api/operations.py`, the count now uses the exact `purge.overdue` audit action. In `tests/purge.py`, an expired timer left the removal count at zero. Cleanup six simulated minutes after revocation produced one removal alert. Repeating maintenance preserved that count. The queue alert remained in the audit log and the other company saw zero removal alerts.
+
+On `dd4d5adddedef32d32672aab0aa4bf0d535442c82c91de994482213dae4200f0`, `make gate-C10` passed all 13 checks. `make test-static` checked 28 files with zero policy findings and three reviewed exceptions. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before archiving.
+
+### 3 · Verify the removal alert count and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 133 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `22de5a44648143f6acb2b9ce185718ca` covered `dd4d5adddedef32d32672aab0aa4bf0d535442c82c91de994482213dae4200f0`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 14 of 288 comparisons with the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "d45d8229215dff425351be389b71a2db2055a6b57f5c26cdcfc4aa52b2c0fe3b",
-  "run_id": "77b408e6bac841288947968096f7be11",
+  "revision": "dd4d5adddedef32d32672aab0aa4bf0d535442c82c91de994482213dae4200f0",
+  "run_id": "22de5a44648143f6acb2b9ce185718ca",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -174,7 +174,7 @@
       "skipped": 0
     },
     "timed-purge": {
-      "passed": 2,
+      "passed": 3,
       "failed": 0,
       "skipped": 0
     },
@@ -543,6 +543,10 @@
       "status": "passed"
     },
     "tests/test_C10.py::test_pending_and_expired_records_are_minimized": {
+      "suite": "timed-purge",
+      "status": "passed"
+    },
+    "tests/test_C10.py::test_operations_separates_queue_and_removal_alerts": {
       "suite": "timed-purge",
       "status": "passed"
     },
