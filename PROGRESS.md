@@ -509,3 +509,25 @@ On `804b9af537eca6ae97b595d0398bcda402e53601e4b38012dfd4bd1134f45af1`, the rebui
 `python3 tools/delaycue_steps.py verify C12` passed 119 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `7faf5749cb234921847c1e9cdb179e53` covered `804b9af537eca6ae97b595d0398bcda402e53601e4b38012dfd4bd1134f45af1`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 3 comparisons.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 case drafts after refresh
+
+### 1 · Reproduce stale case actions
+
+Two sessions opened a synthetic delivery report. A lead added a check while Amy edited the handoff summary. After refresh the send button stayed enabled on the old draft. In a second case the resolution editor remained visible after reassignment to Ben. The first run at `08c43c5020520313a601e19880194cf637f7e3599a97a44fe77bf5d07564eff1` also exposed an ambiguous timeline selector in the new test. After targeting the disclosure directly, `make gate-C11` on `4de3ed9c3e3b6cfdce9efdac4f37274ddcb893927fcfea5ba1604a996a498885` failed both new checks in `tests/test_C11.py` and passed the other 11. The proposed `ci/inventory.json` retains all 119 existing checks.
+
+Schema `migrations/010c.sql`, both model manifests and index generation 1 are unchanged. Next, bind case action drafts to the revision in `web/src/Case.tsx`, rebuild and run `make gate-C11` and `make test-static`.
+
+### 2 · Keep drafts tied to the case
+
+`web/src/Case.tsx` now records the revision when an action opens. An unchanged refresh keeps edits. A later revision leaves the old text available to copy while blocking submission. Reassignment removes the editor for the former owner. At `5875116512c0a0d427d31f4af34d1b8f5d1fc8e36477c05f5613dd65f4e82470`, `make gate-C11` passed 13 checks and 12 web tests. `make test-static` found zero policy issues and confirmed the three documented warnings.
+
+One timing issue remained. The third new check in `tests/test_C11.py` delayed a real local help response until after a lead saved a check and Amy refreshed. On `6c1a90f87581cdedb4c89fac34d4e3f4a491e1b260364446deddea99b5e732b8`, 13 checks passed and the new one failed. The draft still said “none confirmed.” Schema `010c`, both model manifests and index generation 1 are unchanged. Next, discard obsolete replies in `web/src/Case.tsx`, rebuild and repeat both checks.
+
+The help request now records which case revision and warehouse clock were current when it started. A refresh that changes either invalidates the pending reply. On `030e6fb2624228187bb15e95a4242ea1766eb02e001691cdd8926a3f05c2ed47`, the rebuilt client passed all 14 checks in `make gate-C11` and all 12 web tests. `make test-static` verified 28 files, zero policy findings and the same three documented exceptions. Schema `010c`, both model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/manifest.json`.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 122 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `0b8a0e8252d24e8c8c8e702223f39845` covered `030e6fb2624228187bb15e95a4242ea1766eb02e001691cdd8926a3f05c2ed47`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 17 comparisons.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

@@ -398,6 +398,80 @@ def test_owner_filter_survives_last_case_handoff(request):
         assert not errors
 
 
+@pytest.mark.suite("browser-journey")
+def test_handoff_draft_requires_current_case(request):
+    from support import browser
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    lead = browser("a-lead")
+    errors = []
+    with live() as chrome:
+        amy = _session(chrome, errors, "amy")
+        case_id = _report(amy, "5302")
+        path = f"/api/cases/{case_id}/action"
+        writes = []
+        amy.on("request", lambda req: writes.append(req.method) if req.url == ORIGIN + path else None)
+        _button(amy, "Hand off").click()
+        draft = amy.get_by_label("Handoff summary")
+        edited = draft.input_value() + "\nPlease check with the carrier."
+        draft.fill(edited)
+        send = _button(amy, "Send to internal queue")
+        refresh = _button(amy, "Refresh")
+        with amy.expect_response("**/api/cases") as same:
+            refresh.click()
+        assert same.value.ok
+        expect(refresh).to_be_enabled()
+        expect(draft).to_have_value(edited)
+        expect(send).to_be_enabled()
+
+        note = "Lead checked the manifest and found one scan missing."
+        result = lead.post(path, json={"rev": 1, "action": "attempt", "text": note})
+        assert result.status_code == 200
+        amy.locator("summary").filter(has_text="Case timeline").click()
+        refresh.click()
+        expect(amy.get_by_text(note, exact=True)).to_be_visible()
+        expect(send).to_be_disabled()
+        expect(amy.get_by_role("alert")).to_contain_text("Case changed")
+        expect(draft).to_have_value(edited)
+        draft.evaluate("el => el.form.requestSubmit()")
+        _button(amy, "Hand off").click()
+        expect(draft).to_be_focused()
+        rebuilt = draft.input_value()
+        assert note in rebuilt and "3:40 PM ET" in rebuilt
+        assert not writes
+        with amy.expect_response(ORIGIN + path) as saved:
+            send.click()
+        assert saved.value.ok and writes == ["POST"]
+        assert saved.value.request.post_data_json["rev"] == result.json()["rev"]
+        assert saved.value.json()["events"][-1]["text"] == rebuilt
+        assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_case_editor_closes_after_reassignment(request):
+    from support import browser
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        amy = _session(chrome, errors, "amy")
+        case_id = _report(amy, "5302")
+        _button(amy, "Resolve").click()
+        draft = amy.get_by_label("How did you resolve it?")
+        draft.fill("Found the second scan on the manifest.")
+        assigned = browser("a-lead").post(f"/api/cases/{case_id}/action", json={
+            "rev": 1, "action": "assign", "text": "a-ben"})
+        assert assigned.status_code == 200
+        _button(amy, "Refresh").click()
+        expect(amy.get_by_role("article")).to_contain_text("Ben Reed")
+        expect(_button(amy, "Resolve")).to_have_count(0)
+        expect(draft).to_have_count(0)
+        expect(_button(amy, "Confirm resolve")).to_have_count(0)
+        assert not errors
+
+
 @pytest.mark.suite('handoff-evidence')
 def test_independent_exercise_remains_unverified():
     handoff=Path("docs/operator-exercise.md").read_text().lower()
@@ -406,3 +480,46 @@ def test_independent_exercise_remains_unverified():
     assert 'minutes saved' not in handoff
     for size in (390,768,1366,1440):
         assert Path(f'build/reports/inbox-{size}.png').stat().st_size>15000
+
+
+@pytest.mark.suite("browser-journey")
+def test_late_help_cannot_replace_current_handoff(request):
+    from support import browser
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        amy = _session(chrome, errors, "amy")
+        case_id = _report(amy, "5302")
+        # Hold only the delivery of the real, already decoded help response.
+        amy.evaluate("""() => {
+            const read = Response.prototype.json
+            Response.prototype.json = async function () {
+                const data = await read.call(this)
+                if (this.url.endsWith("/help")) {
+                    Response.prototype.json = read
+                    await new Promise(resolve => { window.releaseHelp = resolve })
+                }
+                return data
+            }
+        }""")
+        with amy.expect_response("**/help") as help_response:
+            _button(amy, "Ask for help").click()
+        assert help_response.value.ok
+        amy.wait_for_function("typeof window.releaseHelp === 'function'")
+        note = "Lead confirmed the second parcel is still at the dock."
+        assert note not in help_response.value.json()["summary"]
+        updated = browser("a-lead").post(f"/api/cases/{case_id}/action", json={
+            "rev": 1, "action": "attempt", "text": note})
+        assert updated.status_code == 200
+        amy.locator("summary").filter(has_text="Case timeline").click()
+        _button(amy, "Refresh").click()
+        expect(amy.get_by_text(note, exact=True)).to_be_visible()
+        amy.evaluate("window.releaseHelp()")
+        _button(amy, "Hand off").click()
+        draft = amy.get_by_label("Handoff summary")
+        expect(draft).to_be_focused()
+        assert note in draft.input_value()
+        expect(amy.get_by_role("region", name="Support answer")).to_have_count(0)
+        assert not errors

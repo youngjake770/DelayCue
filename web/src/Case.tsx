@@ -104,10 +104,13 @@ function Timeline({c}: {c: Case}) {
 }
 
 export function Workflow({c,user,update}:Props) {
-  const [choice,setChoice] = useState<Action>()
+  const [draft,setDraft] = useState<{action:Action, rev:number}>()
+  const choice = draft?.action
+  const stale = draft !== undefined && draft.rev !== c.rev
   const [text,setText] = useState("")
   const [question,setQuestion] = useState(c.issue)
   const [answer,setAnswer] = useState<Answer>()
+  const helpGeneration = useRef(0)
   const [error,setError] = useState("")
   const [status,setStatus] = useState("")
   const [busy,setBusy] = useState(false)
@@ -126,7 +129,7 @@ export function Workflow({c,user,update}:Props) {
   function save(action:Action, value:string) {
     void run(async () => {
       const next = await cases.action(c,action,value,user)
-      setChoice(undefined)
+      setDraft(undefined)
       setAnswer(undefined)
       setText("")
       setStatus(action === "resolve" ? "Employee-reported resolution saved." : "Case timeline updated.")
@@ -137,16 +140,20 @@ export function Workflow({c,user,update}:Props) {
     setAnswer(undefined)
     void run(async () => {
       const forget = action === "reset" || action === "forget"
+      const generation = helpGeneration.current
       const response = await cases.help(c,action,action === "ask" ? question : "",user)
       if (forget) {
         setQuestion(c.issue)
-        setChoice(undefined)
+        setDraft(undefined)
         setText("")
         setStatus("Private chat cleared. Confirmed case history remains.")
-      } else setAnswer(response)
+      } else if (generation === helpGeneration.current) setAnswer(response)
+      else setStatus("The case or warehouse evidence changed. Review the latest timeline.")
     })
   }
   useEffect(() => {
+    // A reply still in flight can otherwise seed a new handoff with an old summary.
+    helpGeneration.current++
     setAnswer(undefined)
   }, [c.rev,user.age,user.now])
   useEffect(() => {
@@ -192,7 +199,7 @@ export function Workflow({c,user,update}:Props) {
     const suggested = answer?.summary
     const initial = action === "handoff" ? (suggested && suggested.length <= actionLimit ? suggested : summary(c)) :
       action === "assign" ? user.identity[0]+"-lead" : ""
-    setChoice(action)
+    setDraft({action,rev:c.rev})
     setText(initial)
     requestAnimationFrame(() => actionInput.current?.focus())
   }
@@ -248,17 +255,21 @@ export function Workflow({c,user,update}:Props) {
       <div className="actions">{actions.map(action => <button key={action} disabled={busy} onClick={()=>
         instructions[action] || action === "assign" ? select(action) : save(action,"")}>{choices[action]}</button>)}</div>
     </details>}
-    {choice && <form className="fields edit" onSubmit={e=> {e.preventDefault();save(choice,text.trim())}}>
-      {choice === "assign" ? <label>Assign to<select value={text} onChange={e=>setText(e.target.value)}>
+    {!viewer && choice && (!closed || choice === "dispute") && <form className="fields edit" onSubmit={e=> {
+      e.preventDefault()
+      if (!stale) save(choice,text.trim())
+    }}>
+      {choice === "assign" ? <label>Assign to<select value={text} disabled={stale} onChange={e=>setText(e.target.value)}>
         {["lead","amy","ben"].map(id=><option key={id} value={user.identity[0]+"-"+id}>{operators[id]}</option>)}
       </select></label> :
       <label>{instructions[choice]}<textarea ref={actionInput} rows={choice === "handoff" ? 6 : 3}
-        value={text} onChange={e=>setText(e.target.value)} maxLength={actionLimit} required/></label>}
-      <p>This will be saved to the case timeline. Omit personal and tracking information.</p>
+        value={text} readOnly={stale} onChange={e=>setText(e.target.value)} maxLength={actionLimit} required/></label>}
+      {stale ? <p role="alert">Case changed. Review the timeline, then choose “{choices[choice]}” again to replace this draft.</p> :
+        <p>This will be saved to the case timeline. Omit personal and tracking information.</p>}
       <div className="actions">
-        <button className="primary" disabled={busy}>{choice === "handoff" ? "Send to internal queue" :
+        <button className="primary" disabled={busy || stale}>{choice === "handoff" ? "Send to internal queue" :
           choice === "attempt" ? "Save to case" : "Confirm " + choices[choice].toLowerCase()}</button>
-        <button type="button" onClick={()=>setChoice(undefined)}>Cancel</button>
+        <button type="button" onClick={()=>setDraft(undefined)}>Cancel</button>
       </div>
     </form>}
     {error && <p role="alert">{error}</p>}
