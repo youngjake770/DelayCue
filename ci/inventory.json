@@ -90,6 +90,8 @@
   "tests/test_C10.py::test_recovery_process_uses_private_runner": "restore-replay",
   "tests/test_C10.py::test_revoke_during_generation": "access-withdrawal",
   "tests/test_C10.py::test_worker_setting_alone_cannot_read": "access-withdrawal",
+  "tests/test_C11.py::test_auditor_refresh_recovers_only_in_same_workspace": "browser-journey",
+  "tests/test_C11.py::test_auditor_refresh_updates_clock_and_timeline": "browser-journey",
   "tests/test_C11.py::test_employee_review_reuse_and_withdrawal": "browser-journey",
   "tests/test_C11.py::test_independent_exercise_remains_unverified": "handoff-evidence",
   "tests/test_C11.py::test_manual_handoff_preserves_latest_check_and_deadline": "browser-journey",

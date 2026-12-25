@@ -277,6 +277,89 @@ def test_report_draft_survives_failed_inbox_refresh(request):
         assert submissions == ["POST"] and not errors
 
 
+@pytest.mark.suite("browser-journey")
+def test_auditor_refresh_updates_clock_and_timeline(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors, reads = [], []
+    with live() as chrome:
+        lead = _session(chrome, errors, "lead")
+        auditor = _session(chrome, errors, "audit")
+        refresh = _button(auditor, "Refresh")
+        toolbar = auditor.locator(".toolbar")
+        timeline = auditor.get_by_role("list")
+        expect(timeline).to_contain_text("/api/audit")
+        expect(timeline).not_to_contain_text("/api/clock")
+        expect(toolbar).to_contain_text("sync just now")
+        expect(toolbar).to_contain_text("3:35 PM ET")
+        auditor.on("request", lambda r: reads.append((r.method, r.url))
+                   if r.url.startswith(ORIGIN + "/api/") else None)
+
+        _button(lead, "+5 min").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup at risk in 20 minutes")
+        refresh.click()
+        expect(toolbar).to_contain_text("3:40 PM ET")
+        expect(toolbar).to_contain_text("sync 5 min ago")
+        expect(auditor.get_by_role("main")).to_contain_text("Newark · Jun 16, 2026, 3:40 PM ET")
+        expect(timeline).to_contain_text("/api/clock")
+
+        _button(lead, "Simulate stale feed").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup status unknown")
+        _button(auditor, "Refresh report").click()
+        expect(toolbar).to_contain_text("sync 55 min ago")
+        expect(timeline.get_by_text("/api/clock", exact=True)).to_have_count(2)
+
+        # A new event must appear even if the clock and feed age are unchanged.
+        _report(lead, "5302")
+        expect(timeline).not_to_contain_text("/api/report")
+        refresh.click()
+        expect(timeline).to_contain_text("/api/report")
+        expect(timeline).not_to_contain_text("One pickup scan missing")
+        expect(auditor.get_by_role("navigation", name="Evidence reports")).to_have_count(0)
+        assert reads == [("GET", ORIGIN + "/api/session"), ("GET", ORIGIN + "/api/audit")] * 3
+        assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_auditor_refresh_recovers_only_in_same_workspace(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    with live() as chrome:
+        context = chrome.new_context()
+        page = context.new_page()
+        errors, audit_reads = [], []
+        page.on("pageerror", lambda error: errors.append(type(error).__name__))
+        page.on("request", lambda r: audit_reads.append(r.method)
+                if r.url == ORIGIN + "/api/audit" else None)
+        page.goto(ORIGIN)
+        expect(page.locator("#decision")).to_be_visible()
+        page.get_by_label("Signed-in identity").select_option("audit")
+        timeline = page.get_by_role("list")
+        expect(timeline).to_contain_text("/api/audit")
+
+        page.route("**/api/session", lambda route: route.abort(), times=1)
+        _button(page, "Refresh").click()
+        expect(page.get_by_role("alert")).to_contain_text("may be outdated")
+        expect(timeline).to_have_count(0)
+        assert audit_reads == ["GET"]
+        _button(page, "Try again").click()
+        expect(timeline).to_contain_text("/api/audit")
+        expect(page.get_by_role("alert")).to_have_count(0)
+        assert audit_reads == ["GET", "GET"]
+
+        # The two tabs share a session. Never load Pine's log under Harbor's heading.
+        other = context.new_page()
+        other.goto(ORIGIN)
+        expect(other.get_by_role("list")).to_contain_text("/api/audit")
+        other.get_by_label("Workspace", exact=True).select_option("b")
+        expect(other.get_by_role("main")).to_contain_text("Pine Supply")
+        expect(other.get_by_role("list")).to_contain_text("/api/audit")
+        _button(page, "Refresh report").click()
+        expect(_button(page, "Sign in")).to_be_visible()
+        expect(timeline).to_have_count(0)
+        assert audit_reads == ["GET", "GET"] and not errors
+
+
 @pytest.mark.suite('handoff-evidence')
 def test_independent_exercise_remains_unverified():
     handoff=Path("docs/operator-exercise.md").read_text().lower()

@@ -5,7 +5,9 @@ import { date, et, order, ratio, points } from "./format"
 import { ReviewQueue } from "./Knowledge"
 import "./reports.css"
 
-function useReport<T>(read:()=>Promise<T>, refreshOn?:unknown) {
+type WorkspaceRefresh = {busy:boolean, refresh:()=>void}
+
+function useReport<T>(read:()=>Promise<T>, refreshOn?:unknown, workspace?:WorkspaceRefresh) {
   const [data,setData] = useState<T>()
   const [busy,setBusy] = useState(true)
   const [error,setError] = useState("")
@@ -25,9 +27,10 @@ function useReport<T>(read:()=>Promise<T>, refreshOn?:unknown) {
     } finally { if (id === latest.current) setBusy(false) }
   }
   useEffect(()=> { void reload() }, [read,refreshOn])
+  const refreshing = busy || workspace?.busy
   const controls = <div className="actions">
-    <button onClick={reload} disabled={busy}><RefreshCw size={16} aria-hidden/>Refresh report</button>
-    {busy && <span role="status">Refreshing…</span>}
+    <button onClick={workspace?.refresh ?? reload} disabled={refreshing}><RefreshCw size={16} aria-hidden/>Refresh report</button>
+    {refreshing && <span role="status">Refreshing…</span>}
     {error && <span role="alert">{error}</span>}
   </div>
   return {data, controls, reload, busy}
@@ -139,8 +142,12 @@ function Outcomes({user,incidents}: {user:Session, incidents:Case[]}) {
   </>
 }
 
-function AuditLog() {
-  const {data,controls} = useReport(reports.audit)
+function AuditLog({user,workspace}: {user:Session, workspace:WorkspaceRefresh}) {
+  // Both auditor controls check the workspace first. A fresh session triggers
+  // the log read even if the simulation clock did not advance.
+  const restricted = user.role === "auditor"
+  const {data,controls} = useReport(reports.audit, restricted ? user : undefined,
+    restricted ? workspace : undefined)
   return <>
     <div className="row"><h2>Audit timeline</h2>{controls}</div>
     <section className="panel report-section">
@@ -237,7 +244,7 @@ const tabs = [
   ["Review queue", ListChecks], ["Performance", ChartColumn],
   ["Verify outcomes", SquareCheckBig], ["Audit", ShieldCheck], ["Operations", RefreshCw], ["Evaluation", FlaskConical],
 ] as const
-export function Evidence({user,incidents}: {user:Session,incidents:Case[]}) {
+export function Evidence({user,incidents,workspace}: {user:Session,incidents:Case[],workspace:WorkspaceRefresh}) {
   const [page,setPage] = useState<string>("Review queue")
   const restricted = user.role === "auditor"
   if (!restricted && user.role !== "engineer") return null
@@ -250,7 +257,7 @@ export function Evidence({user,incidents}: {user:Session,incidents:Case[]}) {
       <button key={label} aria-pressed={page===label} onClick={()=>setPage(label)}>
         <Icon size={17} aria-hidden/>{label}
       </button>)}</nav>}
-    {restricted || page === "Audit" ? <AuditLog/> :
+    {restricted || page === "Audit" ? <AuditLog user={user} workspace={workspace}/> :
       page === "Operations" ? <Operations user={user}/> : page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
       page === "Performance" ? <Performance/> : page === "Evaluation" ? <EvaluationCard/> :
       <ReviewQueue user={user} incidents={incidents}/>}

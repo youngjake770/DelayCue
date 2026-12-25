@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ArrowRight, CheckCircle2, Clock3, CloudOff, Inbox as Tray, ShieldCheck, Package, Plus, RefreshCw, RotateCcw, Timer, UserRound, Warehouse } from "lucide-react"
-import { cases, type Case, risk, type Risk, type Session, type ClockAction } from "./api"
+import { auth, cases, type Case, risk, type Risk, type Session, type ClockAction } from "./api"
 import { et, date, order } from "./format"
 import { Badge, Pickup } from "./Pickup"
 import "./inbox.css"
@@ -61,28 +61,39 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
   const [site, setSite] = useState("")
   const [owner, setOwner] = useState("")
   const [error, setError] = useState("")
-  const [busy, setBusy] = useState(true)
+  const [busy, setBusy] = useState(user.role !== "auditor")
   const alive = useRef(true)
   async function refresh(action?:ClockAction) {
     setBusy(true)
-    setError("")
     let current = user
     try {
+      if (user.role === "auditor") {
+        // Auditors get the warehouse clock from their session, without reading cases.
+        const session = await auth.current()
+        if (!alive.current) return
+        if (!session || session.identity !== user.identity || session.role !== user.role ||
+            session.site !== user.site || session.company !== user.company) {
+          window.dispatchEvent(new Event("signed-out"))
+          return
+        }
+        setUser(session)
+        setError("")
+        return
+      }
+      setError("")
       if (action) {
         current = await risk.clock(action,user)
         if (!alive.current) return
       }
-      if (user.role !== "auditor") {
-        const [next, list] = await Promise.all([risk.get(),cases.list()])
-        if (!alive.current) return
-        // Another session can change the clock or feed. Use the decision's own timestamps.
-        const age = (Date.parse(next.at) - Date.parse(next.sync)) / 60_000
-        if (action || current.now !== next.at || current.age !== age) {
-          setUser({...current, now:next.at, age})
-        }
-        setRisk(next)
-        setItems(list)
+      const [next, list] = await Promise.all([risk.get(),cases.list()])
+      if (!alive.current) return
+      // Another session can change the clock or feed. Use the decision's own timestamps.
+      const age = (Date.parse(next.at) - Date.parse(next.sync)) / 60_000
+      if (action || current.now !== next.at || current.age !== age) {
+        setUser({...current, now:next.at, age})
       }
+      setRisk(next)
+      setItems(list)
     } catch (err) {
       // A clock change may have succeeded even if the following read failed.
       if (alive.current && current !== user) setUser(current)
@@ -92,7 +103,7 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
     } finally { setBusy(false) }
   }
   useEffect(() => {
-    void refresh()
+    if (user.role !== "auditor") void refresh()
     return () => { alive.current = false }
   }, [])
   const match = (name:string) => (!site || site === user.site) && (!owner || owner === name)
@@ -121,7 +132,11 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
   }
   return <>
     <Status user={user} clock={refresh} busy={busy} evidence={evidence} show={show}/>
-    {user.role === "auditor" || evidence && user.role === "engineer" ? <Evidence user={user} incidents={items}/> :
+    {user.role === "auditor" && error ? <main className="wrap evidence" aria-busy={busy}>
+      <p role="alert">{error} The displayed clock and sync age may be outdated.</p>
+      <button disabled={busy} onClick={()=>refresh()}>Try again</button>
+    </main> : user.role === "auditor" || evidence && user.role === "engineer" ?
+      <Evidence user={user} incidents={items} workspace={{busy, refresh:()=>refresh()}}/> :
     <main className={"workspace wrap" + (shown ? " viewing" : "")} aria-busy={busy}>
       <div className="rail">
         <h1>Cases {r && <span className="count">{count}</span>}</h1>

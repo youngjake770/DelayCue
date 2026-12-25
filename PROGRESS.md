@@ -447,3 +447,25 @@ On `fc820992f3086f3ef63c9653cd7452b6fc2b4ab3dc1f70ca3d749956fb3d62c0`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 113 Python checks in 37 suites with zero failures or skips, plus all 12 web tests. Run `f617ccbc88c644239fb94147f26681ba` covered `fc820992f3086f3ef63c9653cd7452b6fc2b4ab3dc1f70ca3d749956fb3d62c0`. Both Bandit passes matched the standalone results. Six viewports had no overflow or recorded errors. The restore drill passed. Each purge left zero copies. The local model replay preserved decisions, citations, top-three recall and fallback choices across 288 comparisons. Retrieval rank changed in 13 comparisons.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) cover this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 auditor workspace refresh · C12 reopened
+
+### 1 · Reproduce the stale audit view
+
+On `1226cd4039c1772c3e1d77427bddeafe81b09674d2274fdd1c8ec42887e3de36`, `make gate-C11` passed eight checks and failed the new two-session test in `tests/test_C11.py`. The lead advanced the clock to 3:40 PM ET. The auditor chose **Refresh** but still saw 3:35 PM ET and “sync just now”. The proposed `ci/inventory.json` keeps all 113 earlier checks.
+
+Schema `migrations/010c.sql`, both local model manifests and index generation 1 are unchanged. Next, refresh the auditor’s clock and audit timeline in `web/src/Inbox.tsx` and `web/src/Reports.tsx`. Rebuild and run `make gate-C11` to check the read scope.
+
+### 2 · Refresh the clock and log together
+
+The toolbar correction in `web/src/Inbox.tsx` passed nine C11 checks. I added a second regression in `tests/test_C11.py` and `ci/inventory.json` for an interrupted read and two tabs. After correcting the test to use a shared browser context, nine checks passed and one failed on `bc42b105e5888b4dbd856da689a54a8be5327f03faf5dff20d162651aa61c4df`. **Refresh report** kept the Harbor Goods heading after the other tab switched to Pine Supply.
+
+Both auditor buttons now use the same workspace check in `web/src/Inbox.tsx` and `web/src/Reports.tsx`. A matching session refreshes the clock and log even if the time stayed fixed. A failed session read hides the timeline and offers retry. A changed workspace returns the old tab to the existing sign-in view before another audit read. Server permissions and authentication are unchanged.
+
+On `fa87bc9e7a4f8c76bd15fff8c074d47b057b7385ec2deffa760fb12fccc05131`, `make gate-C11` passed ten checks and all 12 web tests. The three successful refreshes requested only session and audit data. `make test-static` found zero policy issues and the same three reviewed low warnings with exceptions disabled. Schema `010c`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/manifest.json`.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 115 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `2f6ca270e8994b78aa71f408c7e493bd` covered `fa87bc9e7a4f8c76bd15fff8c074d47b057b7385ec2deffa760fb12fccc05131`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 12 comparisons.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
