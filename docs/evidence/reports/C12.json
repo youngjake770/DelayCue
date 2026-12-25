@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "ae4aa44dd5e71f39668fd4280fb7e1480b03b39a6f4653a3e25d92bc143e444a",
-  "run_id": "8651443249de43b9b79ce6496e5ba7b7",
+  "revision": "d4f1aeaafb4d206c7687ad90f700f72b9ed32d80083d35c55f6249368dd6941b",
+  "run_id": "4eaef73c5ca44404b336813b220738e3",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -14,7 +14,7 @@
       "skipped": 0
     },
     "browser-journey": {
-      "passed": 11,
+      "passed": 13,
       "failed": 0,
       "skipped": 0
     },
@@ -628,6 +628,14 @@
     },
     "tests/test_C11.py::test_mobile_inbox_keeps_returned_focus_in_view": {
       "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_review_queue_refresh_loads_supporting_case": {
+      "suite": "browser-journey",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_review_queue_preserves_draft_when_case_read_fails": {
+      "suite": "browser-journey",
       "status": "passed"
     },
     "tests/test_C12.py::test_signed_static_findings_errors_and_partial_coverage": {

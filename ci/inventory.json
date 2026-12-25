@@ -108,6 +108,8 @@
   "tests/test_C11.py::test_owner_filter_survives_last_case_handoff": "browser-journey",
   "tests/test_C11.py::test_refresh_tracks_shared_warehouse_clock": "browser-journey",
   "tests/test_C11.py::test_report_draft_survives_failed_inbox_refresh": "browser-journey",
+  "tests/test_C11.py::test_review_queue_preserves_draft_when_case_read_fails": "browser-journey",
+  "tests/test_C11.py::test_review_queue_refresh_loads_supporting_case": "browser-journey",
   "tests/test_C11.py::test_widths_keyboard_and_errors": "accessible-layout",
   "tests/test_C12.py::test_bandit_policy_and_exception_audit": "full-regression",
   "tests/test_C12.py::test_even_complete_metadata_cannot_enable_first_read": "promotion-denial",

@@ -571,3 +571,23 @@ The comparison query in `src/delaycue/domain/__init__.py` now excludes the curre
 `python3 tools/delaycue_steps.py verify C12` passed 124 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `8651443249de43b9b79ce6496e5ba7b7` covered `ae4aa44dd5e71f39668fd4280fb7e1480b03b39a6f4653a3e25d92bc143e444a`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Retrieval rank changed in 4 comparisons.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 supporting cases in Engineering review
+
+### 1 · Reproduce a submission arriving after the queue opens
+
+With the reviewer already signed in, the employee resolved #5301 and submitted a fix. **Refresh queue** showed a pending submission without the order number, supporting case or Publish button. The regression in `tests/test_C11.py` failed at the missing order number. On `4e165a01d15c23917ed2b0bf5925cc08059f0705aa4447564e30576fb7cb462f`, `make gate-C11` passed the 15 earlier checks and all 12 web tests. The proposed `ci/inventory.json` adds one browser journey to the 124 prior checks.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, connect the queue in `web/src/Knowledge.tsx` and `web/src/Reports.tsx` to the workspace refresh, rebuild and rerun `make gate-C11`.
+
+### 2 · Refresh both records and keep a valid review draft
+
+Both controls now refresh the workspace and read submissions after the case list changes. On `ffa2aaeb1647e1dc4096bb3f2089ab0363e54b6a6549276caaa5f8bb7711bdf3`, `make gate-C11` passed all 16 checks, including the first regression. A second check interrupted one case read. On `fc2295e0d097cedc351b3655e2999f5760479f5d5fad0ff6652e9246dcc119e1`, the retry restored the order but lost the evidence draft.
+
+The form in `web/src/Knowledge.tsx` keeps the last confirmed case revision while approval is unavailable. A successful refresh with a changed revision clears the draft. After rebuilding at `d4f1aeaafb4d206c7687ad90f700f72b9ed32d80083d35c55f6249368dd6941b`, `make gate-C11` passed all 17 checks and 12 web tests. `make test-static` checked 28 files with zero policy findings and the same three reviewed exceptions. The proposed inventory retains every prior test. Schema `010c`, both model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before packaging the evidence.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 126 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `4eaef73c5ca44404b336813b220738e3` covered `d4f1aeaafb4d206c7687ad90f700f72b9ed32d80083d35c55f6249368dd6941b`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. All retrieval ranks matched the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

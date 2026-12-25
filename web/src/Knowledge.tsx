@@ -12,28 +12,34 @@ const blank:Fix = {fix:"",applies:"",excludes:"",verified:""}
 const failure = (err:unknown)=>err instanceof Error ? err.message : "Please retry."
 type Commit = (task:()=>Promise<Item>)=>Promise<boolean>
 
-function useSubmissions() {
+function useSubmissions(incidents:Case[] | null = null, loadingCases=false) {
   const [items, setItems] = useState<Item[]>([])
-  const [busy, setBusy] = useState(true)
+  const [working, setWorking] = useState(false)
+  const [loadedFor, setLoadedFor] = useState<Case[] | null>()
   const [error, setError] = useState("")
+  const busy = working || loadingCases || loadedFor !== incidents
   async function refresh() {
-    setBusy(true)
+    setWorking(true)
     setError("")
     try { setItems(await knowledge.items()) }
     catch(err) { setItems([]); setError(failure(err)) }
-    finally { setBusy(false) }
+    finally { setLoadedFor(incidents); setWorking(false) }
   }
-  useEffect(()=> { void refresh() },[])
+  // Each workspace refresh replaces the case list. Finish any in-flight
+  // review before reading submissions for the new list.
+  useEffect(()=> {
+    if (!working && !loadingCases && loadedFor !== incidents) void refresh()
+  }, [working, loadingCases, loadedFor, incidents])
   const commit: Commit = async task => {
     if (busy) return false
-    setBusy(true)
+    setWorking(true)
     setError("")
     try {
       const next = await task()
       setItems(old=> [next,...old.filter(x=> x.id !== next.id)])
       return true
     } catch(err) { setError(failure(err)); return false }
-    finally { setBusy(false) }
+    finally { setWorking(false) }
   }
   return {items, busy, error, commit, refresh}
 }
@@ -131,17 +137,24 @@ function ReviewForm({item,user,c,busy,commit}: {
     item.status === "suspended" ? ["revoke"] :
     item.status === "pending" ? ["publish","details","decline","merge"] : []
   const [decision,setDecision] = useState<Decision>(options[0])
+  const [caseRev,setCaseRev] = useState(c?.rev)
+  // A failed case read blocks approval without invalidating a draft.
+  if (c && c.rev !== caseRev) {
+    setCaseRev(c.rev)
+    setDecision(options[0])
+  }
   if (!options.length) return null
+  const approval = ["publish","merge"].includes(decision)
   async function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (busy || (approval && !c)) return
     const data = new FormData(e.currentTarget)
     await commit(()=>knowledge.review(item,{
       decision,reason:String(data.get("reason")).trim(),evidence:String(data.get("evidence")).trim(),
       reproduced:data.has("reproduced"),counterexample:data.has("counterexample"),compatible:data.has("compatible"),
     },user))
   }
-  const approval = ["publish","merge"].includes(decision)
-  return <form className="fields" onSubmit={submit}>
+  return <form key={caseRev} className="fields" onSubmit={submit}>
     <label>Review decision<select value={decision} onChange={e=>setDecision(e.target.value as Decision)}>
       {options.map(d=><option key={d} value={d}>{decisions[d]}</option>)}
     </select></label>
@@ -165,12 +178,14 @@ function ReviewForm({item,user,c,busy,commit}: {
   </form>
 }
 
-export function ReviewQueue({user, incidents}: {user:Session, incidents:Case[]}) {
-  const {items,busy,error,commit,refresh} = useSubmissions()
+export function ReviewQueue({user, incidents, workspace}: {
+  user:Session, incidents:Case[], workspace:{busy:boolean, refresh:()=>void}
+}) {
+  const {items,busy,error,commit} = useSubmissions(incidents, workspace.busy)
   return <section className="review-queue">
     <div className="row">
       <h2>Engineering review</h2>
-      <button onClick={refresh} disabled={busy}><RefreshCw size={16} aria-hidden/>Refresh queue</button>
+      <button onClick={workspace.refresh} disabled={busy}><RefreshCw size={16} aria-hidden/>Refresh queue</button>
     </div>
     <p>Employee submissions · {user.site} · {et(user.now)}</p>
     {busy && <p role="status">Checking the review queue…</p>}

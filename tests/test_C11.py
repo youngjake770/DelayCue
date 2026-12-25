@@ -561,3 +561,95 @@ def test_mobile_inbox_keeps_returned_focus_in_view(request):
         expect(report).to_be_focused()
         expect(report).to_be_in_viewport(ratio=1)
         assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_review_queue_refresh_loads_supporting_case(request):
+    from test_C05 import _private_submission
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        eng = _session(chrome, errors, "eng")
+        refresh = _button(eng, "Refresh queue")
+        expect(_button(eng, "Refresh")).to_be_enabled()
+        expect(eng.get_by_text("No submissions to review.")).to_be_visible()
+
+        # The reviewer already has the queue open when the employee submits a fix.
+        amy, _, _, case, _, item = _private_submission()
+        refresh.click()
+        entry = eng.get_by_role("article")
+        expect(entry).to_contain_text("Awaiting independent review.")
+        expect(refresh).to_be_enabled()
+        expect(entry).to_contain_text("Order #5301")
+        entry.get_by_text("Supporting case", exact=True).click()
+        expect(entry.get_by_text(case["events"][-1]["text"], exact=True)).to_be_visible()
+        expect(_button(entry, "Publish")).to_be_enabled()
+
+        # Preserve work on an unchanged case. A new event requires a fresh check.
+        draft = entry.get_by_label("Supporting evidence")
+        checked = entry.get_by_role("checkbox", name="I verified the manifest and acceptance scan.")
+        draft.fill("Verified both carrier records")
+        checked.check()
+        with eng.expect_response("**/api/submissions"):
+            refresh.click()
+        expect(refresh).to_be_enabled()
+        expect(draft).to_have_value("Verified both carrier records")
+        expect(checked).to_be_checked()
+
+        note = "The second acceptance needs another check"
+        result = amy.post(f"/api/cases/{case['id']}/action", json={
+            "rev": case["rev"], "action": "reopen", "text": note})
+        assert result.status_code == 200
+        with eng.expect_response("**/api/submissions") as updated:
+            refresh.click()
+        assert updated.value.json()[0]["rev"] == item["rev"]
+        expect(refresh).to_be_enabled()
+        expect(entry.get_by_text(note, exact=True)).to_be_visible()
+        expect(draft).to_have_value("")
+        expect(checked).not_to_be_checked()
+
+        # A withdrawal changes only the submission. The toolbar must pick it up too.
+        withdrawn = amy.post(f"/api/submissions/{item['id']}/withdraw", json={"rev": item["rev"]})
+        assert withdrawn.status_code == 200
+        _button(eng, "Refresh").click()
+        expect(entry).to_contain_text("withdrawn")
+        expect(_button(entry, "Publish")).to_have_count(0)
+        assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_review_queue_preserves_draft_when_case_read_fails(request):
+    from test_C05 import _private_submission
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    _private_submission()
+    with live() as chrome:
+        eng = chrome.new_page()
+        errors = []
+        eng.on("pageerror", lambda error: errors.append(type(error).__name__))
+        eng.goto(ORIGIN)
+        expect(eng.locator("#decision")).to_be_visible()
+        eng.get_by_label("Signed-in identity").select_option("eng")
+        entry = eng.get_by_role("article")
+        refresh = _button(eng, "Refresh queue")
+        expect(_button(entry, "Publish")).to_be_enabled()
+        draft = entry.get_by_label("Supporting evidence")
+        checked = entry.get_by_role("checkbox", name="I verified the manifest and acceptance scan.")
+        draft.fill("Confirmed both reference numbers")
+        checked.check()
+
+        # A missing case blocks approval, but does not prove the case changed.
+        eng.route("**/api/cases", lambda route: route.abort(), times=1)
+        refresh.click()
+        expect(entry.get_by_role("alert")).to_contain_text("supporting case")
+        expect(_button(entry, "Publish")).to_have_count(0)
+        expect(refresh).to_be_enabled()
+        refresh.click()
+        expect(entry).to_contain_text("Order #5301")
+        expect(_button(entry, "Publish")).to_be_enabled()
+        expect(draft).to_have_value("Confirmed both reference numbers")
+        expect(checked).to_be_checked()
+        assert not errors

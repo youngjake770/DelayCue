@@ -260,6 +260,6 @@ export function Evidence({user,incidents,workspace}: {user:Session,incidents:Cas
     {restricted || page === "Audit" ? <AuditLog user={user} workspace={workspace}/> :
       page === "Operations" ? <Operations user={user}/> : page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
       page === "Performance" ? <Performance/> : page === "Evaluation" ? <EvaluationCard/> :
-      <ReviewQueue user={user} incidents={incidents}/>}
+      <ReviewQueue user={user} incidents={incidents} workspace={workspace}/>}
   </main>
 }

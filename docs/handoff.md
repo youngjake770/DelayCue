@@ -62,6 +62,10 @@ After another operator changes the simulation, choose **Refresh**. The inbox use
 
 If a refresh fails while you report a delivery issue, keep the [draft](milestones/C11.md#recover-an-unsent-delivery-report) open and choose **Try again**. You can edit it while the inbox is unavailable. Only **Open case** sends the report. Closing the form or reloading the page discards unsent changes.
 
+## Engineering review
+
+Use **Refresh queue** or the toolbar **Refresh** to load new submissions and their [supporting cases](milestones/C11.md#refresh-the-review-queue). If a case read fails, retry before approving. The form keeps your evidence on a retry with unchanged revisions. Check the timeline again if a new event clears your draft.
+
 ## Auditor refresh
 
 From the [audit timeline](milestones/C11.md#refresh-the-audit-timeline), use **Refresh** or **Refresh report** to update the clock, warehouse sync age and log. If the session read fails, the timeline closes and **Try again** checks the workspace before loading any entries. If another tab has switched workspaces, the previous tab returns to sign-in on refresh.
@@ -92,10 +96,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **124 passed checks in 37 suites**, with zero failures or skips, on `ae4aa44dd5e71f39668fd4280fb7e1480b03b39a6f4653a3e25d92bc143e444a`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 123 tests and adds a pickup comparison regression. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **126 passed checks in 37 suites**, with zero failures or skips, on `d4f1aeaafb4d206c7687ad90f700f72b9ed32d80083d35c55f6249368dd6941b`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 124 tests and adds two review queue regressions. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 73.7 seconds and 34.8 process CPU seconds on x86_64. The process peak of 1,051 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 249 ms for text, 342 ms for hybrid search and 763 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 68.8 seconds and 32.0 process CPU seconds on x86_64. The process peak of 1,045 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 269 ms for text, 330 ms for hybrid search and 690 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the landscape focus run, 4 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+All 288 search rankings matched the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
