@@ -591,3 +591,23 @@ The form in `web/src/Knowledge.tsx` keeps the last confirmed case revision while
 `python3 tools/delaycue_steps.py verify C12` passed 126 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `4eaef73c5ca44404b336813b220738e3` covered `d4f1aeaafb4d206c7687ad90f700f72b9ed32d80083d35c55f6249368dd6941b`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. All retrieval ranks matched the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C04 transfers after escalation
+
+### 1 · Reproduce the repeated timer update
+
+On `d7bf2759f39b133c1c768a916ca5b759695c70b45272908497226021161e2e58`, `make gate-C04` passed the seven prior checks and failed the new handoff regression in `tests/cases.py`. After #5301 escalated and the lead assigned it to Ben, a second sweep advanced the revision again at the same clock time. The proposed `ci/inventory.json` adds this test to the existing 126.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, preserve escalation on ownership changes in `src/delaycue/cases/__init__.py` and rerun `make gate-C04` and `make test-static`.
+
+### 2 · Keep the escalation visible through both transfers
+
+In `src/delaycue/cases/__init__.py`, assignment and handoff now keep an escalated case in that state. Both ownership changes still record their own events and revisions. The new check confirms a single escalation at the original deadline, then resolves and reopens the case and observes the next escalation five minutes later.
+
+On `5a69dee391ffaeb35bedd34819af86495a1b94c4e40b3749c48ef93450aa441b`, `make gate-C04` passed all eight checks. `make test-static` checked 28 files with zero policy findings and the same three reviewed exceptions. Schema `010c`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before archiving.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 127 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `e7dabe052d214c1f863bf17251c2fd55` covered `5a69dee391ffaeb35bedd34819af86495a1b94c4e40b3749c48ef93450aa441b`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Compared with the review queue run, 2 of 288 result ranks changed.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

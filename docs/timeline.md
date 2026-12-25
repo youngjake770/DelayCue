@@ -2,7 +2,7 @@
 
 **24–25 December 2026 · Local verification with synthetic data**
 
-The final regression passed **126 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
+The final regression passed **127 Python tests across 37 suites** with no failures or skips. All **12 web tests** also passed. The approved text checklist remains the default.
 
 ## Milestone guides and receipts
 
@@ -13,7 +13,7 @@ Select a milestone number for a worked example with source and test links. Selec
 | [C01](milestones/C01.md) · [receipt](evidence/core/C01.json) | 16:23:41 | The local app, worker and database survived a restart with real-data inputs blocked. | 12 | 14 |
 | [C02](milestones/C02.md) · [receipt](evidence/core/C02.json) | 16:25:43 | Tenant and role checks isolated identical order numbers, even on reused connections. | 6 | 6 |
 | [C03](milestones/C03.md) · [receipt](evidence/core/C03.json) | 16:29:19 | The inbox explained why order #4821 had 20 minutes too little preparation time. The [comparison check](milestones/C03.md#exclude-the-current-shipment) excludes the order itself. Stale data hid the estimate. | 10 | 16 |
-| [C04](milestones/C04.md) · [receipt](evidence/core/C04.json) | 16:32:24 | A chat reset cleared private details while confirmed steps survived a shift handoff. | 7 | 7 |
+| [C04](milestones/C04.md) · [receipt](evidence/core/C04.json) | 16:32:24 | A chat reset cleared private details while confirmed steps survived a shift handoff. [Transfers after escalation](milestones/C04.md#transfer-an-escalated-case) kept the original deadline and a single escalation. | 7 | 8 |
 | [C05](milestones/C05.md) · [receipt](evidence/core/C05.json) | 16:36:13 | A second person had to review a submitted fix before colleagues could find it. Withdrawal ended reuse. | 6 | 6 |
 | [C06](milestones/C06.md) · [receipt](evidence/core/C06.json) | 16:38:20 | Reports separated displays from verified outcomes. A correction changed the result from 9 of 10 to 8 of 10 known outcomes. | 4 | 5 |
 | [C07](milestones/C07.md) · [receipt](evidence/core/C07.json) | 16:42:32 | MiniLM and pgvector found an approved procedure for a paraphrase while excluding a closer match from another company. | 9 | 10 |
@@ -21,10 +21,10 @@ Select a milestone number for a worked example with source and test links. Selec
 | [C09](milestones/C09.md) · [receipt](evidence/core/C09.json) | 16:51:49 | The [paired evaluation](results.md) kept text search as the default because the hybrid advantage could be zero. | 7 | 8 |
 | [C10](milestones/C10.md) · [receipt](evidence/core/C10.json) | 16:55:56 | Withdrawal blocked access before cleanup. The [restore drill](recovery.md) required replaying revocations before reopening access. | 10 | 12 |
 | [C11](milestones/C11.md) · [receipt](evidence/core/C11.json) | 17:00:19 | Separate sessions exercised the [review queue](milestones/C11.md#refresh-the-review-queue) and recovery after a case read failed. [Layout checks](gallery.md) covered six widths, keyboard, touch and [focus on return](milestones/C11.md#return-to-the-inbox-in-landscape). | 4 | 17 |
-| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 05:08:35 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
-| **All milestones** | | **Python tests** | **95** | **126** |
+| [C12](milestones/C12.md) · [receipt](evidence/core/C12.json) | 05:43:31 | The [two-company demo](demo.md) verified local generation, fallback during a vector outage and continued denial after recovery. | 9 | 14 |
+| **All milestones** | | **Python tests** | **95** | **127** |
 
-The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 126 tests, including 14 specific to C12.
+The columns count Python tests by milestone. C01–C11 use the original receipts and the [final test inventory](../ci/inventory.json). The original C12 contribution is derived from the [first full run](../PROGRESS.md#original-c12-close-before-security-maintenance) of 95 tests less the 86 earlier checks. The refreshed C12 receipt covers all 127 tests, including 14 specific to C12.
 
 ## C12 security review
 

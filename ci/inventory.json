@@ -42,6 +42,7 @@
   "tests/test_C04.py::test_shift_change": "handoff",
   "tests/test_C04.py::test_tools": "case-lifecycle",
   "tests/test_C04.py::test_transfer_preserves_deadline_and_confirmed_attempt": "handoff",
+  "tests/test_C04.py::test_transfers_keep_escalation_until_reopen": "handoff",
   "tests/test_C05.py::test_clean_query_and_fusion": "lexical-reuse",
   "tests/test_C05.py::test_feedback_bound_to_display_and_safety_suspension": "withdrawal",
   "tests/test_C05.py::test_immediate_approved_text_and_protected_evidence": "lexical-reuse",

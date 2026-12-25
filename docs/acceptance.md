@@ -167,6 +167,10 @@ The [queue test](../tests/test_C11.py#L566-L619) first showed a new submission w
 
 The [recovery test](../tests/test_C11.py#L622-L655) caught a draft lost when a case request failed. With the correction, the missing case blocked approval and retrying the unchanged case preserved both inputs. All 17 checks in `make gate-C11` passed locally.
 
+## Transfers after escalation
+
+Before the fix, reassigning an escalated case left it open with an expired deadline. The next timer sweep advanced the case revision again. The [regression](../tests/cases.py#L79-L110) now verifies that assignment and handoff update the owner, retain the escalated state and leave one escalation in the timeline. Resolving and reopening the case starts a fresh five-minute timer. All eight checks in `make gate-C04` passed locally.
+
 ## Separate assurance status
 
 | Check | Status | Command or reference | Consequence |
@@ -180,20 +184,20 @@ The [recovery test](../tests/test_C11.py#L622-L655) caught a draft lost when a c
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `d4f1aeaafb4d206c7687ad90f700f72b9ed32d80083d35c55f6249368dd6941b` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `5a69dee391ffaeb35bedd34819af86495a1b94c4e40b3749c48ef93450aa441b` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
-access-withdrawal (6) · accessible-layout (3) · browser-journey (13) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (2) · usage-accounting (2) · withdrawal (2)
+access-withdrawal (6) · accessible-layout (3) · browser-journey (13) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (3) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (2) · usage-accounting (2) · withdrawal (2)
 
 ## Final candidate
 
-**126 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+**127 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
 
 | Milestone | Tests on final candidate | Demonstrated behavior |
 |---|---:|---|
 | C01 | 14 | Synthetic boot, repeatable fixture history, private sockets and blocked ingress |
 | C02 | 6 | Isolated tenants, roles and pooled request state |
 | C03 | 16 | Current shipment exclusion, Eastern pickup times, shipment evidence, corrected comparison window, cutoff boundaries and feed recovery |
-| C04 | 7 | Authorized handoff survives a chat reset |
+| C04 | 8 | Confirmed steps survive a chat reset and transfers preserve an existing escalation |
 | C05 | 6 | Pending fixes stay private and revocation ends reuse |
 | C06 | 5 | Distinct attempts, corrected outcomes, verified resolution times and suppression |
 | C07 | 10 | Bound query parameters, real MiniLM, pgvector and generation rollback |
@@ -203,4 +207,4 @@ access-withdrawal (6) · accessible-layout (3) · browser-journey (13) · case-l
 | C11 | 17 | Lexical journey, review queue refresh and retry, visible focus on return, draft recovery, handoff, reassignment, late replies, owner filters, clock, outcome and audit refresh, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `4eaef73c5ca44404b336813b220738e3`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `e7dabe052d214c1f863bf17251c2fd55`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

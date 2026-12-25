@@ -74,3 +74,37 @@ def test_transfer_preserves_deadline_and_confirmed_attempt():
         assert [event.action for event in current.events].count("escalate") == 1
     with scope("b-lead") as (c, _):
         sql(c, "update company set clock=:start", start=due - timedelta(minutes=5))
+
+
+@pytest.mark.suite("handoff")
+def test_transfers_keep_escalation_until_reopen():
+    with scope("b-lead") as (c, lead):
+        start = lead.now
+        case = report(c, lead, "5301", "Missing scan", "Two scans", "Checked summary")
+        sql(c, "update company set clock=:due", due=case.due)
+        sweep(c)
+        overdue = get(c, case.id)
+        assert overdue.state == "escalated"
+        assigned = act(c, lead, case.id, overdue.rev, "assign", "b-ben")
+        assert assigned.owner == "b-ben" and assigned.due == case.due
+        sweep(c)
+        assert get(c, case.id).rev == assigned.rev
+        assert assigned.state == "escalated"
+
+    with scope("b-ben") as (c, employee):
+        sent = act(c, employee, case.id, assigned.rev, "handoff", "Check manifest")
+        assert sent.owner == "b-lead" and sent.due == case.due
+        assert sent.state == "escalated"
+
+    with scope("b-lead") as (c, lead):
+        sweep(c)
+        current = get(c, case.id)
+        assert [e.action for e in current.events] == ["report", "escalate", "assign", "handoff"]
+        closed = act(c, lead, case.id, current.rev, "resolve", "Found second scan")
+        reopened = act(c, lead, case.id, closed.rev, "reopen", "")
+        assert reopened.state == "open" and reopened.due == case.due + timedelta(minutes=5)
+        sql(c, "update company set clock=:due", due=reopened.due)
+        sweep(c)
+        events = get(c, case.id).events
+        assert [e.at for e in events if e.action == "escalate"] == [case.due, reopened.due]
+        sql(c, "update company set clock=:start", start=start)
