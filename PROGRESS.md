@@ -675,3 +675,23 @@ After rebuilding on `16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a111
 `python3 tools/delaycue_steps.py verify C12` passed 130 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `e5bdacee868f4043bf982e02e7aa4e26` covered `16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a1112450c`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 1 of 288 comparisons with the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 warehouse sync in Operations
+
+### 1 · Reproduce conflicting warehouse sync ages
+
+On `ded644c3461c1e52a9bebb04e2808360e2d3fe0e6f60c6e4da6e27a7476e3f52`, `make gate-C11` passed the previous 20 Python checks and 12 web tests. The new two-session check in `tests/test_C11.py` failed after the lead simulated a stale feed. The engineer refreshed the toolbar and saw a 55-minute gap there, but Source coverage still said 0 minutes. The proposed `ci/inventory.json` retains the previous 130 checks.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, connect both refresh controls in `web/src/Reports.tsx`, rebuild and run `make gate-C11` and `make test-static`.
+
+### 2 · Refresh Source coverage with the workspace
+
+In `web/src/Reports.tsx`, both controls now refresh the workspace and read Operations again even when the clock has not moved. If the readings differ when Ian returns from Audit, Source coverage asks him to refresh. The extended check in `tests/test_C11.py` verified both controls, a fresh health request with an unchanged clock and recovery after returning from Audit.
+
+On the rebuilt source `8803b020aa5a1eedd86f2310cf54e5c976983ed8377e2c580cc05f2780c895e8`, `make gate-C11` passed all 21 Python checks and 12 web tests. `make test-static` checked 28 files with zero policy findings and three reviewed exceptions. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before archiving.
+
+### 3 · Verify warehouse sync in Operations and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 131 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `6843b8f3a8124e62b3c18c38aea57d5a` covered `8803b020aa5a1eedd86f2310cf54e5c976983ed8377e2c580cc05f2780c895e8`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 12 of 288 comparisons with the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

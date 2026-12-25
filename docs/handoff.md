@@ -34,6 +34,8 @@ The results card gives measured CPU, peak resident memory, cold start, retrieval
 
 ## Operations and review boundary
 
+In [Evidence → Operations](milestones/C11.md#check-warehouse-sync-in-operations), use **Refresh** or **Refresh report** to update both the toolbar and Source coverage. If the sync age changed while you were on another tab, refresh before relying on the displayed age.
+
 Engineering owns disputed advice and review. Operations monitors source lag, retries, latency, worker heartbeat and overdue purges in Evidence. Use [the security guide](security.md) for containment and [the recovery drill](recovery.md) before enabling readers after an isolated restore. Restoring requires a surviving authoritative ledger. Access denial cannot recall an already viewed answer. Native database access assumes a trusted local account. Every fictional role is selectable by a local user.
 
 See [acceptance by milestone](acceptance.md) and [the exact test inventory](../ci/inventory.json). A local gate proves only the tested synthetic behavior. The [local static scan](static.md) passed with three line-specific exceptions. Independent acceptance of these exceptions remains pending. [Independent verification](ci.md), external advisory and image checks, reviewer sign-off, operator feedback and deployment authorization are absent. **Promotion stays blocked.**
@@ -106,10 +108,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **130 passed checks in 37 suites**, with zero failures or skips, on `16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a1112450c`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 129 tests and adds a keyboard assignment check. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **131 passed checks in 37 suites**, with zero failures or skips, on `8803b020aa5a1eedd86f2310cf54e5c976983ed8377e2c580cc05f2780c895e8`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 130 tests and adds a two-session check for warehouse sync in Operations. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 69.0 seconds and 33.3 process CPU seconds on x86_64. The process peak of 1,048 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 215 ms for text, 302 ms for hybrid search and 748 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 64.9 seconds and 29.7 process CPU seconds on x86_64. The process peak of 1,038.5 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 231 ms for text, 306 ms for hybrid search and 653 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Search rank changed in 1 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Search rank changed in 12 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

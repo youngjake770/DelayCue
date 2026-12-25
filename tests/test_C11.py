@@ -753,3 +753,50 @@ def test_assign_moves_keyboard_focus_to_owner(request):
         assert saved.value.json()["owner"] == "a-amy"
         expect(lead.get_by_role("article")).to_contain_text("Amy Kim")
         assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_operations_refresh_tracks_warehouse_sync(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        lead = _session(chrome, errors, "lead")
+        eng = _session(chrome, errors, "eng")
+        toolbar = eng.locator(".toolbar")
+        coverage = eng.locator(".report-section")
+        _button(eng, "Operations").click()
+        expect(toolbar).to_contain_text("sync just now")
+        expect(coverage).to_contain_text("Warehouse sync 0 min ago")
+
+        _button(lead, "Simulate stale feed").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup status unknown")
+        _button(eng, "Refresh").click()
+        expect(toolbar).to_contain_text("sync 55 min ago")
+        expect(coverage).to_contain_text("Warehouse sync 55 min ago")
+
+        _button(lead.get_by_role("article"), "Restore feed").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup at risk in 25 minutes")
+        report = _button(eng, "Refresh report")
+        report.click()
+        expect(coverage).to_contain_text("Warehouse sync 0 min ago")
+        expect(toolbar).to_contain_text("sync just now")
+
+        # Worker health can change even when the simulation clock stands still.
+        with eng.expect_response("**/api/operations") as same_clock:
+            report.click()
+        assert same_clock.value.ok
+        expect(report).to_be_enabled()
+
+        # The feed can also change while the engineer is on a different tab.
+        _button(eng, "Audit").click()
+        expect(eng.get_by_role("list")).to_contain_text("/api/audit")
+        _button(lead, "Simulate stale feed").click()
+        expect(lead.locator("#decision")).to_have_text("Pickup status unknown")
+        _button(eng, "Operations").click()
+        expect(coverage).to_contain_text("Sync age changed. Refresh the report.")
+        expect(coverage).not_to_contain_text("55 min ago")
+        report.click()
+        expect(toolbar).to_contain_text("sync 55 min ago")
+        expect(coverage).to_contain_text("Warehouse sync 55 min ago")
+        assert not errors

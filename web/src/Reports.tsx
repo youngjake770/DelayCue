@@ -161,8 +161,9 @@ function AuditLog({user,workspace}: {user:Session, workspace:WorkspaceRefresh}) 
   </>
 }
 
-function Operations({user}: {user:Session}) {
-  const {data, controls, reload} = useReport(readiness)
+function Operations({user,incidents,workspace}: {user:Session, incidents:Case[], workspace:WorkspaceRefresh}) {
+  // Each workspace refresh replaces the case list even when the clock stands still.
+  const {data, controls, reload} = useReport(readiness, incidents, workspace)
   const [failed,setFailed] = useState(false)
   const [pending,setPending] = useState(false)
   async function simulate(enabled:boolean) {
@@ -177,7 +178,8 @@ function Operations({user}: {user:Session}) {
   return <section className="report-section panel">
     <div className="row"><h2>Source coverage</h2>{controls}</div>
     {data && <>
-      <p>Warehouse sync {data.lag_minutes} min ago · {data.worker ? "Worker online" : "Worker heartbeat overdue"}</p>
+      <p>{data.lag_minutes === user.age ? `Warehouse sync ${data.lag_minutes} min ago` :
+        "Sync age changed. Refresh the report."} · {data.worker ? "Worker online" : "Worker heartbeat overdue"}</p>
       <p>{data.search} · {data.generation}</p>
       {data.configured && <button disabled={pending} onClick={()=>simulate(!data.enabled)}>{data.enabled ? "Simulate vector outage" : "Restore vector search"}</button>}
       {failed && <p role="alert">Unable to change search mode. Refresh and try again.</p>}
@@ -258,7 +260,7 @@ export function Evidence({user,incidents,workspace}: {user:Session,incidents:Cas
         <Icon size={17} aria-hidden/>{label}
       </button>)}</nav>}
     {restricted || page === "Audit" ? <AuditLog user={user} workspace={workspace}/> :
-      page === "Operations" ? <Operations user={user}/> : page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
+      page === "Operations" ? <Operations user={user} incidents={incidents} workspace={workspace}/> : page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
       page === "Performance" ? <Performance/> : page === "Evaluation" ? <EvaluationCard/> :
       <ReviewQueue user={user} incidents={incidents} workspace={workspace}/>}
   </main>

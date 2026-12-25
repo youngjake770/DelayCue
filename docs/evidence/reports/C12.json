@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "16e1b5fbb1078ee5288810fd15eec855c304f6a7c2a87585aa01484a1112450c",
-  "run_id": "e5bdacee868f4043bf982e02e7aa4e26",
+  "revision": "8803b020aa5a1eedd86f2310cf54e5c976983ed8377e2c580cc05f2780c895e8",
+  "run_id": "6843b8f3a8124e62b3c18c38aea57d5a",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -14,7 +14,7 @@
       "skipped": 0
     },
     "browser-journey": {
-      "passed": 15,
+      "passed": 16,
       "failed": 0,
       "skipped": 0
     },
@@ -652,6 +652,10 @@
     },
     "tests/test_C11.py::test_assign_moves_keyboard_focus_to_owner": {
       "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_operations_refresh_tracks_warehouse_sync": {
+      "suite": "browser-journey",
       "status": "passed"
     },
     "tests/test_C12.py::test_signed_static_findings_errors_and_partial_coverage": {
