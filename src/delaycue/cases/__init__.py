@@ -131,8 +131,8 @@ def act(c, u: User, id: UUID, rev: int, action: str, text: str) -> Case:
     if action == "handoff":
         owner, sender = u.tenant+"-lead", u.identity
     state = STATES[action] or case.state
-    # Ownership changes keep the same deadline. Do not rearm its timer.
-    if case.state == "escalated" and action in ("assign", "handoff"):
+    # Record these actions without rearming the same escalation deadline.
+    if case.state == "escalated" and action in ("assign", "handoff", "acknowledge", "snooze"):
         state = case.state
     if not sql(c, """update incident set owner=:owner,handed_by=:sender,rev=rev+1,
            state=:state,due=:due where id=:id and rev=:rev returning rev""",

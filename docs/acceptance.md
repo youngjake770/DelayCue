@@ -203,6 +203,10 @@ Both [C11 checks](../tests/test_C11.py#L857-L889) first lost the draft when a sy
 
 The [C11 regression](../tests/test_C11.py#L892-L921) reproduced a stale “Suppressed” value after the API returned one approved match in five eligible requests. With the clock unchanged, the toolbar refresh now shows **1 / 5**. A later request and **Refresh report** show **2 / 6**. The CSV stays hidden because no checklist has five attempted cases. All 25 C11 checks and five C06 checks passed locally.
 
+## Overdue case actions
+
+The [C04 regressions](../tests/cases.py#L113-L134) reproduced a second escalation at the original deadline after **Acknowledge** and **Snooze**. The timer now leaves each case at revision 3 with one report, one escalation and the lead’s action. All ten checks in `make gate-C04` passed, including escalation at a new deadline after reopening.
+
 ## Separate assurance status
 
 | Check | Status | Command or reference | Consequence |
@@ -216,20 +220,20 @@ The [C11 regression](../tests/test_C11.py#L892-L921) reproduced a stale “Suppr
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `f2ff3609ae3024dc936ea1a02f0f4aab520e0c03279a0a360aeddb437a0151c6` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `3fd9502b3a8976899aa3fda0576863f8a838870e12ed38b9af196b1ddacf09cd` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
-access-withdrawal (6) · accessible-layout (6) · browser-journey (18) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (3) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (3) · usage-accounting (2) · withdrawal (2)
+access-withdrawal (6) · accessible-layout (6) · browser-journey (18) · case-lifecycle (4) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (3) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (8) · timed-purge (3) · usage-accounting (2) · withdrawal (2)
 
 ## Final candidate
 
-**136 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+**138 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
 
 | Milestone | Tests on final candidate | Demonstrated behavior |
 |---|---:|---|
 | C01 | 14 | Synthetic boot, repeatable fixture history, private sockets and blocked ingress |
 | C02 | 6 | Isolated tenants, roles and pooled request state |
 | C03 | 16 | Current shipment exclusion, Eastern pickup times, shipment evidence, corrected comparison window, cutoff boundaries and feed recovery |
-| C04 | 8 | Confirmed steps survive a chat reset and transfers preserve an existing escalation |
+| C04 | 10 | Confirmed steps survive a chat reset. Transfers, acknowledgements and snoozes preserve an existing escalation. |
 | C05 | 6 | Pending fixes stay private and revocation ends reuse |
 | C06 | 5 | Distinct attempts, corrected outcomes, verified resolution times and suppression |
 | C07 | 10 | Bound query parameters, real MiniLM, pgvector and generation rollback |
@@ -239,4 +243,4 @@ access-withdrawal (6) · accessible-layout (6) · browser-journey (18) · case-l
 | C11 | 25 | Lexical journey, text composition, withdrawal after publication, review queue refresh and retry, visible focus on return, draft recovery, manual and assisted handoffs, keyboard assignment, reassignment, late replies, owner filters, warehouse sync in Operations, checklist outcome exports, clock, performance, outcome and audit refresh, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `3e2fb9c4c21f4671938c4395b73d2353`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `376ba82b541048d6a31dd3bf2765b8f2`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

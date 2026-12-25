@@ -108,3 +108,27 @@ def test_transfers_keep_escalation_until_reopen():
         events = get(c, case.id).events
         assert [e.at for e in events if e.action == "escalate"] == [case.due, reopened.due]
         sql(c, "update company set clock=:start", start=start)
+
+
+@pytest.mark.suite("case-lifecycle")
+@pytest.mark.parametrize("action,number", [
+    pytest.param("acknowledge", "5302", id="acknowledge"),
+    pytest.param("snooze", "5303", id="snooze"),
+])
+def test_overdue_action_keeps_single_escalation(action, number):
+    with scope("b-lead") as (c, lead):
+        case = report(c, lead, number, "Missing scan", "Carrier acceptance", "Checked summary")
+        sql(c, "update company set clock=:due", due=case.due)
+        sweep(c)
+        overdue = get(c, case.id)
+        assert overdue.state == "escalated"
+
+        updated = act(c, lead, case.id, overdue.rev, action, "")
+        sweep(c)
+        current = get(c, case.id)
+        actions = [event.action for event in current.events]
+        assert actions == ["report", "escalate", action], actions
+        assert current.rev == updated.rev == overdue.rev + 1
+        assert current.state == updated.state == "escalated"
+        assert current.due == case.due
+        sql(c, "update company set clock=:start", start=lead.now)

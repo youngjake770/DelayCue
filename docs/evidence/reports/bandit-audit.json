@@ -1,10 +1,10 @@
 {
   "tool": "bandit",
   "version": "1.8.3",
-  "generated_at": "2026-12-25T10:17:07Z",
-  "revision": "f2ff3609ae3024dc936ea1a02f0f4aab520e0c03279a0a360aeddb437a0151c6",
-  "run_id": "3e2fb9c4c21f4671938c4395b73d2353",
-  "source_list_sha256": "ea470d15aa2f9e5654ce2ea6bd08877e71d4a035caccfd075fcf0725f04b2d0a",
+  "generated_at": "2026-12-25T10:43:55Z",
+  "revision": "3fd9502b3a8976899aa3fda0576863f8a838870e12ed38b9af196b1ddacf09cd",
+  "run_id": "376ba82b541048d6a31dd3bf2765b8f2",
+  "source_list_sha256": "b8666cdeedd7767dfc805db2b990de5275c13dec96e6395ecd3c224b76ec4820",
   "coverage_sha256": "2dd25acfed4f9ed1840c60fe3d10553c33076df86a3972baff9ff77720db0f2d",
   "files": 28,
   "loc": 2161,
@@ -17,7 +17,7 @@
       "json"
     ],
     "exit_code": 0,
-    "sha256": "f3de7a9b6c85bccf084f7d3a9f401ec308a737900bae25a5e7c8ede1f284e24a",
+    "sha256": "86900280987fbade852ba19ac068c8ac71668e2faeb04e422f2435c76b728e0c",
     "findings": 0,
     "errors": 0,
     "skipped_tests": 3

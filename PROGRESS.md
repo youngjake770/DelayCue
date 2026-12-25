@@ -775,3 +775,23 @@ On `f2ff3609ae3024dc936ea1a02f0f4aab520e0c03279a0a360aeddb437a0151c6`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 136 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `3e2fb9c4c21f4671938c4395b73d2353` covered `f2ff3609ae3024dc936ea1a02f0f4aab520e0c03279a0a360aeddb437a0151c6`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 23 of 288 comparisons with the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C04 overdue case actions
+
+### 1 · Reproduce duplicate escalations
+
+On `d987d79ecdd1ce88d7b001fcae1b22a57c99d40cfe2c83548dc2a919e7a55af6`, `make gate-C04` passed the eight earlier checks and failed both new examples in `tests/cases.py`. At the five-minute deadline, the lead acknowledged #5302 and snoozed #5303 after each had escalated. A second timer sweep at the same time added another escalation to both timelines. The proposed `ci/inventory.json` adds these two cases to all 136 prior checks.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, preserve the escalation in `src/delaycue/cases/__init__.py` and run `make gate-C04` and `make test-static`.
+
+### 2 · Keep the original escalation visible
+
+In `src/delaycue/cases/__init__.py`, **Acknowledge** and **Snooze** now record the lead’s action on an escalated case and preserve its state and deadline. A second timer sweep leaves each timeline at three events and the revision unchanged. Reopening a resolved case still starts a new deadline.
+
+On `3fd9502b3a8976899aa3fda0576863f8a838870e12ed38b9af196b1ddacf09cd`, `make gate-C04` passed all ten checks. `make test-static` found zero policy violations and the same three reviewed low warnings in 28 files. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and check the reports in `build/reports/`.
+
+### 3 · Verify the deadline behavior across Core 1.0
+
+`python3 tools/delaycue_steps.py verify C12` passed 138 Python checks across 37 suites and all 12 web tests with zero failures or skips. Run `376ba82b541048d6a31dd3bf2765b8f2` covered `3fd9502b3a8976899aa3fda0576863f8a838870e12ed38b9af196b1ddacf09cd`. Both scans matched the standalone checks. Restore passed, all three purges left zero copies and six layout checks found no overflow or browser errors. Both local models ran. Decisions, citations, top-three recall and fallback choices matched the prior replay. All 288 search rankings matched the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

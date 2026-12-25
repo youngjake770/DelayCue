@@ -38,6 +38,8 @@
   "tests/test_C04.py::test_chat_idle_expiry_and_clock_rewind": "chat-reset",
   "tests/test_C04.py::test_chat_is_bounded_and_case_specific": "chat-reset",
   "tests/test_C04.py::test_manual_case_revision_and_scope": "case-lifecycle",
+  "tests/test_C04.py::test_overdue_action_keeps_single_escalation[acknowledge]": "case-lifecycle",
+  "tests/test_C04.py::test_overdue_action_keeps_single_escalation[snooze]": "case-lifecycle",
   "tests/test_C04.py::test_session_rotation_and_logout_purge_private_turns": "chat-reset",
   "tests/test_C04.py::test_shift_change": "handoff",
   "tests/test_C04.py::test_tools": "case-lifecycle",
