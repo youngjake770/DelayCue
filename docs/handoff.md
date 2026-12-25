@@ -78,6 +78,8 @@ From the [audit timeline](milestones/C11.md#refresh-the-audit-timeline), use **R
 
 ## Manual handoff
 
+After **Ask for help**, choose [**Skip to human help**](milestones/C11.md#hand-off-after-asking-for-help). If you saved an attempted step, the draft uses the case timeline so a short summary cannot silently cut off the result. Check the last sentence before sending.
+
 If you see **Case changed** after refreshing, copy any notes you need from the read-only draft. Check **Case timeline** and choose [**Hand off** again](milestones/C11.md#refresh-a-case-during-a-handoff) to rebuild the summary. Check the deadline and latest saved step before sending. If someone reassigns the case, the former owner’s editor closes on refresh.
 
 If an employee hands off their last case while you are filtering by their name, **Refresh** keeps the [owner filter](milestones/C11.md#check-the-owner-filter-after-a-handoff) visible. Select **All owners** to find the transferred case under the lead. **Clear filters** also resets the site selection.
@@ -102,10 +104,10 @@ Use the [contribution guide](../CONTRIBUTING.md) to reproduce an issue and choos
 
 ## Verification snapshot
 
-The [C12 receipt](evidence/core/C12.json) covers **128 passed checks in 37 suites**, with zero failures or skips, on `608ba275a453705c275f28d0dd6a2050aab6ff51db82bd84974dc0dbdaf46df8`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 127 tests and adds a regression for withdrawal after publication. Independent review is pending.
+The [C12 receipt](evidence/core/C12.json) covers **129 passed checks in 37 suites**, with zero failures or skips, on `e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec725747939`. All 12 web tests passed. The [manifest](evidence/reports/manifest.json) and both scan records belong to the same C12 run. The proposed inventory retains the previous 128 tests and adds a regression for confirmed results in handoffs after help. Independent review is pending.
 
-The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 70.9 seconds and 33.9 process CPU seconds on x86_64. The process peak of 1,012 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 251 ms for text, 320 ms for hybrid search and 732 ms with generation.
+The [1.2 replay](results.md) preserved decisions, correctness, citations and fallback choices for all 288 method–incident pairs from the previous C12 run. It took 71.2 seconds and 32.9 process CPU seconds on x86_64. The process peak of 1,049 MiB includes earlier tests in the same runner. Separate database and browser processes are excluded. Full response p95 was 261 ms for text, 357 ms for hybrid search and 710 ms with generation.
 
 The separate [fixed-evidence check](evidence/reports/generation-component.json) validated 5/6 generations. Remaining responses used deterministic fallback. Human usefulness remains unmeasured. No later release is active.
 
-Compared with the case transfer run, 8 of 288 result ranks changed. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.
+Search rank changed in 17 of 288 comparisons with the previous run. Top-three recall stayed the same. The [earlier comparison](static.md#retrieval-comparison-after-c12) explains how tied scores can change rank when procedure IDs are allocated on a fresh installation.

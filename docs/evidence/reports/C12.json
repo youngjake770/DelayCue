@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "608ba275a453705c275f28d0dd6a2050aab6ff51db82bd84974dc0dbdaf46df8",
-  "run_id": "0150a9779ec0441290769ffa3676a934",
+  "revision": "e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec725747939",
+  "run_id": "bc12ba9514a4495abf5a765dcb5103f5",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -14,7 +14,7 @@
       "skipped": 0
     },
     "browser-journey": {
-      "passed": 14,
+      "passed": 15,
       "failed": 0,
       "skipped": 0
     },
@@ -643,6 +643,10 @@
       "status": "passed"
     },
     "tests/test_C11.py::test_withdrawal_confirmation_tracks_submission_revision": {
+      "suite": "browser-journey",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_handoff_after_help_preserves_confirmed_result": {
       "suite": "browser-journey",
       "status": "passed"
     },

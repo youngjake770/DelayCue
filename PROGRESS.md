@@ -635,3 +635,23 @@ C12 run `4fe54da3d47441deb0eb4610b30b1e64` on `608ba275a453705c275f28d0dd6a2050a
 `python3 tools/delaycue_steps.py verify C12` passed 128 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `0150a9779ec0441290769ffa3676a934` covered `608ba275a453705c275f28d0dd6a2050aab6ff51db82bd84974dc0dbdaf46df8`. The pickup screenshot matched the previous commit byte for byte. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Compared with the case transfer run, 8 of 288 result ranks changed.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 handoff after help
+
+### 1 · Reproduce a missing result in the handoff draft
+
+On `076df982911bfbb1f88987127f355d5eefde3021dcb11340b2da96b67a334ba4`, `make gate-C11` passed the 18 previous checks and 12 web tests. The new regression in `tests/test_C11.py` failed after Amy saved a check on #5302 and chose **Ask for help**, then **Skip to human help**. The saved note ended with “found the second scan was absent.” The draft ended that sentence at “found the second scan.” The proposed `ci/inventory.json` retains the previous 128 tests.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, use confirmed attempts from the timeline in `web/src/Case.tsx`, rebuild and run `make gate-C11` and `make test-static`.
+
+### 2 · Build the handoff from confirmed checks
+
+In `web/src/Case.tsx`, a handoff with a saved attempt now uses the same timeline formatter whether or not the employee asked for help. The draft and the handoff saved for the lead both kept “was absent” and the original deadline. A case without saved checks can still use the suggested summary.
+
+After rebuilding on `e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec725747939`, `make gate-C11` passed all 19 Python checks and 12 web tests. `make test-static` checked 28 files with zero policy findings and the same three reviewed exceptions. Schema `010c`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before archiving.
+
+### 3 · Verify the handoff and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 129 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `bc12ba9514a4495abf5a765dcb5103f5` covered `e4e8a82716a6a4df7e886b20a05125c7b8202d19ecc296b61a284ec725747939`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 17 of 288 comparisons with the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

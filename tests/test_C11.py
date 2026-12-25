@@ -693,3 +693,35 @@ def test_withdrawal_confirmation_tracks_submission_revision(request):
         expect(withdraw).to_have_count(0)
         expect(confirm).to_have_count(0)
         assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_handoff_after_help_preserves_confirmed_result(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    errors = []
+    with live() as chrome:
+        amy = _session(chrome, errors, "amy")
+        _report(amy, "5302")
+        note = ("Checked both tracking references in the packing record and found "
+                "the second scan was absent.")
+        _button(amy, "Save attempted step").click()
+        amy.get_by_label("Attempted check and result").fill(note)
+        with amy.expect_response("**/action") as saved:
+            _button(amy, "Save to case").click()
+        assert saved.value.json()["events"][-1]["text"] == note
+
+        _ask(amy, "Where is the second acceptance scan?")
+        _button(amy, "Skip to human help").click()
+        draft = amy.get_by_label("Handoff summary")
+        expect(draft).to_be_focused()
+        summary = draft.input_value()
+        assert note in summary
+        assert "3:40 PM ET" in summary and len(summary) <= 500
+        with amy.expect_response("**/action") as sent:
+            _button(amy, "Send to internal queue").click()
+        case = sent.value.json()
+        assert case["owner"] == "a-lead" and case["due"] == saved.value.json()["due"]
+        assert case["events"][-1]["action"] == "handoff"
+        assert case["events"][-1]["text"] == summary
+        assert not errors

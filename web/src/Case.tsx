@@ -76,8 +76,10 @@ function excerpt(text:string, limit:number) {
   return text.slice(0,limit-1).replace(/[\uD800-\uDBFF]$/, "").trimEnd() + "…"
 }
 
-function summary(c:Case) {
+function summary(c:Case, suggested?:string) {
   const attempts = c.events.filter(e=>e.action === "attempt").map(e=>e.text)
+  // The help summary can cut the latest check mid-sentence and change its meaning.
+  if (!attempts.length && suggested && suggested.length <= actionLimit) return suggested
   const facts = c.parcels + " parcels, " + c.scans + " scans. Expected "
   const deadline = "Verify outstanding evidence with the warehouse lead by " + et(c.due)
   const full = [c.issue, facts + c.expected, "Tried " + c.tried, attempts.join(". "), deadline]
@@ -196,8 +198,7 @@ export function Workflow({c,user,update}:Props) {
     })
   }
   function select(action:Action) {
-    const suggested = answer?.summary
-    const initial = action === "handoff" ? (suggested && suggested.length <= actionLimit ? suggested : summary(c)) :
+    const initial = action === "handoff" ? summary(c,answer?.summary) :
       action === "assign" ? user.identity[0]+"-lead" : ""
     setDraft({action,rev:c.rev})
     setText(initial)
