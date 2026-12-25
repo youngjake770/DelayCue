@@ -427,3 +427,23 @@ On `588f0c6a3a7a2b45483d466005b2b80cc0a712a59eb0ac4177be4f6eab9552b6`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 112 Python checks in 37 suites with no failures or skips, plus 12 web tests, on `588f0c6a3a7a2b45483d466005b2b80cc0a712a59eb0ac4177be4f6eab9552b6`, run `12aba0dd54694051a420d162b7fc0c87`. Both Bandit scans matched the standalone findings. Six viewports showed no overflow or recorded errors. The restore drill passed and all three purge checks left zero copies. The local model replay preserved decisions, citations and fallback choices across all 288 comparisons. Seven ranks changed with unchanged top-three recall.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) cover the same run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with future releases inactive.
+
+## Core 1.0 delivery report recovery · C12 reopened
+
+### 1 · Reproduce draft loss on retry
+
+The first mobile check timed out on the shipment label. After switching to its accessible combobox name, `make gate-C11` passed seven checks and failed the new journey in `tests/test_C11.py` on `9f706234eaa4f81dc95351b6ed853714e87b3dd91f18e979446e2939c1dfa5f8`. The operator selected #5302. After a failed pickup read and a successful retry the form showed #5301. The proposed `ci/inventory.json` retains all 112 prior checks.
+
+Schema `migrations/010c.sql`, both model manifests and index generation 1 are unchanged. Next, keep the form mounted in `web/src/Inbox.tsx`, add retry inside `web/src/Case.tsx`, rebuild and rerun `make gate-C11`.
+
+### 2 · Keep the report editable during recovery
+
+`web/src/Inbox.tsx` now keeps the active form mounted. `web/src/Case.tsx` explains the failed refresh, offers a retry and blocks submission until the inbox recovers. The draft lives only in the open form.
+
+On `fc820992f3086f3ef63c9653cd7452b6fc2b4ab3dc1f70ca3d749956fb3d62c0`, `make gate-C11` passed eight checks and all 12 web tests. At 390 × 844, #5302 and the three answers survived retry, including an edit during the outage. Retry made no report request. **Open case** submitted exactly once. `make test-static` reported zero policy findings and the three reviewed low warnings with exceptions disabled. Schema `010c`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/manifest.json`.
+
+### 3 · Verify and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 113 Python checks in 37 suites with zero failures or skips, plus all 12 web tests. Run `f617ccbc88c644239fb94147f26681ba` covered `fc820992f3086f3ef63c9653cd7452b6fc2b4ab3dc1f70ca3d749956fb3d62c0`. Both Bandit passes matched the standalone results. Six viewports had no overflow or recorded errors. The restore drill passed. Each purge left zero copies. The local model replay preserved decisions, citations, top-three recall and fallback choices across 288 comparisons. Retrieval rank changed in 13 comparisons.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) cover this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

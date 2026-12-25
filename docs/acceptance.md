@@ -131,6 +131,10 @@ The [timing regression](../tests/test_C06.py#L38-L110) caught a ten-minute media
 
 The [outcome review journey](../tests/test_C11.py#L158-L216) reproduced an outdated timeline after an employee closed #5302 and a stale save confirmation after reopening. The engineer can now refresh the report, see the new closure and submit the displayed case revision. An unchanged refresh retains the draft. After reopening, a workspace refresh shows the new reason and clears the old confirmation. `make gate-C11` passed all seven checks. The proposed inventory retains all 111 earlier checks. Independent review is pending.
 
+## Delivery report recovery
+
+The [mobile regression](../tests/test_C11.py#L230-L277) caught a retry that replaced shipment #5302 with the default #5301. At 390 × 844 the corrected form kept #5302 and all three answers, including an edit made during the outage. Retry sent no report. **Open case** sent one and the case showed #5302. All eight C11 checks passed locally.
+
 ## Separate assurance status
 
 | Check | Status | Command or reference | Consequence |
@@ -144,13 +148,13 @@ The [outcome review journey](../tests/test_C11.py#L158-L216) reproduced an outda
 
 ### C12 · Passed locally
 
-`python tools/delaycue_steps.py verify C12` on `588f0c6a3a7a2b45483d466005b2b80cc0a712a59eb0ac4177be4f6eab9552b6` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
+`python tools/delaycue_steps.py verify C12` on `fc820992f3086f3ef63c9653cd7452b6fc2b4ab3dc1f70ca3d749956fb3d62c0` · [receipt](evidence/core/C12.json) · [test records](evidence/reports/C12.json) · [Bandit audit](evidence/reports/bandit-audit.json)
 
-access-withdrawal (6) · accessible-layout (2) · browser-journey (4) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (4) · timed-purge (2) · usage-accounting (2) · withdrawal (2)
+access-withdrawal (6) · accessible-layout (2) · browser-journey (5) · case-lifecycle (2) · chat-reset (3) · citation-validity (2) · clean-boot (2) · decision-record (1) · environment-boundary (2) · escalation-quality (2) · full-regression (7) · handoff (2) · handoff-evidence (1) · independent-review (2) · indexing-recovery (2) · integrated-demo (1) · lexical-reuse (2) · local-generation (4) · memory-isolation (2) · paired-evaluation (5) · pickup-math (4) · pooled-connections (4) · portfolio-handoff (1) · privacy-suppression (1) · promotion-denial (5) · real-input-denied (10) · real-pgvector (4) · restore-replay (4) · role-boundary (1) · safe-fallback (5) · scoped-retrieval (4) · stale-feed (4) · tenant-boundary (1) · time-integrity (4) · timed-purge (2) · usage-accounting (2) · withdrawal (2)
 
 ## Final candidate
 
-**112 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
+**113 passed across 37 suites, zero failures, zero skips.** The same isolated run passed all 12 Node tests, TypeScript validation, Vite rebuild, byte comparison against the served frontend and OpenAPI contract comparison. The offline runner used freshly seeded PostgreSQL and both real local models. The [manifest](evidence/reports/manifest.json) includes both Bandit outputs and the fresh integrated results. The local run does not authorize promotion.
 
 | Milestone | Tests on final candidate | Demonstrated behavior |
 |---|---:|---|
@@ -164,7 +168,7 @@ access-withdrawal (6) · accessible-layout (2) · browser-journey (4) · case-li
 | C08 | 11 | Validated local wording, refusals and mid-answer checks |
 | C09 | 8 | Preserved original freeze, paired security replay and escalation safety |
 | C10 | 12 | Timed removal, delayed purge alert, closed command selection and isolated restore |
-| C11 | 7 | Lexical journey, manual handoff, clock and outcome refresh, responsive UI and operator protocol |
+| C11 | 8 | Lexical journey, draft recovery, manual handoff, clock and outcome refresh, responsive UI and operator protocol |
 | C12 | 14 | Generated two-company demo, listener checks, exact inventory, both scans, promotion denials, replacement and handoff |
 
-All rows use the same final revision and run ID `12aba0dd54694051a420d162b7fc0c87`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.
+All rows use the same final revision and run ID `f617ccbc88c644239fb94147f26681ba`. C01–C11 receipts retain their historical snapshots. All future releases remain inactive.

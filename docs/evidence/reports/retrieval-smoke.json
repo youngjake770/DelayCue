@@ -2,55 +2,55 @@
   {
     "query_class": "domain",
     "channel": "lexical",
-    "milliseconds": 14.92,
+    "milliseconds": 13.96,
     "rank": 1
   },
   {
     "query_class": "domain",
     "channel": "vector",
-    "milliseconds": 49.03,
+    "milliseconds": 41.78,
     "rank": 1
   },
   {
     "query_class": "domain",
     "channel": "hybrid",
-    "milliseconds": 54.66,
+    "milliseconds": 55.22,
     "rank": 1
   },
   {
     "query_class": "paraphrase",
     "channel": "lexical",
-    "milliseconds": 14.07,
+    "milliseconds": 13.26,
     "rank": 1
   },
   {
     "query_class": "paraphrase",
     "channel": "vector",
-    "milliseconds": 43.33,
+    "milliseconds": 40.92,
     "rank": 2
   },
   {
     "query_class": "paraphrase",
     "channel": "hybrid",
-    "milliseconds": 53.74,
+    "milliseconds": 54.72,
     "rank": 1
   },
   {
     "query_class": "zero-overlap",
     "channel": "lexical",
-    "milliseconds": 13.4,
+    "milliseconds": 13.36,
     "rank": null
   },
   {
     "query_class": "zero-overlap",
     "channel": "vector",
-    "milliseconds": 42.82,
+    "milliseconds": 38.15,
     "rank": 1
   },
   {
     "query_class": "zero-overlap",
     "channel": "hybrid",
-    "milliseconds": 165.17,
+    "milliseconds": 54.5,
     "rank": 1
   }
 ]

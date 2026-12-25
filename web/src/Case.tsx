@@ -16,12 +16,16 @@ function message(err: unknown) {
   return err instanceof Error ? err.message : "Could not save this change."
 }
 
-export function ReportForm({user, done, close}: {user:Session, done:(c:Case)=>void, close:()=>void}) {
+export function ReportForm({user, done, close, refreshing, refreshError, retry}: {
+  user:Session, done:(c:Case)=>void, close:()=>void,
+  refreshing:boolean, refreshError:string, retry:()=>void
+}) {
   const [error,setError] = useState("")
   const [busy,setBusy] = useState(false)
+  const blocked = busy || refreshing || !!refreshError
   async function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    if (busy) return
+    if (blocked) return
     setBusy(true)
     setError("")
     const f = new FormData(e.currentTarget)
@@ -41,9 +45,14 @@ export function ReportForm({user, done, close}: {user:Session, done:(c:Case)=>vo
       <label>What went wrong?<textarea name="issue" required rows={2} minLength={3} maxLength={150}/></label>
       <label>What did you expect?<input name="expected" required minLength={2} maxLength={120}/></label>
       <label>What have you tried?<input name="tried" placeholder="Enter “Nothing yet” if this is your first check" required minLength={2} maxLength={120}/></label>
+      {refreshing && <p role="status">Refreshing the inbox…</p>}
+      {refreshError && <div>
+        <p role="alert">{refreshError} You can keep editing. Refresh the inbox before opening the case.</p>
+        <button type="button" onClick={retry}>Try again</button>
+      </div>}
       {error && <p role="alert">{error}</p>}
       <div className="actions">
-        <button className="primary" disabled={busy}>Open case<ArrowRight size={16} aria-hidden/></button>
+        <button className="primary" disabled={blocked}>Open case<ArrowRight size={16} aria-hidden/></button>
         <button type="button" onClick={close}>Cancel</button>
       </div>
     </form>

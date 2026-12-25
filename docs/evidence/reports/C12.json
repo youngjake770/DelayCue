@@ -1,7 +1,7 @@
 {
   "milestone": "C12",
-  "revision": "588f0c6a3a7a2b45483d466005b2b80cc0a712a59eb0ac4177be4f6eab9552b6",
-  "run_id": "12aba0dd54694051a420d162b7fc0c87",
+  "revision": "fc820992f3086f3ef63c9653cd7452b6fc2b4ab3dc1f70ca3d749956fb3d62c0",
+  "run_id": "f617ccbc88c644239fb94147f26681ba",
   "suites": {
     "access-withdrawal": {
       "passed": 6,
@@ -14,7 +14,7 @@
       "skipped": 0
     },
     "browser-journey": {
-      "passed": 4,
+      "passed": 5,
       "failed": 0,
       "skipped": 0
     },
@@ -576,6 +576,10 @@
     },
     "tests/test_C11.py::test_offline_recovery": {
       "suite": "accessible-layout",
+      "status": "passed"
+    },
+    "tests/test_C11.py::test_report_draft_survives_failed_inbox_refresh": {
+      "suite": "browser-journey",
       "status": "passed"
     },
     "tests/test_C11.py::test_independent_exercise_remains_unverified": {

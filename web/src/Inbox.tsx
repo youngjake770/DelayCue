@@ -152,9 +152,11 @@ export function Inbox({user, setUser}: {user:Session, setUser:(u:Session)=>void}
         {mayReport && <button id="order-report" className="report" onClick={()=>toggle("report")}><Plus size={18} aria-hidden/>Report a delivery issue</button>}
         {user.role === "lead" && <Controls user={user} clock={refresh} busy={busy}/>}
       </div>
-      {error ? <div role="alert" className="panel empty">
+      {reporting ? <ReportForm user={user} close={()=>toggle("")} done={next=>{ update(next); toggle(next.number) }}
+        refreshing={busy} refreshError={error} retry={()=>refresh()}/>
+      : error ? <div role="alert" className="panel empty">
         <p>{error}</p><button onClick={()=> refresh()}>Try again</button>
-      </div> : reporting ? <ReportForm user={user} close={()=>toggle("")} done={next=>{ update(next); toggle(next.number) }}/>
+      </div>
       : chosen ? <Delivery key={chosen.id} c={chosen} user={user} update={update} close={()=>toggle("")}/>
       : r && showingPickup ? <Pickup r={{...r,owner:lead}} user={user} close={()=>toggle("")}
         restore={user.role === "lead" && !busy ? ()=>refresh("restore") : undefined}>

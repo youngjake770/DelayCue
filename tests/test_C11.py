@@ -227,6 +227,56 @@ def test_offline_recovery():
         page.get_by_role("button",name="Try again").click()
         expect(page.locator("#decision")).to_have_text("Pickup at risk in 25 minutes")
 
+@pytest.mark.suite("browser-journey")
+def test_report_draft_survives_failed_inbox_refresh(request):
+    reset_database()
+    request.addfinalizer(reset_database)
+    with live() as chrome:
+        page = chrome.new_page(viewport={"width": 390, "height": 844}, has_touch=True)
+        submissions, errors = [], []
+        page.on("pageerror", lambda error: errors.append(type(error).__name__))
+        page.on("request", lambda req: submissions.append(req.method)
+                if req.url == ORIGIN + "/api/report" and req.method == "POST" else None)
+        page.goto(ORIGIN)
+        _button(page, "Risk inbox").tap()
+        _button(page, "Report a delivery issue").tap()
+        shipment = page.get_by_role("combobox", name="Shipment", exact=True)
+        shipment.select_option("5302")
+        issue = page.get_by_label("What went wrong?")
+        expected = page.get_by_label("What did you expect?")
+        tried = page.get_by_label("What have you tried?")
+        issue.fill("One pickup scan missing")
+        expected.fill("Two acceptance scans")
+        tried.fill("Checked the shipment summary")
+
+        # Drop one read. Retry must recover the inbox without submitting the form.
+        page.route("**/api/risk", lambda route: route.abort(), times=1)
+        _button(page, "Refresh").tap()
+        expect(page.get_by_role("alert")).to_contain_text("Workspace unavailable")
+        expect(_button(page, "Open case")).to_be_disabled()
+        expect(tried).to_have_value("Checked the shipment summary")
+        tried.fill("Checked the summary and manifest")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        with page.expect_response(ORIGIN + "/api/risk") as recovered:
+            _button(page, "Try again").tap()
+        assert recovered.value.ok
+        expect(page.get_by_role("alert")).to_have_count(0)
+        expect(_button(page, "Open case")).to_be_enabled()
+        expect(shipment).to_have_value("5302")
+        expect(issue).to_have_value("One pickup scan missing")
+        expect(expected).to_have_value("Two acceptance scans")
+        expect(tried).to_have_value("Checked the summary and manifest")
+        assert not submissions
+
+        with page.expect_response(ORIGIN + "/api/report") as saved:
+            _button(page, "Open case").tap()
+        assert saved.value.ok
+        expect(page.locator("#decision")).to_have_text("One pickup scan missing")
+        expect(page.get_by_role("article")).to_contain_text("Order #5302")
+        assert saved.value.json()["tried"] == "Checked the summary and manifest"
+        assert submissions == ["POST"] and not errors
+
+
 @pytest.mark.suite('handoff-evidence')
 def test_independent_exercise_remains_unverified():
     handoff=Path("docs/operator-exercise.md").read_text().lower()
