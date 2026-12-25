@@ -36,8 +36,8 @@ function useReport<T>(read:()=>Promise<T>, refreshOn?:unknown, workspace?:Worksp
   return {data, controls, reload, busy}
 }
 
-function Performance() {
-  const {data,controls} = useReport(reports.performance)
+function Performance({incidents}: {incidents:Case[]}) {
+  const {data,controls} = useReport(reports.performance, incidents)
   return <>
     <div className="row">
       <h2>Checklist performance</h2>
@@ -267,7 +267,7 @@ export function Evidence({user,incidents,workspace}: {user:Session,incidents:Cas
       </button>)}</nav>}
     {restricted || page === "Audit" ? <AuditLog user={user} workspace={workspace}/> :
       page === "Operations" ? <Operations user={user} incidents={incidents} workspace={workspace}/> : page === "Verify outcomes" ? <Outcomes user={user} incidents={incidents}/> :
-      page === "Performance" ? <Performance/> : page === "Evaluation" ? <EvaluationCard/> :
+      page === "Performance" ? <Performance incidents={incidents}/> : page === "Evaluation" ? <EvaluationCard/> :
       <ReviewQueue user={user} incidents={incidents} workspace={workspace}/>}
   </main>
 }

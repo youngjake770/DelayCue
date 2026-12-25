@@ -887,3 +887,35 @@ def test_escape_preserves_composing_draft(request, view):
         expect(field).to_have_count(0)
         expect(entry).to_be_focused()
         assert not errors
+
+
+@pytest.mark.suite("browser-journey")
+def test_performance_tracks_workspace_refresh(request):
+    from test_C05 import ask, publish, report_case
+
+    reset_database()
+    request.addfinalizer(reset_database)
+    _, ben, reviewer, _, second, checklist = publish()
+    # The first two requests preceded publication. Neither of these two matches.
+    for number in ("5303", "5304"):
+        assert not ask(ben, report_case(ben, number))["step"]
+
+    errors = []
+    with live() as chrome:
+        eng = _session(chrome, errors, "eng")
+        _button(eng, "Performance").click()
+        matches = eng.locator("dl.metrics div").filter(has_text="Approved matches / eligible").locator("dd")
+        expect(matches).to_have_text("Suppressed")
+
+        # The fifth case makes request totals visible without advancing the clock.
+        assert ask(ben, report_case(ben, "5305"))["version"] == checklist["version"]
+        totals = reviewer.get("/api/performance").json()
+        assert (totals["matched"], totals["eligible"]) == (1, 5)
+        _button(eng, "Refresh").click()
+        expect(matches).to_have_text("1 / 5")
+
+        assert ask(ben, second)["version"] == checklist["version"]
+        _button(eng, "Refresh report").click()
+        expect(matches).to_have_text("2 / 6")
+        expect(eng.locator('a[href="/api/export"]')).to_have_count(0)
+        assert not errors

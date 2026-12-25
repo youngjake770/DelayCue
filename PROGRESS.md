@@ -755,3 +755,23 @@ On `4979d91a8bc1fb856bbded63daf8411e6b8a708d754b2c1abac56921e851f5b6`, `make gat
 `python3 tools/delaycue_steps.py verify C12` passed 135 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `7034c9958bc5442f83859ab42f40a891` covered `4979d91a8bc1fb856bbded63daf8411e6b8a708d754b2c1abac56921e851f5b6`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 7 of 288 comparisons with the previous run.
 
 The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.
+
+## Core 1.0 maintenance · C11 Performance refresh
+
+### 1 · Reproduce stale request totals
+
+On `17e92af61d40def1f324c6f1def9bf30957d171434b800fafb04694a1990093d`, `make gate-C11` passed the 24 prior checks. In the new `tests/test_C11.py` check, a fifth case brought the Performance API to one approved match in five eligible requests. The open report still displayed “Suppressed” after the engineer used the toolbar refresh. The proposed `ci/inventory.json` retains all 135 earlier tests.
+
+Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, use the refreshed case list in `web/src/Reports.tsx`, rebuild the UI and run `make gate-C11`, `make gate-C06` and `make test-static`.
+
+### 2 · Update Performance when the workspace refreshes
+
+In `web/src/Reports.tsx`, Performance now reloads when the workspace replaces its case list. With the demo clock paused, a toolbar refresh showed one match in five requests on the report. A later request and a report refresh showed two matches in six. The CSV stayed hidden because the version had fewer than five attempted cases.
+
+On `f2ff3609ae3024dc936ea1a02f0f4aab520e0c03279a0a360aeddb437a0151c6`, `make gate-C11` passed 25 checks and 12 web tests. `make gate-C06` passed five checks. `make test-static` found zero policy violations and three reviewed exceptions in 28 files. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Next, run `python3 tools/delaycue_steps.py verify C12` and inspect `build/reports/` before archiving.
+
+### 3 · Verify the Performance refresh and close C12
+
+`python3 tools/delaycue_steps.py verify C12` passed 136 Python checks across 37 suites with zero failures or skips, plus all 12 web tests. Run `3e2fb9c4c21f4671938c4395b73d2353` covered `f2ff3609ae3024dc936ea1a02f0f4aab520e0c03279a0a360aeddb437a0151c6`. Both Bandit passes matched the standalone checks. The six layout checks found no overflow or browser errors. Restore passed and all three purges left zero copies. Across 288 comparisons the local models preserved decisions, citations, top-three recall and fallback choices. Search rank changed in 23 of 288 comparisons with the previous run.
+
+The [acceptance record](docs/acceptance.md), [results](docs/results.md) and [handoff](docs/handoff.md) describe this run. All 31 [report digests](docs/evidence/reports/manifest.json) and 24 frozen inputs verified. Schema `migrations/010c.sql`, model manifests and index generation 1 are unchanged. Independent review and the operator exercise remain pending. Stop at Core 1.0 with all future releases inactive.

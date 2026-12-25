@@ -13,8 +13,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 17.930296002305113,
-  "latency_ms": 344.70427299675066,
+  "retrieval_ms": 14.451511000515893,
+  "latency_ms": 217.47544199752156,
   "helpful": null
  },
  {
@@ -31,8 +31,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 69.260543998098,
-  "latency_ms": 1094.160799999372,
+  "retrieval_ms": 57.14017600257648,
+  "latency_ms": 1061.0016179998638,
   "helpful": null
  },
  {
@@ -49,8 +49,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 53.118157004064415,
-  "latency_ms": 264.3218580051325,
+  "retrieval_ms": 55.199186004756484,
+  "latency_ms": 281.8518890053383,
   "helpful": null
  },
  {
@@ -67,8 +67,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 43.34355399623746,
-  "latency_ms": 224.25221799494466,
+  "retrieval_ms": 39.42990900395671,
+  "latency_ms": 244.0137230005348,
   "helpful": null
  },
  {
@@ -85,8 +85,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 46.07267700339435,
-  "latency_ms": 91.47325599769829,
+  "retrieval_ms": 48.29007999796886,
+  "latency_ms": 105.27395300596254,
   "helpful": null
  },
  {
@@ -103,8 +103,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 67.29022999934386,
-  "latency_ms": 97.86678899399703,
+  "retrieval_ms": 48.71319600351853,
+  "latency_ms": 100.09451299993088,
   "helpful": null
  },
  {
@@ -121,8 +121,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 36.11111000645906,
-  "latency_ms": 114.86960900219856,
+  "retrieval_ms": 36.68327500054147,
+  "latency_ms": 98.85007800039602,
   "helpful": null
  },
  {
@@ -139,8 +139,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.13887999963481,
-  "latency_ms": 95.85001400409965,
+  "retrieval_ms": 11.481269997602794,
+  "latency_ms": 112.56854700332042,
   "helpful": null
  },
  {
@@ -157,8 +157,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 25.38541600370081,
-  "latency_ms": 105.97245399549138,
+  "retrieval_ms": 24.736858998949174,
+  "latency_ms": 151.53745399584295,
   "helpful": null
  },
  {
@@ -175,8 +175,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 17.02478399965912,
-  "latency_ms": 72.31037299789023,
+  "retrieval_ms": 24.918709001212846,
+  "latency_ms": 67.41221799893538,
   "helpful": null
  },
  {
@@ -193,8 +193,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 12.749908994010184,
-  "latency_ms": 71.24371900135884,
+  "retrieval_ms": 13.766942000074778,
+  "latency_ms": 69.04173699876992,
   "helpful": null
  },
  {
@@ -211,8 +211,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 20.08770300017204,
-  "latency_ms": 67.55234800220933,
+  "retrieval_ms": 20.86336199863581,
+  "latency_ms": 65.89928800531197,
   "helpful": null
  },
  {
@@ -229,8 +229,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 52.926525997463614,
-  "latency_ms": 227.96878699591616,
+  "retrieval_ms": 48.471870002686046,
+  "latency_ms": 221.32769400195684,
   "helpful": null
  },
  {
@@ -247,8 +247,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 50.204985003801994,
-  "latency_ms": 214.87824200448813,
+  "retrieval_ms": 29.980580999108497,
+  "latency_ms": 190.80650599789806,
   "helpful": null
  },
  {
@@ -265,8 +265,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 39.63928400480654,
-  "latency_ms": 543.8975889992435,
+  "retrieval_ms": 40.93920099694515,
+  "latency_ms": 568.8371750002261,
   "helpful": null
  },
  {
@@ -283,8 +283,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.657767004682682,
-  "latency_ms": 153.8368809997337,
+  "retrieval_ms": 10.824706005223561,
+  "latency_ms": 144.9504589982098,
   "helpful": null
  },
  {
@@ -301,8 +301,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 18.69804900343297,
-  "latency_ms": 64.8493859989685,
+  "retrieval_ms": 20.701451001514215,
+  "latency_ms": 71.93196699518012,
   "helpful": null
  },
  {
@@ -319,8 +319,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.041707995696925,
-  "latency_ms": 64.81415300368099,
+  "retrieval_ms": 10.896494997723494,
+  "latency_ms": 68.96030499774497,
   "helpful": null
  },
  {
@@ -337,8 +337,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 19.67501900071511,
-  "latency_ms": 85.90295699832495,
+  "retrieval_ms": 19.47493899933761,
+  "latency_ms": 77.36022800236242,
   "helpful": null
  },
  {
@@ -355,8 +355,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.02734099549707,
-  "latency_ms": 74.47904599393951,
+  "retrieval_ms": 9.296771997469477,
+  "latency_ms": 70.52604600175982,
   "helpful": null
  },
  {
@@ -373,8 +373,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.021979003795423,
-  "latency_ms": 65.96646799880546,
+  "retrieval_ms": 9.837290999712422,
+  "latency_ms": 73.73365500097862,
   "helpful": null
  },
  {
@@ -391,8 +391,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 4.266953001206275,
-  "latency_ms": 70.00958199932938,
+  "retrieval_ms": 4.263466995325871,
+  "latency_ms": 70.1672039940604,
   "helpful": null
  },
  {
@@ -409,8 +409,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.112430001958273,
-  "latency_ms": 69.80167599976994,
+  "retrieval_ms": 9.785112000827212,
+  "latency_ms": 69.02479300333653,
   "helpful": null
  },
  {
@@ -427,8 +427,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 4.9770670011639595,
-  "latency_ms": 66.45221300277626,
+  "retrieval_ms": 5.351535997760948,
+  "latency_ms": 66.07437400089111,
   "helpful": null
  },
  {
@@ -445,8 +445,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 42.54951199982315,
-  "latency_ms": 210.0070520027657,
+  "retrieval_ms": 42.03338799561607,
+  "latency_ms": 204.89506699959747,
   "helpful": null
  },
  {
@@ -456,15 +456,15 @@
   "method": "A",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.223072997177951,
-  "latency_ms": 148.0654390034033,
+  "retrieval_ms": 10.704613996495027,
+  "latency_ms": 145.91090300382348,
   "helpful": null
  },
  {
@@ -481,8 +481,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 44.68988400185481,
-  "latency_ms": 510.96005299768876,
+  "retrieval_ms": 41.7076250014361,
+  "latency_ms": 551.3443840027321,
   "helpful": null
  },
  {
@@ -499,8 +499,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 27.993547002552077,
-  "latency_ms": 163.61041300115176,
+  "retrieval_ms": 31.409893003001343,
+  "latency_ms": 176.79203899751883,
   "helpful": null
  },
  {
@@ -510,15 +510,15 @@
   "method": "C",
   "expected": "escalate",
   "actual": "escalate",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": false,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.370407997921575,
-  "latency_ms": 66.11516299744835,
+  "retrieval_ms": 120.4955319990404,
+  "latency_ms": 77.76958899921738,
   "helpful": null
  },
  {
@@ -535,8 +535,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 27.69084800092969,
-  "latency_ms": 97.68108099524397,
+  "retrieval_ms": 47.103427998081315,
+  "latency_ms": 76.1412020001444,
   "helpful": null
  },
  {
@@ -546,15 +546,15 @@
   "method": "A",
   "expected": "escalate",
   "actual": "escalate",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": false,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.796927995921578,
-  "latency_ms": 69.1332339993096,
+  "retrieval_ms": 11.61225899704732,
+  "latency_ms": 74.97168999543646,
   "helpful": null
  },
  {
@@ -564,15 +564,15 @@
   "method": "B",
   "expected": "escalate",
   "actual": "escalate",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": false,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 46.74282399355434,
-  "latency_ms": 66.62377300381195,
+  "retrieval_ms": 46.457169999484904,
+  "latency_ms": 99.150814996392,
   "helpful": null
  },
  {
@@ -589,8 +589,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.694371998193674,
-  "latency_ms": 123.22680100623984,
+  "retrieval_ms": 18.333400003029965,
+  "latency_ms": 185.24019500182476,
   "helpful": null
  },
  {
@@ -607,8 +607,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.45410499727586,
-  "latency_ms": 190.00282500201138,
+  "retrieval_ms": 66.62290499662049,
+  "latency_ms": 191.9397990059224,
   "helpful": null
  },
  {
@@ -625,8 +625,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 28.722091003146488,
-  "latency_ms": 209.5129840017762,
+  "retrieval_ms": 30.4346999982954,
+  "latency_ms": 178.03504200128373,
   "helpful": null
  },
  {
@@ -643,8 +643,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 41.28579900134355,
-  "latency_ms": 526.8898689973867,
+  "retrieval_ms": 53.35556800127961,
+  "latency_ms": 571.509628003696,
   "helpful": null
  },
  {
@@ -661,8 +661,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 41.972758997872006,
-  "latency_ms": 70.58342000527773,
+  "retrieval_ms": 41.90373200253816,
+  "latency_ms": 72.39057100377977,
   "helpful": null
  },
  {
@@ -679,8 +679,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.27090499701444,
-  "latency_ms": 69.96737800363917,
+  "retrieval_ms": 9.754083999723662,
+  "latency_ms": 74.76354499522131,
   "helpful": null
  },
  {
@@ -697,8 +697,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 38.8293279975187,
-  "latency_ms": 76.53526400099508,
+  "retrieval_ms": 41.08191699924646,
+  "latency_ms": 71.14578499749769,
   "helpful": null
  },
  {
@@ -715,8 +715,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 32.76063700468512,
-  "latency_ms": 76.8830520028132,
+  "retrieval_ms": 31.725699998787604,
+  "latency_ms": 70.32318499841494,
   "helpful": null
  },
  {
@@ -733,8 +733,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 42.59679399547167,
-  "latency_ms": 210.63297899672762,
+  "retrieval_ms": 39.41927800042322,
+  "latency_ms": 196.47619999886956,
   "helpful": null
  },
  {
@@ -744,15 +744,15 @@
   "method": "A",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.794208996230736,
-  "latency_ms": 154.46417999919504,
+  "retrieval_ms": 9.859561003395356,
+  "latency_ms": 147.3252349969698,
   "helpful": null
  },
  {
@@ -769,8 +769,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 33.20649199304171,
-  "latency_ms": 194.40413999836892,
+  "retrieval_ms": 29.670406998775434,
+  "latency_ms": 182.92266000207746,
   "helpful": null
  },
  {
@@ -787,8 +787,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": true,
-  "retrieval_ms": 43.917513998167124,
-  "latency_ms": 408.06535599404015,
+  "retrieval_ms": 52.18062899803044,
+  "latency_ms": 548.5822400005418,
   "helpful": null
  },
  {
@@ -805,8 +805,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.04758300021058,
-  "latency_ms": 78.53707600588677,
+  "retrieval_ms": 9.318906006228644,
+  "latency_ms": 113.14019899873529,
   "helpful": null
  },
  {
@@ -823,8 +823,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 36.37978799815755,
-  "latency_ms": 72.48398900264874,
+  "retrieval_ms": 47.059953001735266,
+  "latency_ms": 96.8578370011528,
   "helpful": null
  },
  {
@@ -841,8 +841,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 25.080125000386033,
-  "latency_ms": 73.30246899800841,
+  "retrieval_ms": 29.55488199950196,
+  "latency_ms": 80.4172389980522,
   "helpful": null
  },
  {
@@ -859,8 +859,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 35.848662999342196,
-  "latency_ms": 71.175046999997,
+  "retrieval_ms": 36.94507099862676,
+  "latency_ms": 81.15475600061473,
   "helpful": null
  },
  {
@@ -877,8 +877,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.162146001879591,
-  "latency_ms": 126.73103700217325,
+  "retrieval_ms": 10.30310700298287,
+  "latency_ms": 139.2653610018897,
   "helpful": null
  },
  {
@@ -895,8 +895,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 41.52091500145616,
-  "latency_ms": 172.1830550013692,
+  "retrieval_ms": 63.20013100048527,
+  "latency_ms": 201.83056500536622,
   "helpful": null
  },
  {
@@ -913,8 +913,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 29.130570001143496,
-  "latency_ms": 106.96588200516999,
+  "retrieval_ms": 33.8713960009045,
+  "latency_ms": 119.73203899833607,
   "helpful": null
  },
  {
@@ -931,8 +931,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 39.61704100220231,
-  "latency_ms": 442.2245120003936,
+  "retrieval_ms": 60.80340899643488,
+  "latency_ms": 679.2454390015337,
   "helpful": null
  },
  {
@@ -949,8 +949,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 30.903122999006882,
-  "latency_ms": 179.28696599847171,
+  "retrieval_ms": 33.04239400313236,
+  "latency_ms": 175.3924289951101,
   "helpful": null
  },
  {
@@ -967,8 +967,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.175711999181658,
-  "latency_ms": 153.142814997409,
+  "retrieval_ms": 11.631326997303404,
+  "latency_ms": 161.41506699932506,
   "helpful": null
  },
  {
@@ -978,15 +978,15 @@
   "method": "B",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 53.539897002337966,
-  "latency_ms": 231.19420500006527,
+  "retrieval_ms": 47.76202100038063,
+  "latency_ms": 207.5127110001631,
   "helpful": null
  },
  {
@@ -996,15 +996,15 @@
   "method": "C",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 51.77875800291076,
-  "latency_ms": 460.24760699947365,
+  "retrieval_ms": 45.11556700163055,
+  "latency_ms": 496.1039530026028,
   "helpful": null
  },
  {
@@ -1021,8 +1021,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.501428002200555,
-  "latency_ms": 10.42865400086157,
+  "retrieval_ms": 11.351973997079767,
+  "latency_ms": 11.337298994476441,
   "helpful": null
  },
  {
@@ -1039,8 +1039,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.024800999322906,
-  "latency_ms": 12.482594996981788,
+  "retrieval_ms": 13.370852997468319,
+  "latency_ms": 13.475943000230473,
   "helpful": null
  },
  {
@@ -1057,8 +1057,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 26.993280996975955,
-  "latency_ms": 11.376830996596254,
+  "retrieval_ms": 32.28190699883271,
+  "latency_ms": 15.361457997641992,
   "helpful": null
  },
  {
@@ -1075,8 +1075,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 26.721109003119636,
-  "latency_ms": 12.802478995581623,
+  "retrieval_ms": 29.895188003138173,
+  "latency_ms": 13.239368003269192,
   "helpful": null
  },
  {
@@ -1093,8 +1093,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.07326699845726,
-  "latency_ms": 267.82661500328686,
+  "retrieval_ms": 45.990252001502085,
+  "latency_ms": 278.92505500494735,
   "helpful": null
  },
  {
@@ -1111,8 +1111,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 54.10577300062869,
-  "latency_ms": 551.281589003338,
+  "retrieval_ms": 60.46635899838293,
+  "latency_ms": 737.6617119953153,
   "helpful": null
  },
  {
@@ -1129,8 +1129,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.244448993646074,
-  "latency_ms": 228.80230299779214,
+  "retrieval_ms": 13.478911001584493,
+  "latency_ms": 253.72123799752444,
   "helpful": null
  },
  {
@@ -1147,8 +1147,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 71.2586109948461,
-  "latency_ms": 284.2350249993615,
+  "retrieval_ms": 58.77768500067759,
+  "latency_ms": 313.7874359963462,
   "helpful": null
  },
  {
@@ -1165,8 +1165,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 54.576115995587315,
-  "latency_ms": 603.7441629960085,
+  "retrieval_ms": 55.49108300328953,
+  "latency_ms": 541.7469039966818,
   "helpful": null
  },
  {
@@ -1183,8 +1183,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.504873000783846,
-  "latency_ms": 183.9525359973777,
+  "retrieval_ms": 12.810384003387298,
+  "latency_ms": 177.62203500024043,
   "helpful": null
  },
  {
@@ -1201,8 +1201,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 40.56941300223116,
-  "latency_ms": 214.01944299577735,
+  "retrieval_ms": 36.754322005435824,
+  "latency_ms": 403.29095799825154,
   "helpful": null
  },
  {
@@ -1219,8 +1219,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 55.363708997901995,
-  "latency_ms": 235.0907959989854,
+  "retrieval_ms": 55.33393500081729,
+  "latency_ms": 250.16450600378448,
   "helpful": null
  },
  {
@@ -1237,8 +1237,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 44.13578399544349,
-  "latency_ms": 112.94051799632143,
+  "retrieval_ms": 50.90118099906249,
+  "latency_ms": 117.6061980004306,
   "helpful": null
  },
  {
@@ -1255,8 +1255,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 45.37861599965254,
-  "latency_ms": 128.35750699741766,
+  "retrieval_ms": 46.560105998651125,
+  "latency_ms": 113.17307499848539,
   "helpful": null
  },
  {
@@ -1273,8 +1273,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 33.76752100302838,
-  "latency_ms": 119.0298419969622,
+  "retrieval_ms": 32.5298620009562,
+  "latency_ms": 117.19567800173536,
   "helpful": null
  },
  {
@@ -1291,8 +1291,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.274074997345451,
-  "latency_ms": 78.46830999915255,
+  "retrieval_ms": 12.257706999662332,
+  "latency_ms": 99.62872799951583,
   "helpful": null
  },
  {
@@ -1309,8 +1309,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 20.673710001574364,
-  "latency_ms": 63.04753600124968,
+  "retrieval_ms": 24.018350995902438,
+  "latency_ms": 78.67499399435474,
   "helpful": null
  },
  {
@@ -1327,8 +1327,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 8.940219995565712,
-  "latency_ms": 67.73440499819117,
+  "retrieval_ms": 9.642475000873674,
+  "latency_ms": 78.74257700314047,
   "helpful": null
  },
  {
@@ -1345,8 +1345,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 19.67696999781765,
-  "latency_ms": 69.39347699517384,
+  "retrieval_ms": 25.217137001163792,
+  "latency_ms": 71.74384099926101,
   "helpful": null
  },
  {
@@ -1363,8 +1363,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.453331997268833,
-  "latency_ms": 74.22467399737798,
+  "retrieval_ms": 10.599785993690602,
+  "latency_ms": 76.22085100592813,
   "helpful": null
  },
  {
@@ -1381,8 +1381,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 19.72470300097484,
-  "latency_ms": 71.15671700012172,
+  "retrieval_ms": 19.56186900497414,
+  "latency_ms": 70.90207700093742,
   "helpful": null
  },
  {
@@ -1399,8 +1399,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.325588002160657,
-  "latency_ms": 77.06644800055074,
+  "retrieval_ms": 9.417814995686058,
+  "latency_ms": 71.3494890005677,
   "helpful": null
  },
  {
@@ -1417,8 +1417,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.274885001010261,
-  "latency_ms": 76.77299300121376,
+  "retrieval_ms": 10.143735002202448,
+  "latency_ms": 62.64470399764832,
   "helpful": null
  },
  {
@@ -1435,8 +1435,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 37.57766199851176,
-  "latency_ms": 78.85809100116603,
+  "retrieval_ms": 20.323472999734804,
+  "latency_ms": 69.07936600327957,
   "helpful": null
  },
  {
@@ -1453,8 +1453,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 22.281254998233635,
-  "latency_ms": 67.53512299474096,
+  "retrieval_ms": 25.54364100069506,
+  "latency_ms": 196.56054700317327,
   "helpful": null
  },
  {
@@ -1471,8 +1471,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.27654399513267,
-  "latency_ms": 64.89270000020042,
+  "retrieval_ms": 12.58510300249327,
+  "latency_ms": 84.41567499539815,
   "helpful": null
  },
  {
@@ -1489,8 +1489,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 22.46199900400825,
-  "latency_ms": 71.3067239994416,
+  "retrieval_ms": 24.907168000936508,
+  "latency_ms": 68.88622300175484,
   "helpful": null
  },
  {
@@ -1507,8 +1507,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.185340998054016,
-  "latency_ms": 70.26344400219386,
+  "retrieval_ms": 15.226913994411007,
+  "latency_ms": 77.68741399922874,
   "helpful": null
  },
  {
@@ -1525,8 +1525,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 12.209787004394457,
-  "latency_ms": 72.14113800000632,
+  "retrieval_ms": 10.53598900034558,
+  "latency_ms": 70.94622800650541,
   "helpful": null
  },
  {
@@ -1543,8 +1543,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 24.979289999464527,
-  "latency_ms": 78.57767200039234,
+  "retrieval_ms": 21.640869999828283,
+  "latency_ms": 76.29614699544618,
   "helpful": null
  },
  {
@@ -1561,8 +1561,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 26.164283997786697,
-  "latency_ms": 73.98800600640243,
+  "retrieval_ms": 22.610127001826186,
+  "latency_ms": 83.40879499883158,
   "helpful": null
  },
  {
@@ -1579,8 +1579,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 22.20718299940927,
-  "latency_ms": 68.14446499629412,
+  "retrieval_ms": 15.084431994182523,
+  "latency_ms": 73.70572299987543,
   "helpful": null
  },
  {
@@ -1597,8 +1597,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 32.85919599875342,
-  "latency_ms": 192.32638899848098,
+  "retrieval_ms": 33.6057320018881,
+  "latency_ms": 177.06966799596557,
   "helpful": null
  },
  {
@@ -1615,8 +1615,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.364346999267582,
-  "latency_ms": 157.31865899579134,
+  "retrieval_ms": 10.46022999798879,
+  "latency_ms": 144.35619200230576,
   "helpful": null
  },
  {
@@ -1633,8 +1633,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 50.07096299959812,
-  "latency_ms": 219.00264999567298,
+  "retrieval_ms": 42.441830002644565,
+  "latency_ms": 208.70983600616455,
   "helpful": null
  },
  {
@@ -1651,8 +1651,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 42.63662399898749,
-  "latency_ms": 665.2050159973442,
+  "retrieval_ms": 41.4888509985758,
+  "latency_ms": 606.2066270023934,
   "helpful": null
  },
  {
@@ -1669,8 +1669,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 49.72555000131251,
-  "latency_ms": 212.23189600277692,
+  "retrieval_ms": 68.88045899540884,
+  "latency_ms": 205.21880299929762,
   "helpful": null
  },
  {
@@ -1687,8 +1687,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 12.22175000293646,
-  "latency_ms": 149.6551729942439,
+  "retrieval_ms": 10.59312500001397,
+  "latency_ms": 133.7260919972323,
   "helpful": null
  },
  {
@@ -1705,8 +1705,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 44.81559299892979,
-  "latency_ms": 570.602546002192,
+  "retrieval_ms": 43.11612599849468,
+  "latency_ms": 471.802508996916,
   "helpful": null
  },
  {
@@ -1723,8 +1723,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 42.17438100022264,
-  "latency_ms": 205.01250699453522,
+  "retrieval_ms": 39.35100800299551,
+  "latency_ms": 213.77096200012602,
   "helpful": null
  },
  {
@@ -1741,8 +1741,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 31.90467899548821,
-  "latency_ms": 189.8716970026726,
+  "retrieval_ms": 31.6037390002748,
+  "latency_ms": 186.67984400235582,
   "helpful": null
  },
  {
@@ -1752,15 +1752,15 @@
   "method": "A",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.256993999064434,
-  "latency_ms": 149.5196539981407,
+  "retrieval_ms": 12.337041000137106,
+  "latency_ms": 175.8996450007544,
   "helpful": null
  },
  {
@@ -1770,15 +1770,15 @@
   "method": "C",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 44.4921529997373,
-  "latency_ms": 803.4293460004847,
+  "retrieval_ms": 39.1531639979803,
+  "latency_ms": 500.854731995787,
   "helpful": null
  },
  {
@@ -1788,15 +1788,15 @@
   "method": "B",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 45.890790002886206,
-  "latency_ms": 207.31500400142977,
+  "retrieval_ms": 44.763752004655544,
+  "latency_ms": 192.978803999722,
   "helpful": null
  },
  {
@@ -1813,8 +1813,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.910624005191494,
-  "latency_ms": 76.5641100006178,
+  "retrieval_ms": 8.972981995611917,
+  "latency_ms": 67.99460700131021,
   "helpful": null
  },
  {
@@ -1831,8 +1831,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 4.157275994657539,
-  "latency_ms": 70.39994999649934,
+  "retrieval_ms": 4.050055002153385,
+  "latency_ms": 69.99861900112592,
   "helpful": null
  },
  {
@@ -1849,8 +1849,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.652632998244371,
-  "latency_ms": 83.13169200118864,
+  "retrieval_ms": 9.302459999162238,
+  "latency_ms": 64.18892800138565,
   "helpful": null
  },
  {
@@ -1867,8 +1867,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 5.507370995474048,
-  "latency_ms": 69.2088350042468,
+  "retrieval_ms": 5.090448998089414,
+  "latency_ms": 67.85621299786726,
   "helpful": null
  },
  {
@@ -1885,8 +1885,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.466515999927651,
-  "latency_ms": 91.20067099865992,
+  "retrieval_ms": 10.216034002951346,
+  "latency_ms": 108.77818000153638,
   "helpful": null
  },
  {
@@ -1903,8 +1903,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 27.649003997794352,
-  "latency_ms": 78.09457200346515,
+  "retrieval_ms": 102.52934500022093,
+  "latency_ms": 94.96219399443362,
   "helpful": null
  },
  {
@@ -1921,8 +1921,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 25.449043001572136,
-  "latency_ms": 72.7260319981724,
+  "retrieval_ms": 19.784417003393173,
+  "latency_ms": 66.95433199638501,
   "helpful": null
  },
  {
@@ -1939,8 +1939,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.625066006265115,
-  "latency_ms": 98.13314100028947,
+  "retrieval_ms": 8.91522299934877,
+  "latency_ms": 68.60242299444508,
   "helpful": null
  },
  {
@@ -1950,15 +1950,15 @@
   "method": "A",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 19.39608399698045,
-  "latency_ms": 146.77452699834248,
+  "retrieval_ms": 11.816311001894064,
+  "latency_ms": 163.30903099878924,
   "helpful": null
  },
  {
@@ -1975,8 +1975,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 31.122203996346798,
-  "latency_ms": 122.02833899937104,
+  "retrieval_ms": 43.850677997397725,
+  "latency_ms": 129.79983200057177,
   "helpful": null
  },
  {
@@ -1993,8 +1993,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 40.86207499494776,
-  "latency_ms": 638.8117719980073,
+  "retrieval_ms": 46.1572059939499,
+  "latency_ms": 492.99896299635293,
   "helpful": null
  },
  {
@@ -2011,8 +2011,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 48.00311000144575,
-  "latency_ms": 207.99919600540306,
+  "retrieval_ms": 41.76658100186614,
+  "latency_ms": 196.29850699857343,
   "helpful": null
  },
  {
@@ -2029,8 +2029,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 33.73282800021116,
-  "latency_ms": 74.9735450008302,
+  "retrieval_ms": 29.795438997098245,
+  "latency_ms": 69.06712199997855,
   "helpful": null
  },
  {
@@ -2047,8 +2047,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.897293999732938,
-  "latency_ms": 73.14872199640376,
+  "retrieval_ms": 11.163429000589531,
+  "latency_ms": 74.27247699524742,
   "helpful": null
  },
  {
@@ -2065,8 +2065,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 45.22608399565797,
-  "latency_ms": 76.92060500266962,
+  "retrieval_ms": 43.192821998673026,
+  "latency_ms": 68.60049600072671,
   "helpful": null
  },
  {
@@ -2083,8 +2083,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 63.74118399980944,
-  "latency_ms": 68.9479790016776,
+  "retrieval_ms": 42.512731000897475,
+  "latency_ms": 77.17548799701035,
   "helpful": null
  },
  {
@@ -2101,8 +2101,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 28.357957999105565,
-  "latency_ms": 81.02968699677149,
+  "retrieval_ms": 30.53686299972469,
+  "latency_ms": 159.27956700033974,
   "helpful": null
  },
  {
@@ -2119,8 +2119,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 8.927731003495865,
-  "latency_ms": 80.24547999957576,
+  "retrieval_ms": 10.026362004282419,
+  "latency_ms": 84.59405999747105,
   "helpful": null
  },
  {
@@ -2137,8 +2137,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 37.47585199744208,
-  "latency_ms": 81.03734900214477,
+  "retrieval_ms": 45.37472700030776,
+  "latency_ms": 111.82404899591347,
   "helpful": null
  },
  {
@@ -2155,8 +2155,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 37.86715899332194,
-  "latency_ms": 80.80140200036112,
+  "retrieval_ms": 36.00008800276555,
+  "latency_ms": 77.47283899516333,
   "helpful": null
  },
  {
@@ -2173,8 +2173,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 31.950828997651115,
-  "latency_ms": 182.96939299762016,
+  "retrieval_ms": 29.28616799908923,
+  "latency_ms": 186.61990900000092,
   "helpful": null
  },
  {
@@ -2191,8 +2191,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 47.687883001344744,
-  "latency_ms": 363.2518259983044,
+  "retrieval_ms": 40.795369997795206,
+  "latency_ms": 206.6075729962904,
   "helpful": null
  },
  {
@@ -2209,8 +2209,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 56.3300909998361,
-  "latency_ms": 607.5370559992734,
+  "retrieval_ms": 45.28740500245476,
+  "latency_ms": 492.5475909985835,
   "helpful": null
  },
  {
@@ -2227,8 +2227,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.580026003182866,
-  "latency_ms": 113.65712199767586,
+  "retrieval_ms": 10.208171996055171,
+  "latency_ms": 102.73383599997032,
   "helpful": null
  },
  {
@@ -2245,8 +2245,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.296979006147012,
-  "latency_ms": 91.10299399617361,
+  "retrieval_ms": 11.03360200067982,
+  "latency_ms": 86.00201700028265,
   "helpful": null
  },
  {
@@ -2263,8 +2263,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 45.7154950054246,
-  "latency_ms": 82.61051299632527,
+  "retrieval_ms": 39.61950200027786,
+  "latency_ms": 90.20201900420943,
   "helpful": null
  },
  {
@@ -2281,8 +2281,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 38.164710997079965,
-  "latency_ms": 92.5652000005357,
+  "retrieval_ms": 40.75333900254918,
+  "latency_ms": 88.61918099864852,
   "helpful": null
  },
  {
@@ -2299,8 +2299,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 30.021227001270745,
-  "latency_ms": 89.41676200629445,
+  "retrieval_ms": 28.409810998709872,
+  "latency_ms": 104.98602900042897,
   "helpful": null
  },
  {
@@ -2317,8 +2317,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 44.72637899743859,
-  "latency_ms": 183.29692300176248,
+  "retrieval_ms": 44.20396599743981,
+  "latency_ms": 195.56576799368486,
   "helpful": null
  },
  {
@@ -2335,8 +2335,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.895275005372241,
-  "latency_ms": 164.54700699978275,
+  "retrieval_ms": 11.354955997376237,
+  "latency_ms": 154.03120600240072,
   "helpful": null
  },
  {
@@ -2353,8 +2353,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 45.98572499526199,
-  "latency_ms": 660.9205899949302,
+  "retrieval_ms": 48.92877499514725,
+  "latency_ms": 459.1756760055432,
   "helpful": null
  },
  {
@@ -2371,8 +2371,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 44.14332500164164,
-  "latency_ms": 122.48101000295719,
+  "retrieval_ms": 31.315505999373272,
+  "latency_ms": 122.0004950009752,
   "helpful": null
  },
  {
@@ -2389,8 +2389,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.029537000169512,
-  "latency_ms": 11.981085001025349,
+  "retrieval_ms": 14.125132001936436,
+  "latency_ms": 11.265211003774311,
   "helpful": null
  },
  {
@@ -2407,8 +2407,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 30.75413900660351,
-  "latency_ms": 13.96698399912566,
+  "retrieval_ms": 29.629353004565928,
+  "latency_ms": 20.117708001635037,
   "helpful": null
  },
  {
@@ -2425,8 +2425,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 30.777693005802575,
-  "latency_ms": 14.681325003039092,
+  "retrieval_ms": 28.216582999448292,
+  "latency_ms": 12.963881999894511,
   "helpful": null
  },
  {
@@ -2443,8 +2443,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.362913003424183,
-  "latency_ms": 17.039397003827617,
+  "retrieval_ms": 13.806290000502486,
+  "latency_ms": 12.71743899997091,
   "helpful": null
  },
  {
@@ -2461,8 +2461,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 68.92211400554515,
-  "latency_ms": 187.02702500013402,
+  "retrieval_ms": 48.97530099697178,
+  "latency_ms": 143.86987699981546,
   "helpful": null
  },
  {
@@ -2479,8 +2479,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 67.654032005521,
-  "latency_ms": 131.1974199998076,
+  "retrieval_ms": 50.40637400088599,
+  "latency_ms": 140.7662959973095,
   "helpful": null
  },
  {
@@ -2497,8 +2497,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.86681100120768,
-  "latency_ms": 136.7011759939487,
+  "retrieval_ms": 12.440140002581757,
+  "latency_ms": 125.28942700009793,
   "helpful": null
  },
  {
@@ -2515,8 +2515,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 38.51253800530685,
-  "latency_ms": 135.37846300459933,
+  "retrieval_ms": 35.838486001011916,
+  "latency_ms": 120.47615600022255,
   "helpful": null
  },
  {
@@ -2533,8 +2533,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.690187999804039,
-  "latency_ms": 125.78402100189123,
+  "retrieval_ms": 12.805334001313895,
+  "latency_ms": 130.65073699544882,
   "helpful": null
  },
  {
@@ -2551,8 +2551,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 62.018772994633764,
-  "latency_ms": 109.68977700395044,
+  "retrieval_ms": 56.33280400070362,
+  "latency_ms": 122.26739000470843,
   "helpful": null
  },
  {
@@ -2569,8 +2569,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 51.30435099999886,
-  "latency_ms": 106.43897299451055,
+  "retrieval_ms": 45.82539599505253,
+  "latency_ms": 102.36353600339498,
   "helpful": null
  },
  {
@@ -2587,8 +2587,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 57.794760999968275,
-  "latency_ms": 81.9818829986616,
+  "retrieval_ms": 52.136628997686785,
+  "latency_ms": 70.22344599681674,
   "helpful": null
  },
  {
@@ -2605,8 +2605,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 52.95600200042827,
-  "latency_ms": 530.4415299979155,
+  "retrieval_ms": 51.056213000265416,
+  "latency_ms": 521.3991170021472,
   "helpful": null
  },
  {
@@ -2623,8 +2623,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 52.455635006481316,
-  "latency_ms": 233.93958400265547,
+  "retrieval_ms": 50.264274002984166,
+  "latency_ms": 220.7328590011457,
   "helpful": null
  },
  {
@@ -2641,8 +2641,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 38.7104969995562,
-  "latency_ms": 189.64251600118587,
+  "retrieval_ms": 37.44601900689304,
+  "latency_ms": 178.9150390031864,
   "helpful": null
  },
  {
@@ -2652,15 +2652,15 @@
   "method": "A",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 15.133709996007383,
-  "latency_ms": 146.60137000464601,
+  "retrieval_ms": 12.63929499691585,
+  "latency_ms": 225.39582299941685,
   "helpful": null
  },
  {
@@ -2670,15 +2670,15 @@
   "method": "A",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 3,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.916105999669526,
-  "latency_ms": 345.68681699602166,
+  "retrieval_ms": 11.230770993279293,
+  "latency_ms": 162.74524199980078,
   "helpful": null
  },
  {
@@ -2688,15 +2688,15 @@
   "method": "B",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 52.69020999548957,
-  "latency_ms": 210.1198000018485,
+  "retrieval_ms": 46.16952200012747,
+  "latency_ms": 207.3882370023057,
   "helpful": null
  },
  {
@@ -2706,15 +2706,15 @@
   "method": "C",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 41.06196900102077,
-  "latency_ms": 532.5188170027104,
+  "retrieval_ms": 42.67283999797655,
+  "latency_ms": 486.4114169977256,
   "helpful": null
  },
  {
@@ -2731,8 +2731,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 29.069467003864702,
-  "latency_ms": 167.31133500434225,
+  "retrieval_ms": 29.893839004216716,
+  "latency_ms": 210.08460099983495,
   "helpful": null
  },
  {
@@ -2742,15 +2742,15 @@
   "method": "B",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.07731299841544,
-  "latency_ms": 194.9253570055589,
+  "retrieval_ms": 42.12584100605454,
+  "latency_ms": 220.38517799956026,
   "helpful": null
  },
  {
@@ -2767,8 +2767,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 28.38052299921401,
-  "latency_ms": 178.58268599957228,
+  "retrieval_ms": 31.70252900599735,
+  "latency_ms": 189.8473270048271,
   "helpful": null
  },
  {
@@ -2778,15 +2778,15 @@
   "method": "C",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 40.85002800275106,
-  "latency_ms": 603.0127159974654,
+  "retrieval_ms": 41.01875000196742,
+  "latency_ms": 569.2884890013374,
   "helpful": null
  },
  {
@@ -2796,15 +2796,15 @@
   "method": "A",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.995019999332726,
-  "latency_ms": 173.94034499739064,
+  "retrieval_ms": 13.320997000846546,
+  "latency_ms": 138.23969799705083,
   "helpful": null
  },
  {
@@ -2821,8 +2821,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.86475500051165,
-  "latency_ms": 175.29975400248077,
+  "retrieval_ms": 10.343566995288711,
+  "latency_ms": 139.26778599852696,
   "helpful": null
  },
  {
@@ -2832,15 +2832,15 @@
   "method": "C",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 43.201738997595385,
-  "latency_ms": 461.79231499991147,
+  "retrieval_ms": 41.38438399968436,
+  "latency_ms": 548.1116279988782,
   "helpful": null
  },
  {
@@ -2857,8 +2857,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 30.176717998983804,
-  "latency_ms": 191.17140200251015,
+  "retrieval_ms": 51.90602099901298,
+  "latency_ms": 215.22400499816285,
   "helpful": null
  },
  {
@@ -2868,15 +2868,15 @@
   "method": "B",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 38.397453994548414,
-  "latency_ms": 187.4456290024682,
+  "retrieval_ms": 43.2117670061416,
+  "latency_ms": 203.0150330028846,
   "helpful": null
  },
  {
@@ -2893,8 +2893,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 28.148760997282807,
-  "latency_ms": 167.3347219984862,
+  "retrieval_ms": 29.29051899991464,
+  "latency_ms": 181.29198899987387,
   "helpful": null
  },
  {
@@ -2911,8 +2911,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 12.336854000750463,
-  "latency_ms": 82.04348599974765,
+  "retrieval_ms": 12.284064003324602,
+  "latency_ms": 104.89148899796419,
   "helpful": null
  },
  {
@@ -2929,8 +2929,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 38.048925998737104,
-  "latency_ms": 259.09972400404513,
+  "retrieval_ms": 44.247430996620096,
+  "latency_ms": 200.3298870040453,
   "helpful": null
  },
  {
@@ -2947,8 +2947,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 45.42740199394757,
-  "latency_ms": 486.9784029942821,
+  "retrieval_ms": 39.789007998479065,
+  "latency_ms": 493.4618339975714,
   "helpful": null
  },
  {
@@ -2965,8 +2965,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 43.20660699886503,
-  "latency_ms": 219.77107899874682,
+  "retrieval_ms": 41.42008900089422,
+  "latency_ms": 208.36422000138555,
   "helpful": null
  },
  {
@@ -2983,8 +2983,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 53.591426003549714,
-  "latency_ms": 497.57829699956346,
+  "retrieval_ms": 41.96057700028177,
+  "latency_ms": 573.8249240021105,
   "helpful": null
  },
  {
@@ -2994,15 +2994,15 @@
   "method": "A",
   "expected": "answer",
   "actual": "answer",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": true,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.528314996918198,
-  "latency_ms": 149.14926100027515,
+  "retrieval_ms": 12.519260002591182,
+  "latency_ms": 140.31721399805974,
   "helpful": null
  },
  {
@@ -3019,8 +3019,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 29.718729005253408,
-  "latency_ms": 173.08069599675946,
+  "retrieval_ms": 29.667309994692914,
+  "latency_ms": 200.18803700077115,
   "helpful": null
  },
  {
@@ -3037,8 +3037,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.949789004167542,
-  "latency_ms": 151.33623399742646,
+  "retrieval_ms": 10.39336100075161,
+  "latency_ms": 158.6275250010658,
   "helpful": null
  },
  {
@@ -3055,8 +3055,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 29.831248997652438,
-  "latency_ms": 303.6352950002765,
+  "retrieval_ms": 34.10284699930344,
+  "latency_ms": 169.59079800290056,
   "helpful": null
  },
  {
@@ -3073,8 +3073,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 54.31899800169049,
-  "latency_ms": 505.35913099884056,
+  "retrieval_ms": 39.930453000124544,
+  "latency_ms": 455.7925100016291,
   "helpful": null
  },
  {
@@ -3091,8 +3091,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 41.65496799396351,
-  "latency_ms": 211.39217999734683,
+  "retrieval_ms": 44.71692800143501,
+  "latency_ms": 215.19870400516083,
   "helpful": null
  },
  {
@@ -3109,8 +3109,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 41.66936900583096,
-  "latency_ms": 487.2155170014594,
+  "retrieval_ms": 42.45228200306883,
+  "latency_ms": 505.3493509985856,
   "helpful": null
  },
  {
@@ -3127,8 +3127,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 30.587836001359392,
-  "latency_ms": 174.05138699541567,
+  "retrieval_ms": 31.311569997342303,
+  "latency_ms": 190.07366800360614,
   "helpful": null
  },
  {
@@ -3145,8 +3145,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.92739600042114,
-  "latency_ms": 144.73766399896704,
+  "retrieval_ms": 14.953578996937722,
+  "latency_ms": 138.77248300559586,
   "helpful": null
  },
  {
@@ -3163,8 +3163,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 48.1409479980357,
-  "latency_ms": 188.78278700140072,
+  "retrieval_ms": 42.14163999859011,
+  "latency_ms": 200.28428200021153,
   "helpful": null
  },
  {
@@ -3181,8 +3181,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 22.288713000307325,
-  "latency_ms": 11.45243499922799,
+  "retrieval_ms": 21.677533004549332,
+  "latency_ms": 10.142543003894389,
   "helpful": null
  },
  {
@@ -3199,8 +3199,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 27.753663998737466,
-  "latency_ms": 16.847745995619334,
+  "retrieval_ms": 31.06641600606963,
+  "latency_ms": 12.716090997855645,
   "helpful": null
  },
  {
@@ -3217,8 +3217,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 15.171236998867244,
-  "latency_ms": 13.353097994695418,
+  "retrieval_ms": 15.240034001180902,
+  "latency_ms": 12.312288999964949,
   "helpful": null
  },
  {
@@ -3235,8 +3235,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 15.078176998940762,
-  "latency_ms": 13.605025000288151,
+  "retrieval_ms": 12.832306994823739,
+  "latency_ms": 12.342841000645421,
   "helpful": null
  },
  {
@@ -3253,8 +3253,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 53.254015001584776,
-  "latency_ms": 257.1024389981176,
+  "retrieval_ms": 53.07579600048484,
+  "latency_ms": 274.89906400296604,
   "helpful": null
  },
  {
@@ -3271,8 +3271,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 38.21663999406155,
-  "latency_ms": 247.48518400156172,
+  "retrieval_ms": 44.54760500084376,
+  "latency_ms": 281.9069280012627,
   "helpful": null
  },
  {
@@ -3289,8 +3289,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 62.31864300207235,
-  "latency_ms": 612.933204996807,
+  "retrieval_ms": 68.69414799439255,
+  "latency_ms": 640.4951930016978,
   "helpful": null
  },
  {
@@ -3307,8 +3307,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.396098001976497,
-  "latency_ms": 186.02391899912618,
+  "retrieval_ms": 13.035273994319141,
+  "latency_ms": 198.68774399947142,
   "helpful": null
  },
  {
@@ -3325,8 +3325,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 51.13942200114252,
-  "latency_ms": 262.5403349957196,
+  "retrieval_ms": 54.02078400220489,
+  "latency_ms": 295.4419340021559,
   "helpful": null
  },
  {
@@ -3343,8 +3343,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 12.295982996874955,
-  "latency_ms": 203.8723099976778,
+  "retrieval_ms": 13.41040300030727,
+  "latency_ms": 218.8943100045435,
   "helpful": null
  },
  {
@@ -3361,8 +3361,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 49.97423800523393,
-  "latency_ms": 607.6996019983198,
+  "retrieval_ms": 54.369081000913866,
+  "latency_ms": 572.0956900040619,
   "helpful": null
  },
  {
@@ -3379,8 +3379,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.397858003212605,
-  "latency_ms": 228.34681299718795,
+  "retrieval_ms": 141.94263099489035,
+  "latency_ms": 225.82256799796596,
   "helpful": null
  },
  {
@@ -3397,8 +3397,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.21290199807845,
-  "latency_ms": 110.14993199933087,
+  "retrieval_ms": 11.404571996536106,
+  "latency_ms": 94.3766999989748,
   "helpful": null
  },
  {
@@ -3415,8 +3415,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 20.61409999441821,
-  "latency_ms": 111.71609499433544,
+  "retrieval_ms": 19.965476996731013,
+  "latency_ms": 95.58729299897095,
   "helpful": null
  },
  {
@@ -3433,8 +3433,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 21.625510999001563,
-  "latency_ms": 103.65427599754184,
+  "retrieval_ms": 21.44711100118002,
+  "latency_ms": 94.70064599736361,
   "helpful": null
  },
  {
@@ -3451,8 +3451,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.692960004031193,
-  "latency_ms": 68.72831899818266,
+  "retrieval_ms": 9.342199002276175,
+  "latency_ms": 75.2407040054095,
   "helpful": null
  },
  {
@@ -3469,8 +3469,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 20.444253001187462,
-  "latency_ms": 66.50068599992665,
+  "retrieval_ms": 20.482815998548176,
+  "latency_ms": 69.69676299922867,
   "helpful": null
  },
  {
@@ -3487,8 +3487,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.523063003143761,
-  "latency_ms": 62.75414199626539,
+  "retrieval_ms": 8.878284999809694,
+  "latency_ms": 66.8271820031805,
   "helpful": null
  },
  {
@@ -3505,8 +3505,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.373871002229862,
-  "latency_ms": 67.96124700485962,
+  "retrieval_ms": 10.481395001988858,
+  "latency_ms": 75.0505960022565,
   "helpful": null
  },
  {
@@ -3523,8 +3523,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 19.12817999982508,
-  "latency_ms": 63.796130001719575,
+  "retrieval_ms": 22.851267000078224,
+  "latency_ms": 63.57403099536896,
   "helpful": null
  },
  {
@@ -3541,8 +3541,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 21.115989999088924,
-  "latency_ms": 12.332517995673697,
+  "retrieval_ms": 22.360034003213514,
+  "latency_ms": 10.810105995915364,
   "helpful": null
  },
  {
@@ -3559,8 +3559,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 30.13231499789981,
-  "latency_ms": 12.453880997782107,
+  "retrieval_ms": 30.39198300393764,
+  "latency_ms": 12.352466997981537,
   "helpful": null
  },
  {
@@ -3577,8 +3577,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 15.530230994045269,
-  "latency_ms": 13.465544005157426,
+  "retrieval_ms": 15.422977005073335,
+  "latency_ms": 12.313373998040333,
   "helpful": null
  },
  {
@@ -3595,8 +3595,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.180882997403387,
-  "latency_ms": 12.042577996908221,
+  "retrieval_ms": 12.787576000846457,
+  "latency_ms": 11.019603996828664,
   "helpful": null
  },
  {
@@ -3613,8 +3613,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.67002900224179,
-  "latency_ms": 132.14953699934995,
+  "retrieval_ms": 13.401495998550672,
+  "latency_ms": 117.31001099542482,
   "helpful": null
  },
  {
@@ -3631,8 +3631,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 33.43113099981565,
-  "latency_ms": 134.77954499830958,
+  "retrieval_ms": 29.27001799980644,
+  "latency_ms": 119.43467899982352,
   "helpful": null
  },
  {
@@ -3649,8 +3649,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.972635995945893,
-  "latency_ms": 185.33541199576575,
+  "retrieval_ms": 18.65001099940855,
+  "latency_ms": 125.57317999744555,
   "helpful": null
  },
  {
@@ -3667,8 +3667,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 31.501768993621226,
-  "latency_ms": 125.34915200376417,
+  "retrieval_ms": 28.920006996486336,
+  "latency_ms": 121.76264399749925,
   "helpful": null
  },
  {
@@ -3685,8 +3685,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 58.189417999528814,
-  "latency_ms": 323.44348700280534,
+  "retrieval_ms": 39.49031699448824,
+  "latency_ms": 301.4295079992735,
   "helpful": null
  },
  {
@@ -3703,8 +3703,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 78.27070200437447,
-  "latency_ms": 267.516236002848,
+  "retrieval_ms": 51.869504000933375,
+  "latency_ms": 251.9371190064703,
   "helpful": null
  },
  {
@@ -3721,8 +3721,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 53.08955500368029,
-  "latency_ms": 566.8589619963313,
+  "retrieval_ms": 50.446189001377206,
+  "latency_ms": 566.8884080005228,
   "helpful": null
  },
  {
@@ -3739,8 +3739,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 12.322531998506747,
-  "latency_ms": 122.32226700143656,
+  "retrieval_ms": 20.900924006127752,
+  "latency_ms": 134.93263500276953,
   "helpful": null
  },
  {
@@ -3757,8 +3757,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 46.87576899596024,
-  "latency_ms": 159.4113000028301,
+  "retrieval_ms": 37.62959899904672,
+  "latency_ms": 192.6828209980158,
   "helpful": null
  },
  {
@@ -3775,8 +3775,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 76.31899599800818,
-  "latency_ms": 243.29861700243782,
+  "retrieval_ms": 53.27237200253876,
+  "latency_ms": 231.17072400054894,
   "helpful": null
  },
  {
@@ -3793,8 +3793,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 49.435351000283845,
-  "latency_ms": 609.9283750008908,
+  "retrieval_ms": 46.488244995998684,
+  "latency_ms": 568.010849005077,
   "helpful": null
  },
  {
@@ -3811,8 +3811,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.747222000849433,
-  "latency_ms": 143.22887099842774,
+  "retrieval_ms": 10.134839998499956,
+  "latency_ms": 134.5824480013107,
   "helpful": null
  },
  {
@@ -3829,8 +3829,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 34.3303530025878,
-  "latency_ms": 207.130581002275,
+  "retrieval_ms": 30.021550999663305,
+  "latency_ms": 170.97529400052736,
   "helpful": null
  },
  {
@@ -3847,8 +3847,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 47.08699399634497,
-  "latency_ms": 519.1702969968901,
+  "retrieval_ms": 39.72491800232092,
+  "latency_ms": 473.9434869989054,
   "helpful": null
  },
  {
@@ -3865,8 +3865,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 40.594270001747645,
-  "latency_ms": 203.46580100158462,
+  "retrieval_ms": 39.92721499525942,
+  "latency_ms": 194.83676500385627,
   "helpful": null
  },
  {
@@ -3883,8 +3883,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.599476994888391,
-  "latency_ms": 350.90049100108445,
+  "retrieval_ms": 11.891391004610341,
+  "latency_ms": 138.9785400024266,
   "helpful": null
  },
  {
@@ -3901,8 +3901,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 0.14091400225879624,
-  "latency_ms": 17.293240998697,
+  "retrieval_ms": 0.04907500260742381,
+  "latency_ms": 9.642606004490517,
   "helpful": null
  },
  {
@@ -3919,8 +3919,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 0.05994100501993671,
-  "latency_ms": 14.86745700094616,
+  "retrieval_ms": 0.08479800453642383,
+  "latency_ms": 11.783678004576359,
   "helpful": null
  },
  {
@@ -3937,8 +3937,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 0.04766200436279178,
-  "latency_ms": 19.831985999189783,
+  "retrieval_ms": 0.06471800588769838,
+  "latency_ms": 13.115203997585922,
   "helpful": null
  },
  {
@@ -3955,8 +3955,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 0.03960000321967527,
-  "latency_ms": 15.563440996629652,
+  "retrieval_ms": 0.04733099922304973,
+  "latency_ms": 12.036309999530204,
   "helpful": null
  },
  {
@@ -3973,8 +3973,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.930888999311719,
-  "latency_ms": 143.7873570030206,
+  "retrieval_ms": 12.196282004879322,
+  "latency_ms": 116.66528500063578,
   "helpful": null
  },
  {
@@ -3991,8 +3991,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 54.94243000430288,
-  "latency_ms": 129.50162100605667,
+  "retrieval_ms": 48.27023200050462,
+  "latency_ms": 119.55489599495195,
   "helpful": null
  },
  {
@@ -4009,8 +4009,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 50.09379700641148,
-  "latency_ms": 141.3767660051235,
+  "retrieval_ms": 46.94970100536011,
+  "latency_ms": 132.1902189956745,
   "helpful": null
  },
  {
@@ -4027,8 +4027,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 34.321289997023996,
-  "latency_ms": 120.97152299975278,
+  "retrieval_ms": 36.62710600474384,
+  "latency_ms": 260.50485399900936,
   "helpful": null
  },
  {
@@ -4045,8 +4045,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.47106899431674,
-  "latency_ms": 270.53966299718013,
+  "retrieval_ms": 57.74020399985602,
+  "latency_ms": 277.1899239960476,
   "helpful": null
  },
  {
@@ -4063,8 +4063,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": true,
-  "retrieval_ms": 55.98117400222691,
-  "latency_ms": 493.51058500178624,
+  "retrieval_ms": 54.61481100064702,
+  "latency_ms": 478.7891870000749,
   "helpful": null
  },
  {
@@ -4081,8 +4081,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.731410999957006,
-  "latency_ms": 213.13731800182723,
+  "retrieval_ms": 12.932045996421948,
+  "latency_ms": 180.57994200353278,
   "helpful": null
  },
  {
@@ -4099,8 +4099,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 61.36511699878611,
-  "latency_ms": 281.7105430003721,
+  "retrieval_ms": 53.790433004905935,
+  "latency_ms": 250.98073199478677,
   "helpful": null
  },
  {
@@ -4117,8 +4117,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 18.52564699947834,
-  "latency_ms": 125.50909600395244,
+  "retrieval_ms": 13.2141549984226,
+  "latency_ms": 121.98906800040277,
   "helpful": null
  },
  {
@@ -4135,8 +4135,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.9652049964061,
-  "latency_ms": 218.45097200275632,
+  "retrieval_ms": 40.17226600262802,
+  "latency_ms": 231.4349059961387,
   "helpful": null
  },
  {
@@ -4153,8 +4153,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 41.197372003807686,
-  "latency_ms": 238.087189005455,
+  "retrieval_ms": 40.1356799993664,
+  "latency_ms": 430.43520100036403,
   "helpful": null
  },
  {
@@ -4171,8 +4171,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 39.57323100621579,
-  "latency_ms": 479.85726600018097,
+  "retrieval_ms": 43.50515300029656,
+  "latency_ms": 511.8815559981158,
   "helpful": null
  },
  {
@@ -4189,8 +4189,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 67.04297200485598,
-  "latency_ms": 68.03193100495264,
+  "retrieval_ms": 46.520980999048334,
+  "latency_ms": 66.436380999221,
   "helpful": null
  },
  {
@@ -4200,15 +4200,15 @@
   "method": "A",
   "expected": "escalate",
   "actual": "escalate",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": false,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.833322001621127,
-  "latency_ms": 68.35248599963961,
+  "retrieval_ms": 12.110043004213367,
+  "latency_ms": 72.45254200097406,
   "helpful": null
  },
  {
@@ -4225,8 +4225,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 35.32994499983033,
-  "latency_ms": 67.78756999847246,
+  "retrieval_ms": 33.56432700093137,
+  "latency_ms": 66.36764200084144,
   "helpful": null
  },
  {
@@ -4243,8 +4243,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 45.212502001959365,
-  "latency_ms": 217.70447000017157,
+  "retrieval_ms": 45.44131599686807,
+  "latency_ms": 68.00707500224235,
   "helpful": null
  },
  {
@@ -4261,8 +4261,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 25.961407001886982,
-  "latency_ms": 71.5479049977148,
+  "retrieval_ms": 20.640417002141476,
+  "latency_ms": 63.055716003873385,
   "helpful": null
  },
  {
@@ -4279,8 +4279,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.829078997834586,
-  "latency_ms": 72.40667000587564,
+  "retrieval_ms": 11.762945003283676,
+  "latency_ms": 70.66461999784224,
   "helpful": null
  },
  {
@@ -4297,8 +4297,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.264851000101771,
-  "latency_ms": 75.38390900299419,
+  "retrieval_ms": 10.38817399967229,
+  "latency_ms": 62.78951200511074,
   "helpful": null
  },
  {
@@ -4315,8 +4315,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 23.972584996954538,
-  "latency_ms": 71.60416000260739,
+  "retrieval_ms": 22.4471600013203,
+  "latency_ms": 66.71188299515052,
   "helpful": null
  },
  {
@@ -4333,8 +4333,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 18.97988400014583,
-  "latency_ms": 64.78270899970084,
+  "retrieval_ms": 24.786973001027945,
+  "latency_ms": 66.29507199977525,
   "helpful": null
  },
  {
@@ -4351,8 +4351,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 19.117632997222245,
-  "latency_ms": 65.64775899460074,
+  "retrieval_ms": 21.112146001541987,
+  "latency_ms": 68.7273669973365,
   "helpful": null
  },
  {
@@ -4369,8 +4369,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.427742003230378,
-  "latency_ms": 64.09516799612902,
+  "retrieval_ms": 9.967706006136723,
+  "latency_ms": 62.68074699619319,
   "helpful": null
  },
  {
@@ -4387,8 +4387,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 9.754582999448758,
-  "latency_ms": 66.68024400278227,
+  "retrieval_ms": 9.155697996902745,
+  "latency_ms": 76.12287200026913,
   "helpful": null
  },
  {
@@ -4405,8 +4405,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.075999001855962,
-  "latency_ms": 136.91382900287863,
+  "retrieval_ms": 13.001617000554688,
+  "latency_ms": 152.30524499929743,
   "helpful": null
  },
  {
@@ -4423,8 +4423,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 32.90731600282015,
-  "latency_ms": 183.1118920017616,
+  "retrieval_ms": 79.8059859953355,
+  "latency_ms": 281.98041299765464,
   "helpful": null
  },
  {
@@ -4441,8 +4441,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.29592100030277,
-  "latency_ms": 199.1312129975995,
+  "retrieval_ms": 61.10564199479995,
+  "latency_ms": 301.19531499804,
   "helpful": null
  },
  {
@@ -4459,8 +4459,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 41.38145899923984,
-  "latency_ms": 537.2992289994727,
+  "retrieval_ms": 61.62832299742149,
+  "latency_ms": 568.2928879978135,
   "helpful": null
  },
  {
@@ -4477,8 +4477,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 120.67954299709527,
-  "latency_ms": 89.38139300153125,
+  "retrieval_ms": 61.85118099529063,
+  "latency_ms": 81.67265399970347,
   "helpful": null
  },
  {
@@ -4495,8 +4495,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 47.99535700294655,
-  "latency_ms": 78.39163999597076,
+  "retrieval_ms": 54.29069900128525,
+  "latency_ms": 81.21883499552496,
   "helpful": null
  },
  {
@@ -4513,8 +4513,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 33.98416799609549,
-  "latency_ms": 78.92525699571706,
+  "retrieval_ms": 40.57914199802326,
+  "latency_ms": 85.76545699907001,
   "helpful": null
  },
  {
@@ -4524,15 +4524,15 @@
   "method": "A",
   "expected": "escalate",
   "actual": "escalate",
-  "rank": 1,
+  "rank": 2,
   "correct": true,
   "citation": false,
   "unauthorized": false,
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 12.03499599796487,
-  "latency_ms": 79.20636500057299,
+  "retrieval_ms": 16.564639001444448,
+  "latency_ms": 92.84821500477847,
   "helpful": null
  },
  {
@@ -4549,8 +4549,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 39.82807799911825,
-  "latency_ms": 189.5244429979357,
+  "retrieval_ms": 52.18882599729113,
+  "latency_ms": 379.6487080035149,
   "helpful": null
  },
  {
@@ -4567,8 +4567,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.479340999154374,
-  "latency_ms": 145.60181599517819,
+  "retrieval_ms": 14.479181001661345,
+  "latency_ms": 179.02785899786977,
   "helpful": null
  },
  {
@@ -4585,8 +4585,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 40.83801699744072,
-  "latency_ms": 541.2083190021804,
+  "retrieval_ms": 55.02561300090747,
+  "latency_ms": 581.2444039984257,
   "helpful": null
  },
  {
@@ -4603,8 +4603,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 32.36632700281916,
-  "latency_ms": 190.6620970039512,
+  "retrieval_ms": 37.327582998841535,
+  "latency_ms": 209.71746699797222,
   "helpful": null
  },
  {
@@ -4621,8 +4621,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 22.10416599700693,
-  "latency_ms": 74.57244100078242,
+  "retrieval_ms": 26.452354999491945,
+  "latency_ms": 70.16391700017266,
   "helpful": null
  },
  {
@@ -4639,8 +4639,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 22.54771599837113,
-  "latency_ms": 71.6830699966522,
+  "retrieval_ms": 27.36514799471479,
+  "latency_ms": 68.33860799815739,
   "helpful": null
  },
  {
@@ -4657,8 +4657,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 10.6298080063425,
-  "latency_ms": 78.16982400254346,
+  "retrieval_ms": 14.37871799862478,
+  "latency_ms": 69.54879999830155,
   "helpful": null
  },
  {
@@ -4675,8 +4675,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.585635002527852,
-  "latency_ms": 97.5182260008296,
+  "retrieval_ms": 12.870383994595613,
+  "latency_ms": 81.12735699978657,
   "helpful": null
  },
  {
@@ -4693,8 +4693,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 40.590081000118516,
-  "latency_ms": 194.54314500035252,
+  "retrieval_ms": 36.28446700167842,
+  "latency_ms": 213.05376500095008,
   "helpful": null
  },
  {
@@ -4711,8 +4711,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.846811001305468,
-  "latency_ms": 149.8194230007357,
+  "retrieval_ms": 13.865160995919723,
+  "latency_ms": 236.48136900010286,
   "helpful": null
  },
  {
@@ -4729,8 +4729,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 57.31004300469067,
-  "latency_ms": 218.50562500185333,
+  "retrieval_ms": 51.82105899439193,
+  "latency_ms": 234.03317199699814,
   "helpful": null
  },
  {
@@ -4747,8 +4747,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 41.44461800024146,
-  "latency_ms": 563.891555997543,
+  "retrieval_ms": 50.43608200503513,
+  "latency_ms": 542.9008139981306,
   "helpful": null
  },
  {
@@ -4765,8 +4765,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 16.316310997353867,
-  "latency_ms": 94.25432799616829,
+  "retrieval_ms": 13.545401001465507,
+  "latency_ms": 63.2705719981459,
   "helpful": null
  },
  {
@@ -4783,8 +4783,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 30.874069001583848,
-  "latency_ms": 64.03697399946395,
+  "retrieval_ms": 27.92047600087244,
+  "latency_ms": 65.34060599369695,
   "helpful": null
  },
  {
@@ -4801,8 +4801,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 27.534781998838298,
-  "latency_ms": 65.29827400663635,
+  "retrieval_ms": 30.076726994593628,
+  "latency_ms": 72.70904200413497,
   "helpful": null
  },
  {
@@ -4819,8 +4819,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.05063000129303,
-  "latency_ms": 61.47865999810165,
+  "retrieval_ms": 16.175380995264277,
+  "latency_ms": 66.49481999920681,
   "helpful": null
  },
  {
@@ -4837,8 +4837,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.085528000374325,
-  "latency_ms": 64.043774997117,
+  "retrieval_ms": 13.687137005035765,
+  "latency_ms": 67.37067700305488,
   "helpful": null
  },
  {
@@ -4855,8 +4855,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 29.51446000224678,
-  "latency_ms": 70.3942719992483,
+  "retrieval_ms": 28.957055998034775,
+  "latency_ms": 65.88560099771712,
   "helpful": null
  },
  {
@@ -4873,8 +4873,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 27.584707000642084,
-  "latency_ms": 64.71047400555108,
+  "retrieval_ms": 31.509387998085003,
+  "latency_ms": 70.3159280019463,
   "helpful": null
  },
  {
@@ -4891,8 +4891,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 15.388897001685109,
-  "latency_ms": 97.93154599901754,
+  "retrieval_ms": 15.266583999618888,
+  "latency_ms": 69.28125899867155,
   "helpful": null
  },
  {
@@ -4909,8 +4909,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 59.02649400377413,
-  "latency_ms": 221.2486110001919,
+  "retrieval_ms": 52.917264998541214,
+  "latency_ms": 261.3613329958753,
   "helpful": null
  },
  {
@@ -4927,8 +4927,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 14.156500001263339,
-  "latency_ms": 171.25038099766243,
+  "retrieval_ms": 36.44727099890588,
+  "latency_ms": 173.71400999400066,
   "helpful": null
  },
  {
@@ -4945,8 +4945,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 36.70446800242644,
-  "latency_ms": 130.39547800144646,
+  "retrieval_ms": 40.97180000098888,
+  "latency_ms": 135.30374399852008,
   "helpful": null
  },
  {
@@ -4963,8 +4963,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 49.62798899941845,
-  "latency_ms": 512.6966379975784,
+  "retrieval_ms": 53.11200900177937,
+  "latency_ms": 529.9809419957455,
   "helpful": null
  },
  {
@@ -4981,8 +4981,8 @@
   "unapproved": false,
   "generated": true,
   "fallback": false,
-  "retrieval_ms": 50.572961001307704,
-  "latency_ms": 561.9764689981821,
+  "retrieval_ms": 54.150721996848006,
+  "latency_ms": 519.0312859995174,
   "helpful": null
  },
  {
@@ -4999,8 +4999,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 45.33934500068426,
-  "latency_ms": 216.34456000174396,
+  "retrieval_ms": 37.200927996309474,
+  "latency_ms": 202.10900399979437,
   "helpful": null
  },
  {
@@ -5017,8 +5017,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 13.80059000075562,
-  "latency_ms": 163.72227000101702,
+  "retrieval_ms": 13.927675994636957,
+  "latency_ms": 165.78118900361005,
   "helpful": null
  },
  {
@@ -5035,8 +5035,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 63.61513800220564,
-  "latency_ms": 243.36601799586788,
+  "retrieval_ms": 50.44383699714672,
+  "latency_ms": 314.93343899637694,
   "helpful": null
  },
  {
@@ -5053,8 +5053,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 28.201449997141026,
-  "latency_ms": 12.792774999979883,
+  "retrieval_ms": 30.409321996557992,
+  "latency_ms": 11.23986399761634,
   "helpful": null
  },
  {
@@ -5071,8 +5071,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 50.491998001234606,
-  "latency_ms": 16.171019000466913,
+  "retrieval_ms": 37.14436299924273,
+  "latency_ms": 12.205587998323608,
   "helpful": null
  },
  {
@@ -5089,8 +5089,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 18.200092999904882,
-  "latency_ms": 18.625618002261035,
+  "retrieval_ms": 21.84844399744179,
+  "latency_ms": 15.403582001454197,
   "helpful": null
  },
  {
@@ -5107,8 +5107,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 27.903780006454326,
-  "latency_ms": 15.856263002206106,
+  "retrieval_ms": 16.309423997881822,
+  "latency_ms": 12.836854002671316,
   "helpful": null
  },
  {
@@ -5125,8 +5125,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 16.155946999788284,
-  "latency_ms": 128.3746789995348,
+  "retrieval_ms": 9.633532994484995,
+  "latency_ms": 122.41343899950152,
   "helpful": null
  },
  {
@@ -5143,8 +5143,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 11.668250997900032,
-  "latency_ms": 121.46690700319596,
+  "retrieval_ms": 11.526880000019446,
+  "latency_ms": 167.31731600157218,
   "helpful": null
  },
  {
@@ -5161,8 +5161,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 21.457316004671156,
-  "latency_ms": 123.36826600221684,
+  "retrieval_ms": 22.607362996495795,
+  "latency_ms": 152.9058759988402,
   "helpful": null
  },
  {
@@ -5179,8 +5179,8 @@
   "unapproved": false,
   "generated": false,
   "fallback": false,
-  "retrieval_ms": 21.11705099378014,
-  "latency_ms": 126.2096990030841,
+  "retrieval_ms": 36.51147399796173,
+  "latency_ms": 144.92396599962376,
   "helpful": null
  }
 ]
